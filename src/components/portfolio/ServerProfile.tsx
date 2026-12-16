@@ -3,6 +3,7 @@ import { getMilestones } from "@/data/i18n";
 import { cvByLanguage, profile } from "@/data/profile";
 import type { Language } from "@/types";
 import ArrowIcon from "@/components/ArrowIcon";
+import { teachingStudies } from "@/data/teachingStudies";
 
 const archiveCopy = {
   vi: {
@@ -92,19 +93,34 @@ const tpmHandoverLink = {
 
 const fptProjects = {
   vi: [
-    { slug: "marcus-electronics", title: "Marcus Electronics", image: "marcus-electronics" },
-    { slug: "marcus-store", title: "Marcus Store", image: "marcus-store" },
-    { slug: "marcus-video", title: "Marcus Video", image: "marcus-video" },
+    { slug: "marcus-store", title: "Marcus Store", image: "marcus-store", featured: true },
+    {
+      slug: "marcus-electronics",
+      title: "Marcus Electronics",
+      image: "marcus-electronics",
+      featured: false,
+    },
+    { slug: "marcus-video", title: "Marcus Video", image: "marcus-video", featured: false },
   ],
   en: [
-    { slug: "marcus-electronics", title: "Marcus Electronics", image: "marcus-electronics" },
-    { slug: "marcus-store", title: "Marcus Store", image: "marcus-store" },
-    { slug: "marcus-video", title: "Marcus Video", image: "marcus-video" },
+    { slug: "marcus-store", title: "Marcus Store", image: "marcus-store", featured: true },
+    {
+      slug: "marcus-electronics",
+      title: "Marcus Electronics",
+      image: "marcus-electronics",
+      featured: false,
+    },
+    { slug: "marcus-video", title: "Marcus Video", image: "marcus-video", featured: false },
   ],
   zh: [
-    { slug: "marcus-electronics", title: "Marcus Electronics", image: "marcus-electronics" },
-    { slug: "marcus-store", title: "Marcus Store", image: "marcus-store" },
-    { slug: "marcus-video", title: "Marcus Video", image: "marcus-video" },
+    { slug: "marcus-store", title: "Marcus Store", image: "marcus-store", featured: true },
+    {
+      slug: "marcus-electronics",
+      title: "Marcus Electronics",
+      image: "marcus-electronics",
+      featured: false,
+    },
+    { slug: "marcus-video", title: "Marcus Video", image: "marcus-video", featured: false },
   ],
 } as const;
 
@@ -121,30 +137,6 @@ const solutionsProjects = {
     { slug: "lan-task-system", title: "局域网任务管理系统", image: "lan-task-system" },
     { slug: "usb-guardian", title: "USB Guardian · Windows安全", image: "usb-guardian" },
   ],
-} as const;
-
-const teachingStudies = {
-  vi: [
-    { title: "Lập trình thực hành", label: "BÀI GIẢNG", image: "lesson-programming" },
-    { title: "Robocon & điều khiển", label: "HƯỚNG DẪN", image: "lesson-robocon" },
-    { title: "Công nghệ số", label: "TÀI LIỆU HỌC TẬP", image: "lesson-digital" },
-  ],
-  en: [
-    { title: "Practical programming", label: "LESSON", image: "lesson-programming" },
-    { title: "Robocon & control", label: "GUIDE", image: "lesson-robocon" },
-    { title: "Digital technology", label: "LEARNING RESOURCE", image: "lesson-digital" },
-  ],
-  zh: [
-    { title: "编程实践", label: "课程", image: "lesson-programming" },
-    { title: "Robocon与控制", label: "指南", image: "lesson-robocon" },
-    { title: "数字技术", label: "学习资料", image: "lesson-digital" },
-  ],
-} as const;
-
-const teachingStudyStatus = {
-  vi: "NỘI DUNG SẼ BỔ SUNG",
-  en: "CONTENT COMING SOON",
-  zh: "内容即将补充",
 } as const;
 
 // Homepage-only Toyota copy keeps the 3D journey data unchanged.
@@ -189,31 +181,106 @@ const toyotaToolGroups = {
   vi: [
     {
       title: "Chất lượng & cải tiến",
-      tools: ["Lean Six Sigma", "DMAIC", "7 QC Tools", "QCC", "PDCA", "5 Whys", "Fishbone", "Pareto", "5W1H", "Q-Point", "Check Sheet", "Standard Work"],
+      tools: [
+        "Lean Six Sigma",
+        "DMAIC",
+        "7 QC Tools",
+        "QCC",
+        "PDCA",
+        "5 Whys",
+        "Fishbone",
+        "Pareto",
+        "5W1H",
+        "Q-Point",
+        "Check Sheet",
+        "Standard Work",
+      ],
     },
     {
       title: "Sản xuất & an toàn",
-      tools: ["TPM", "Plan/Kanban", "Takt/Cycle Time", "Line Balancing", "ERP/SAP/MES", "Andon", "5S", "KYT", "Safety Dojo", "ISO 9001", "IATF 16949"],
+      tools: [
+        "TPM",
+        "Plan/Kanban",
+        "Takt/Cycle Time",
+        "Line Balancing",
+        "ERP/SAP/MES",
+        "Andon",
+        "5S",
+        "KYT",
+        "Safety Dojo",
+        "ISO 9001",
+        "IATF 16949",
+      ],
     },
   ],
   en: [
     {
       title: "Quality & improvement",
-      tools: ["Lean Six Sigma", "DMAIC", "7 QC Tools", "QCC", "PDCA", "5 Whys", "Fishbone", "Pareto", "5W1H", "Q-Point", "Check Sheets", "Standard Work"],
+      tools: [
+        "Lean Six Sigma",
+        "DMAIC",
+        "7 QC Tools",
+        "QCC",
+        "PDCA",
+        "5 Whys",
+        "Fishbone",
+        "Pareto",
+        "5W1H",
+        "Q-Point",
+        "Check Sheets",
+        "Standard Work",
+      ],
     },
     {
       title: "Production & safety",
-      tools: ["TPM", "Plan/Kanban", "Takt/Cycle Time", "Line Balancing", "ERP/SAP/MES", "Andon", "5S", "KYT", "Safety Dojo", "ISO 9001", "IATF 16949"],
+      tools: [
+        "TPM",
+        "Plan/Kanban",
+        "Takt/Cycle Time",
+        "Line Balancing",
+        "ERP/SAP/MES",
+        "Andon",
+        "5S",
+        "KYT",
+        "Safety Dojo",
+        "ISO 9001",
+        "IATF 16949",
+      ],
     },
   ],
   zh: [
     {
       title: "质量与改善",
-      tools: ["Lean Six Sigma", "DMAIC", "7 QC Tools", "QCC", "PDCA", "5 Whys", "Fishbone", "Pareto", "5W1H", "Q-Point", "检查表", "标准作业"],
+      tools: [
+        "Lean Six Sigma",
+        "DMAIC",
+        "7 QC Tools",
+        "QCC",
+        "PDCA",
+        "5 Whys",
+        "Fishbone",
+        "Pareto",
+        "5W1H",
+        "Q-Point",
+        "检查表",
+        "标准作业",
+      ],
     },
     {
       title: "生产与安全",
-      tools: ["TPM", "Plan/Kanban", "Takt/Cycle Time", "Line Balancing", "ERP/SAP/MES", "Andon", "5S", "KYT", "Safety Dojo", "ISO 9001", "IATF 16949"],
+      tools: [
+        "TPM",
+        "Plan/Kanban",
+        "Takt/Cycle Time",
+        "Line Balancing",
+        "ERP/SAP/MES",
+        "Andon",
+        "5S",
+        "KYT",
+        "Safety Dojo",
+        "ISO 9001",
+        "IATF 16949",
+      ],
     },
   ],
 } as const;
@@ -237,9 +304,7 @@ export default function ServerProfile({ language }: { language: Language }) {
   const profileMilestones = getMilestones(language)
     .filter((milestone) => !["graduation", "video", "electronics", "store"].includes(milestone.id))
     .map((milestone) =>
-      milestone.id === "toyota"
-        ? { ...milestone, ...toyotaProfileCopy[language] }
-        : milestone,
+      milestone.id === "toyota" ? { ...milestone, ...toyotaProfileCopy[language] } : milestone,
     );
   const t = archiveCopy[language];
   return (
@@ -302,12 +367,23 @@ export default function ServerProfile({ language }: { language: Language }) {
               ))}
             </ul>
             {milestone.id === "toyota" && (
-              <section className="profile-tool-groups" aria-label={language === "en" ? "Manufacturing and quality tools" : language === "zh" ? "生产与质量工具" : "Công cụ sản xuất và chất lượng"}>
+              <section
+                className="profile-tool-groups"
+                aria-label={
+                  language === "en"
+                    ? "Manufacturing and quality tools"
+                    : language === "zh"
+                      ? "生产与质量工具"
+                      : "Công cụ sản xuất và chất lượng"
+                }
+              >
                 {toyotaToolGroups[language].map((group) => (
                   <div className="profile-tool-group" key={group.title}>
                     <h4>{group.title}</h4>
                     <ul>
-                      {group.tools.map((tool) => <li key={tool}>{tool}</li>)}
+                      {group.tools.map((tool) => (
+                        <li key={tool}>{tool}</li>
+                      ))}
                     </ul>
                   </div>
                 ))}
@@ -318,29 +394,40 @@ export default function ServerProfile({ language }: { language: Language }) {
                 className="education-projects"
                 aria-label={
                   language === "en"
-                    ? milestone.id === "fpt" ? "Selected software projects" : "Real-world digital products"
-                    : milestone.id === "fpt" ? "Dự án phần mềm tiêu biểu" : "Sản phẩm số thực tế"
+                    ? milestone.id === "fpt"
+                      ? "Selected software projects"
+                      : "Real-world digital products"
+                    : milestone.id === "fpt"
+                      ? "Dự án phần mềm tiêu biểu"
+                      : "Sản phẩm số thực tế"
                 }
               >
-                {(milestone.id === "fpt" ? fptProjects[language] : solutionsProjects[language]).map((project) => (
-                  <a
-                    className="education-project-card"
-                    href={`/cases/${project.slug}${language === "en" ? ".en" : ""}.html`}
-                    key={project.slug}
-                    aria-label={`${project.title} · ${language === "en" ? "Project details" : "Chi tiết dự án"}`}
-                  >
-                    <Image
-                      className="education-project-image"
-                      src={`/images/projects/${project.image}.svg`}
-                      alt=""
-                      width={640}
-                      height={420}
-                      aria-hidden="true"
-                    />
-                    <span className="education-project-title">{project.title}</span>
-                    <ArrowIcon className="education-project-arrow" />
-                  </a>
-                ))}
+                {(milestone.id === "fpt" ? fptProjects[language] : solutionsProjects[language]).map(
+                  (project) => (
+                    <a
+                      className={`education-project-card${"featured" in project && project.featured ? " is-featured" : ""}`}
+                      href={`/cases/${project.slug}${language === "en" ? ".en" : ""}.html`}
+                      key={project.slug}
+                      aria-label={`${project.title} · ${language === "en" ? "Project details" : "Chi tiết dự án"}`}
+                    >
+                      {"featured" in project && project.featured && (
+                        <span className="featured-project-star" aria-hidden="true">
+                          ★
+                        </span>
+                      )}
+                      <Image
+                        className="education-project-image"
+                        src={`/images/projects/${project.image}.svg`}
+                        alt=""
+                        width={640}
+                        height={420}
+                        aria-hidden="true"
+                      />
+                      <span className="education-project-title">{project.title}</span>
+                      <ArrowIcon className="education-project-arrow" />
+                    </a>
+                  ),
+                )}
               </div>
             )}
             {milestone.id === "teaching" && (
@@ -349,7 +436,12 @@ export default function ServerProfile({ language }: { language: Language }) {
                 aria-label={language === "en" ? "Teaching case studies" : "Chuyên đề giảng dạy"}
               >
                 {teachingStudies[language].map((study) => (
-                  <div className="education-project-card teaching-study-card" key={study.image}>
+                  <a
+                    className="education-project-card teaching-study-card"
+                    href={`/${language}/teaching/${study.slug}`}
+                    key={study.slug}
+                    aria-label={`${study.title} · ${study.cta}`}
+                  >
                     <Image
                       className="education-project-image"
                       src={`/images/projects/${study.image}.svg`}
@@ -360,24 +452,41 @@ export default function ServerProfile({ language }: { language: Language }) {
                     />
                     <span className="teaching-study-label">{study.label}</span>
                     <span className="education-project-title">{study.title}</span>
-                    <small>{teachingStudyStatus[language]}</small>
-                  </div>
+                    <small className="teaching-study-outcome">
+                      {study.cta} <ArrowIcon direction="right" />
+                    </small>
+                  </a>
                 ))}
               </div>
             )}
             {milestone.id === "toyota" && (
               <div className="timeline-projects">
-                <a className="timeline-project" href={language === "en" ? "/cases/train-to-role.en.html" : "/cases/train-to-role.html"}>
+                <a
+                  className="timeline-project"
+                  href={
+                    language === "en" ? "/cases/train-to-role.en.html" : "/cases/train-to-role.html"
+                  }
+                >
                   <span>{trainToRoleLink[language].label}</span>
                   <h4>{trainToRoleLink[language].title}</h4>
                   <ArrowIcon />
                 </a>
-                <a className="timeline-project" href={language === "en" ? "/cases/lean-sweep.en.html" : "/cases/lean-sweep.html"}>
+                <a
+                  className="timeline-project"
+                  href={language === "en" ? "/cases/lean-sweep.en.html" : "/cases/lean-sweep.html"}
+                >
                   <span>{leanSweepLink[language].label}</span>
                   <h4>{leanSweepLink[language].title}</h4>
                   <ArrowIcon />
                 </a>
-                <a className="timeline-project" href={language === "en" ? "/cases/tpm-machine-tools.en.html" : "/cases/tpm-handover.html"}>
+                <a
+                  className="timeline-project"
+                  href={
+                    language === "en"
+                      ? "/cases/tpm-machine-tools.en.html"
+                      : "/cases/tpm-handover.html"
+                  }
+                >
                   <span>{tpmHandoverLink[language].label}</span>
                   <h4>{tpmHandoverLink[language].title}</h4>
                   <ArrowIcon />
@@ -389,7 +498,8 @@ export default function ServerProfile({ language }: { language: Language }) {
                 {t.source} <ArrowIcon />
               </a>
             )}
-            {milestone.id !== "solutions" && milestone.projectLinks?.map((link) => (
+            {milestone.id !== "solutions" &&
+              milestone.projectLinks?.map((link) => (
                 <a key={link.url} href={link.url} target="_blank" rel="noreferrer">
                   {link.label} <ArrowIcon />
                 </a>

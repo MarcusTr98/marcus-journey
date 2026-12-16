@@ -91,13 +91,7 @@ const milestoneCatalog: Omit<Milestone, "stage">[] = [
     accent: "#00A859",
     position: [-4, 0, -53],
     upgrade: "Workflow Digitization · LAN Deployment · Windows Endpoint Security",
-    projectLinks: [
-      {
-        label: "Task Management",
-        url: "https://github.com/MarcusTr98/quan-ly-cong-viec-bchqs-hong-bang",
-      },
-      { label: "USB Sentry", url: "https://github.com/MarcusTr98/USB-Sentry" },
-    ],
+    projectLinks: [],
   },
   {
     id: "electronics",

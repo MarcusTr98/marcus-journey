@@ -165,14 +165,18 @@
   }
 
   .milestone-dots {
-    bottom: calc(min(39svh, 330px) + 18px + env(safe-area-inset-bottom));
-    width: calc(100% - 24px);
+    top: calc(112px + env(safe-area-inset-top));
+    right: 72px;
+    bottom: auto;
+    left: 84px;
+    width: auto;
     max-width: 100%;
     justify-content: flex-start;
     gap: 3px;
     padding: 6px 8px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    transform: none;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -262,7 +266,8 @@
   }
 
   .milestone-dots {
-    bottom: calc(min(42svh, 310px) + 18px + env(safe-area-inset-bottom));
+    right: 68px;
+    left: 76px;
   }
 }
 
