@@ -1,0 +1,273 @@
+/* Mobile layout overrides live here so they stay easy to review in one place. */
+@media (max-width: 760px) {
+  .topbar {
+    height: calc(104px + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .topbar nav {
+    align-items: center;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+  }
+
+  .topbar nav a,
+  .topbar nav button,
+  .topbar .controls select {
+    min-height: 44px;
+  }
+
+  .journey-screen-intro {
+    min-height: 100svh;
+    padding: calc(122px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .journey-screen-copy {
+    width: min(100%, 520px);
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  .journey-screen-copy h1 {
+    font-size: clamp(28px, 8vw, 42px);
+  }
+
+  .journey-screen-copy p {
+    font-size: 14px;
+  }
+
+  .journey-motion-hint {
+    width: min(100%, 440px);
+    margin-bottom: 0;
+    padding: 10px 12px 10px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .journey-motion-hint button {
+    min-height: 46px;
+    padding-inline: 16px;
+  }
+
+  .progress-ui {
+    top: calc(116px + env(safe-area-inset-top));
+    left: 12px;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #173c52;
+    backdrop-filter: blur(8px);
+  }
+
+  .progress-track {
+    height: 62px;
+    background: rgba(23, 60, 82, 0.16);
+  }
+
+  .progress-ui small {
+    color: #52666d;
+  }
+
+  .milestone-panel {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 10px;
+    width: auto;
+    max-width: none;
+    max-height: min(39svh, 330px);
+    padding: 14px 16px 12px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 -12px 34px rgba(15, 48, 65, 0.18);
+    transform: none;
+  }
+
+  .milestone-panel.is-left {
+    right: 10px;
+    left: 10px;
+  }
+
+  .milestone-panel-actions {
+    top: 10px;
+    right: 10px;
+  }
+
+  .milestone-panel-actions .milestone-panel-close {
+    width: 40px;
+    min-height: 40px;
+  }
+
+  .milestone-panel .stage-context {
+    max-width: calc(100% - 44px);
+    margin-bottom: 5px;
+    font-size: 10px;
+  }
+
+  .milestone-panel .chapter-title,
+  .milestone-panel .kicker {
+    font-size: 8px;
+  }
+
+  .milestone-panel h2 {
+    margin: 7px 42px 4px 0;
+    font-size: clamp(18px, 5vw, 22px);
+    line-height: 1.12;
+  }
+
+  .milestone-panel h3 {
+    margin: 0 0 5px;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  .milestone-panel .milestone-summary {
+    display: -webkit-box;
+    margin: 5px 0 2px;
+    font-size: 12px;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+  }
+
+  .milestone-panel-more {
+    min-height: 40px;
+    margin-top: 7px;
+    padding-inline: 12px;
+  }
+
+  .milestone-panel-details:not([hidden]) {
+    max-height: min(20svh, 170px);
+    padding-right: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .milestone-panel-details ul {
+    margin: 8px 0;
+  }
+
+  .milestone-panel-details li {
+    padding-block: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .milestone-panel-details .upgrade {
+    padding: 8px;
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
+  .milestone-dots {
+    bottom: calc(min(39svh, 330px) + 18px + env(safe-area-inset-bottom));
+    width: calc(100% - 24px);
+    max-width: 100%;
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 6px 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .milestone-dots::-webkit-scrollbar {
+    display: none;
+  }
+
+  .milestone-dots .dot-stage {
+    flex: 0 0 auto;
+  }
+
+  .milestone-dots button {
+    width: 30px;
+    min-width: 30px;
+    min-height: 34px;
+    justify-content: center;
+  }
+
+  .journey-album-trigger,
+  .journey-album-trigger.is-right {
+    top: calc(112px + env(safe-area-inset-top));
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 12px;
+    background: rgba(15, 48, 65, 0.92);
+  }
+
+  .journey-album-trigger small {
+    display: none;
+  }
+
+  .milestone-reopen {
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    min-height: 44px;
+  }
+
+  .journey-back-top {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    min-height: 44px;
+  }
+
+  .journey-home-teaser h2 > span {
+    white-space: normal;
+  }
+
+  .journey-home-teaser .journey-start-button {
+    min-height: 52px;
+  }
+
+  .profile-contact-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-cv-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 390px) {
+  .topbar {
+    padding-inline: 10px;
+  }
+
+  .topbar .logo span {
+    font-size: 12px;
+  }
+
+  .topbar nav a,
+  .topbar nav button {
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+
+  .journey-screen-intro {
+    padding-inline: 14px;
+  }
+
+  .milestone-panel {
+    max-height: min(42svh, 310px);
+    padding-inline: 13px;
+  }
+
+  .milestone-dots {
+    bottom: calc(min(42svh, 310px) + 18px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar nav {
+    scroll-behavior: auto;
+  }
+}
