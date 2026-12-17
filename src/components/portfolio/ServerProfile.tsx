@@ -13,6 +13,7 @@ const archiveCopy = {
       "Bảy năm kinh nghiệm sản xuất và chất lượng, tiếp nối bằng phát triển phần mềm, đào tạo và số hóa quy trình.",
     englishCv: "English CV",
     chineseCv: "中文简历",
+    vietnameseCv: "CV tiếng Việt",
     download: "Tải PDF",
     source: "Mã nguồn GitHub",
   },
@@ -23,6 +24,7 @@ const archiveCopy = {
       "Seven years in manufacturing and quality, followed by work in software, training and process digitization.",
     englishCv: "English CV",
     chineseCv: "Chinese CV",
+    vietnameseCv: "Vietnamese CV",
     download: "Download PDF",
     source: "GitHub source",
   },
@@ -32,8 +34,30 @@ const archiveCopy = {
     intro: "七年制造与质量经验，随后投入软件开发、培训和流程数字化。",
     englishCv: "English CV",
     chineseCv: "中文简历",
+    vietnameseCv: "越南语简历",
     download: "下载PDF",
     source: "GitHub源代码",
+  },
+} as const;
+
+const projectSectionLabels = {
+  vi: {
+    fpt: "Dự án phần mềm tiêu biểu",
+    solutions: "Sản phẩm số thực tế",
+    teaching: "Chuyên đề giảng dạy",
+    details: "Chi tiết dự án",
+  },
+  en: {
+    fpt: "Selected software projects",
+    solutions: "Real-world digital products",
+    teaching: "Teaching case studies",
+    details: "Project details",
+  },
+  zh: {
+    fpt: "精选软件项目",
+    solutions: "实际数字产品",
+    teaching: "教学专题",
+    details: "查看项目",
   },
 } as const;
 
@@ -332,7 +356,15 @@ export default function ServerProfile({ language }: { language: Language }) {
               GitHub · MarcusTr98 <ArrowIcon />
             </a>
           </div>
-          <div className="profile-cv-links" aria-label="Download CV">
+          <div className="profile-cv-links" aria-label={t.download}>
+            <a href={cvByLanguage.vi} download>
+              <b>VI</b>
+              <span>
+                {t.vietnameseCv}
+                <small>{t.download}</small>
+              </span>
+              <ArrowIcon direction="down" />
+            </a>
             <a href={cvByLanguage.en} download>
               <b>EN</b>
               <span>
@@ -392,23 +424,15 @@ export default function ServerProfile({ language }: { language: Language }) {
             {(milestone.id === "fpt" || milestone.id === "solutions") && (
               <div
                 className="education-projects"
-                aria-label={
-                  language === "en"
-                    ? milestone.id === "fpt"
-                      ? "Selected software projects"
-                      : "Real-world digital products"
-                    : milestone.id === "fpt"
-                      ? "Dự án phần mềm tiêu biểu"
-                      : "Sản phẩm số thực tế"
-                }
+                aria-label={projectSectionLabels[language][milestone.id]}
               >
                 {(milestone.id === "fpt" ? fptProjects[language] : solutionsProjects[language]).map(
                   (project) => (
                     <a
                       className={`education-project-card${"featured" in project && project.featured ? " is-featured" : ""}`}
-                      href={`/cases/${project.slug}${language === "en" ? ".en" : ""}.html`}
+                      href={`/cases/${project.slug}${language === "vi" ? "" : ".en"}.html`}
                       key={project.slug}
-                      aria-label={`${project.title} · ${language === "en" ? "Project details" : "Chi tiết dự án"}`}
+                      aria-label={`${project.title} · ${projectSectionLabels[language].details}`}
                     >
                       {"featured" in project && project.featured && (
                         <span className="featured-project-star" aria-hidden="true">
@@ -433,7 +457,7 @@ export default function ServerProfile({ language }: { language: Language }) {
             {milestone.id === "teaching" && (
               <div
                 className="education-projects teaching-studies"
-                aria-label={language === "en" ? "Teaching case studies" : "Chuyên đề giảng dạy"}
+                aria-label={projectSectionLabels[language].teaching}
               >
                 {teachingStudies[language].map((study) => (
                   <a
@@ -464,7 +488,7 @@ export default function ServerProfile({ language }: { language: Language }) {
                 <a
                   className="timeline-project"
                   href={
-                    language === "en" ? "/cases/train-to-role.en.html" : "/cases/train-to-role.html"
+                    language === "vi" ? "/cases/train-to-role.html" : "/cases/train-to-role.en.html"
                   }
                 >
                   <span>{trainToRoleLink[language].label}</span>
@@ -473,7 +497,7 @@ export default function ServerProfile({ language }: { language: Language }) {
                 </a>
                 <a
                   className="timeline-project"
-                  href={language === "en" ? "/cases/lean-sweep.en.html" : "/cases/lean-sweep.html"}
+                  href={language === "vi" ? "/cases/lean-sweep.html" : "/cases/lean-sweep.en.html"}
                 >
                   <span>{leanSweepLink[language].label}</span>
                   <h4>{leanSweepLink[language].title}</h4>
@@ -482,9 +506,9 @@ export default function ServerProfile({ language }: { language: Language }) {
                 <a
                   className="timeline-project"
                   href={
-                    language === "en"
-                      ? "/cases/tpm-machine-tools.en.html"
-                      : "/cases/tpm-handover.html"
+                    language === "vi"
+                      ? "/cases/tpm-handover.html"
+                      : "/cases/tpm-machine-tools.en.html"
                   }
                 >
                   <span>{tpmHandoverLink[language].label}</span>

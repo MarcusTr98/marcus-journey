@@ -6,8 +6,9 @@ import type { Language } from "@/types";
 import ArrowIcon from "@/components/ArrowIcon";
 
 const cvOptions = {
+  vi: { flag: "🇻🇳", name: "Tiếng Việt", code: "VI" },
   en: { flag: "🇬🇧", name: "English", code: "EN" },
-  zh: { flag: "🇨🇳", name: "中文", code: "中文" },
+  zh: { flag: "🇨🇳", name: "中文", code: "ZH" },
 } as const;
 
 const labels = {
@@ -41,8 +42,12 @@ export default function CvCenter({
   language: Language;
   onClose: () => void;
 }) {
-  const [selected, setSelected] = useState<CvLanguage>(language === "zh" ? "zh" : "en");
+  const [selected, setSelected] = useState<CvLanguage>(language);
   const t = labels[language];
+
+  useEffect(() => {
+    setSelected(language);
+  }, [language]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => event.key === "Escape" && onClose();
@@ -86,7 +91,9 @@ export default function CvCenter({
               >
                 <span aria-hidden="true">{option.flag}</span>
                 <strong>{option.name}</strong>
-                <small>{t.preview} <ArrowIcon direction="right" /></small>
+                <small>
+                  {t.preview} <ArrowIcon direction="right" />
+                </small>
               </button>
             );
           })}
@@ -101,7 +108,8 @@ export default function CvCenter({
             href={cvByLanguage[selected]}
             download={`Marcus-Tran-CV-${cvOptions[selected].code}.pdf`}
           >
-            {cvOptions[selected].flag} {t.download} · {cvOptions[selected].name} <ArrowIcon direction="down" />
+            {cvOptions[selected].flag} {t.download} · {cvOptions[selected].name}{" "}
+            <ArrowIcon direction="down" />
           </a>
         </div>
       </section>

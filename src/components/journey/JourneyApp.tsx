@@ -324,6 +324,15 @@ export default function JourneyApp({
                 <br className="hero-name-break" />
                 <i>TRAN</i>
               </h1>
+              <p className="hero-subtitle">{t.subtitle}</p>
+              <div className="hero-actions">
+                <a className="main-cta" href="#case-studies">
+                  {t.caseStudies} <ArrowIcon direction="right" />
+                </a>
+                <a className="download-cta" href={`/${language}/journey`}>
+                  {t.experience3d} <ArrowIcon direction="right" />
+                </a>
+              </div>
             </div>
           </section>
           {children}
@@ -543,9 +552,15 @@ export default function JourneyApp({
             ))}
           </p>
           <div>
-            <button onClick={() => setCvOpen(true)}>{t.cv} <ArrowIcon /></button>
-            <button onClick={() => setQuick(true)}>{t.projects} <ArrowIcon /></button>
-            <a href={`mailto:${profile.email}`}>{t.contact} <ArrowIcon /></a>
+            <button onClick={() => setCvOpen(true)}>
+              {t.cv} <ArrowIcon />
+            </button>
+            <button onClick={() => setQuick(true)}>
+              {t.projects} <ArrowIcon />
+            </button>
+            <a href={`mailto:${profile.email}`}>
+              {t.contact} <ArrowIcon />
+            </a>
             <a href={profile.github} target="_blank" rel="noreferrer">
               {t.github} <ArrowIcon />
             </a>

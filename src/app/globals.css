@@ -198,6 +198,12 @@ select:focus-visible {
 .hero-copy .hero-summary {
   margin: 0;
 }
+.hero-copy .hero-subtitle {
+  max-width: 48ch;
+  margin: 0;
+  color: #334f58;
+  font: 400 clamp(17px, 1.8vw, 23px)/1.5 var(--font-display);
+}
 .garage .kicker {
   color: #52666d;
 }
@@ -992,6 +998,9 @@ select:focus-visible {
   grid-template-columns: 1fr 1fr;
   gap: 9px;
 }
+.profile-cv-links a:first-child {
+  grid-column: 1 / -1;
+}
 .profile-cv-links a {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1648,7 +1657,9 @@ select:focus-visible {
   background: #fff;
   color: var(--ink);
   text-decoration: none;
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
 }
 .seo-profile-grid .timeline-project:hover {
   border-color: var(--orange);
@@ -1695,7 +1706,10 @@ select:focus-visible {
   background: #fff;
   color: var(--ink);
   text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
 }
 .seo-profile-grid .education-project-card > .education-project-image {
   display: block;
@@ -2256,11 +2270,23 @@ select:focus-visible {
   transform: translateY(-2px) scale(1.03);
 }
 @keyframes journeyInviteWiggle {
-  0%, 82%, 100% { transform: rotate(0) scale(1); }
-  85% { transform: rotate(-1.5deg) scale(1.015); }
-  88% { transform: rotate(1.5deg) scale(1.015); }
-  91% { transform: rotate(-1deg) scale(1.01); }
-  94% { transform: rotate(0.6deg) scale(1.005); }
+  0%,
+  82%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  85% {
+    transform: rotate(-1.5deg) scale(1.015);
+  }
+  88% {
+    transform: rotate(1.5deg) scale(1.015);
+  }
+  91% {
+    transform: rotate(-1deg) scale(1.01);
+  }
+  94% {
+    transform: rotate(0.6deg) scale(1.005);
+  }
 }
 @media (max-width: 850px) {
   .journey-screen-intro {
@@ -3110,9 +3136,18 @@ select:focus-visible {
 }
 
 /* Tighten the contact panel around the identity and links. */
-.seo-profile .profile-contact-card{gap:12px;padding:18px}
-.seo-profile .profile-identity{gap:5px;padding-bottom:10px}
-.seo-profile .profile-contact-links{padding:10px 0;gap:8px 14px}
+.seo-profile .profile-contact-card {
+  gap: 12px;
+  padding: 18px;
+}
+.seo-profile .profile-identity {
+  gap: 5px;
+  padding-bottom: 10px;
+}
+.seo-profile .profile-contact-links {
+  padding: 10px 0;
+  gap: 8px 14px;
+}
 
 /* Tighten the transition into the journey and make the portfolio headings scan clearly. */
 .seo-profile {
