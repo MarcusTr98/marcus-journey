@@ -62,7 +62,11 @@ test("career chapters, portrait and archived reports", async ({ page }) => {
   await expect(page.locator(".pathway")).toContainText("VHunter Event");
   await page.locator(".chapters button").nth(2).click();
   await expect(page.locator(".pathway")).toContainText("Freelance");
-  await expect(page.locator(".pathway article")).toHaveCount(3);
+  await expect(page.locator(".pathway article")).toHaveCount(1);
+  await page.getByRole("button", { name: "Trang 2" }).click();
+  await expect(page.locator(".pathway")).toContainText("Giảng dạy công nghệ");
+  await page.getByRole("button", { name: "Trang 3" }).click();
+  await expect(page.locator(".pathway")).toContainText("Giáo dục cộng đồng");
   expect(
     await page.locator(".business img").evaluate((img) => {
       for (let e: Element | null = img; e; e = e.parentElement)

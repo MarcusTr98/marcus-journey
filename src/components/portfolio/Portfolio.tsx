@@ -99,7 +99,7 @@ export default function Portfolio({
   const nav = [
     ["projects", t("Dự án phần mềm", "Software projects", "软件项目")],
     ["about", t("Hành trình", "Experience", "经历")],
-    ["case-studies", t("Kinh nghiệm thực tiễn", "Field experience", "实践案例")],
+    ["case-studies", t("Kinh nghiệm ngoài lập trình", "Beyond programming", "编程之外的经历")],
     ["contact", copy[language].contact],
   ];
   const themes = [
@@ -149,7 +149,7 @@ export default function Portfolio({
   const [chapter, setChapter] = useState(0);
   const [page, setPage] = useState(0);
   const rows = chapters[chapter].rows;
-  const size = chapter === 1 ? 1 : 3;
+  const size = 1;
   const pages = Math.ceil(rows.length / size);
   return (
     <div className="folio">

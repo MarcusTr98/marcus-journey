@@ -843,26 +843,22 @@
   gap: 5px;
   color: var(--cool);
 }
-.skillGrid > div,
-.tags span {
+.skillGrid > div {
   --tone: var(--cool);
 }
-.skillGrid > div:nth-child(2),
-.tags span:nth-child(4n + 2) {
+.skillGrid > div:nth-child(2) {
   --tone: var(--hot);
 }
-.skillGrid > div:nth-child(3),
-.tags span:nth-child(4n + 3) {
+.skillGrid > div:nth-child(3) {
   --tone: var(--ok);
 }
-.skillGrid > div:nth-child(4),
-.tags span:nth-child(4n) {
+.skillGrid > div:nth-child(4) {
   --tone: var(--red);
 }
 .folio .tags span {
-  border: 1px solid color-mix(in srgb, var(--tone) 42%, white);
-  color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 4%, white);
+  border: 1px solid var(--edge);
+  color: var(--txt);
+  background: var(--surface);
   padding: 4px 9px;
   border-radius: 9px;
 }
