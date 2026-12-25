@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { cvByLanguage, type CvLanguage } from "@/data/profile";
 import type { Language } from "@/types";
+import { Dialog, DialogContent, DialogPrimitive, DialogClose } from "@/components/ui/dialog";
 import ArrowIcon from "@/components/ArrowIcon";
 
 const cvOptions = {
@@ -44,39 +45,41 @@ export default function CvCenter({
 }) {
   const [selected, setSelected] = useState<CvLanguage>(language);
   const t = labels[language];
-
+  const [closing, setClosing] = useState(false);
   useEffect(() => {
-    setSelected(language);
-  }, [language]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => event.key === "Escape" && onClose();
-    addEventListener("keydown", onKeyDown);
-    document.body.classList.add("modal-open");
-    return () => {
-      removeEventListener("keydown", onKeyDown);
-      document.body.classList.remove("modal-open");
-    };
-  }, [onClose]);
+    if (!closing) return;
+    const timer = setTimeout(onClose, 180);
+    return () => clearTimeout(timer);
+  }, [closing, onClose]);
+  const previous = useRef<HTMLElement | null>(
+    typeof document === "undefined" ? null : (document.activeElement as HTMLElement),
+  );
 
   return (
-    <div
-      className="cv-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="cv-title"
-      onMouseDown={(event) => event.target === event.currentTarget && onClose()}
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) {
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) onClose();
+          else setClosing(true);
+        }
+      }}
     >
-      <section className="cv-center">
+      <DialogContent
+        data-closing={closing}
+        onCloseAutoFocus={(e) => {
+          e.preventDefault();
+          previous.current?.focus();
+        }}
+        showCloseButton={false}
+      >
         <header>
           <div>
             <span className="kicker">MARCUS TRAN · CV</span>
-            <h2 id="cv-title">{t.title}</h2>
-            <p>{t.hint}</p>
+            <DialogPrimitive.Title>{t.title}</DialogPrimitive.Title>
+            <DialogPrimitive.Description>{t.hint}</DialogPrimitive.Description>
           </div>
-          <button onClick={onClose} aria-label={t.close}>
-            {t.close} ×
-          </button>
+          <DialogClose aria-label={t.close}>{t.close} ×</DialogClose>
         </header>
         <div className="cv-language-list" role="tablist" aria-label="CV language">
           {(Object.keys(cvOptions) as CvLanguage[]).map((key) => {
@@ -87,6 +90,17 @@ export default function CvCenter({
                 className={selected === key ? "is-active" : ""}
                 onClick={() => setSelected(key)}
                 role="tab"
+                tabIndex={selected === key ? 0 : -1}
+                onKeyDown={(e) => {
+                  if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+                  e.preventDefault();
+                  const keys = Object.keys(cvOptions) as CvLanguage[];
+                  const index =
+                    (keys.indexOf(key) + (e.key === "ArrowRight" ? 1 : -1) + keys.length) %
+                    keys.length;
+                  setSelected(keys[index]);
+                  (e.currentTarget.parentElement?.children[index] as HTMLElement)?.focus();
+                }}
                 aria-selected={selected === key}
               >
                 <span aria-hidden="true">{option.flag}</span>
@@ -112,7 +126,7 @@ export default function CvCenter({
             <ArrowIcon direction="down" />
           </a>
         </div>
-      </section>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

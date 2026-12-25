@@ -18,18 +18,22 @@ test("Vietnamese landing, commercial links and timeline", async ({ page }) => {
 });
 test("themes persist across localized detail pages", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.getByRole("button", { name: "Dark", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Monochrome", exact: true })).toHaveCount(0);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.getByRole("button", { name: "Monochrome" }).click();
+  await page.getByRole("button", { name: "Dark" }).click();
   await page.goto("/zh/work/training");
-  await expect(page.locator(".detail")).toHaveCSS("filter", "grayscale(1)");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.frameLocator(".kaizenReport").locator("html")).toHaveAttribute(
+    "data-theme",
+    "dark",
+  );
   await expect(page.locator("article")).toContainText("模拟");
   await page.goto("/cases/usb-guardian.en.html");
   await expect(page.locator("article")).toContainText(".NET 10");
 });
 test("CV preview and download", async ({ page }) => {
   await page.goto("/vi");
-  await page.getByRole("button", { name: "Đơn sắc" }).click();
+  await page.getByRole("button", { name: "Tối", exact: true }).click();
   await page.getByRole("button", { name: "Tải CV", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("tab")).toHaveCount(3);
@@ -55,7 +59,7 @@ test("3D route opens separately", async ({ page }) => {
 
 test("career chapters, portrait and archived reports", async ({ page }) => {
   await page.goto("/vi");
-  await page.getByRole("button", { name: "Đơn sắc" }).click();
+  await page.getByRole("button", { name: "Tối", exact: true }).click();
   await expect(page.locator(".chapters button")).toHaveCount(3);
   await page.locator(".chapters button").nth(1).click();
   await page.getByRole("button", { name: "Trang 2" }).click();
@@ -83,4 +87,56 @@ test("career chapters, portrait and archived reports", async ({ page }) => {
     "src",
     "https://marcustr98.github.io/github-mastery/",
   );
+});
+
+test("language, navigation and accessible skill filters", async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await page.getByRole("combobox", { name: "Language" }).click();
+  await page.getByRole("option", { name: "VI" }).click();
+  await expect(page).toHaveURL(/\/vi$/);
+  if (isMobile) {
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("dialog").getByText("Dự án phần mềm").click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+  const java = page.getByRole("button", { name: /^Java · 3/ });
+  await java.click();
+  await expect(page.locator("#projects .project")).toHaveCount(3);
+  await page.getByRole("button", { name: "Tất cả" }).click();
+  await expect(page.locator("#projects .project")).toHaveCount(8);
+  await expect(page.getByRole("button", { name: /^React · 0/ })).toBeDisabled();
+});
+test("swipe, dark CV contrast, and copy confirmation", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-write"]);
+  await page.goto("/vi");
+  await page.getByRole("button", { name: "Tối", exact: true }).click();
+  await page.getByRole("button", { name: "Tải CV", exact: true }).click();
+  await expect(page.getByRole("dialog")).toHaveCSS("background-color", "rgb(18, 18, 21)");
+  await page.keyboard.press("Escape");
+  await page.locator(".chapters button").nth(2).click();
+  const path = page.locator(".pathway");
+  await path.dispatchEvent("touchstart", {
+    touches: [{ identifier: 1, clientX: 240, clientY: 300 }],
+  });
+  await path.dispatchEvent("touchend", {
+    changedTouches: [{ identifier: 1, clientX: 80, clientY: 310 }],
+  });
+  await expect(path).toContainText("Giảng dạy công nghệ");
+  await page.getByRole("button", { name: "Sao chép email" }).click();
+  await expect(page.getByText("Đã sao chép")).toBeVisible();
+});
+
+test("readable Kaizen panels in dark mode", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("marcus-appearance", "dark"));
+  for (const id of ["training", "waste", "tpm"]) {
+    await page.goto("/vi/work/" + id, { waitUntil: "domcontentloaded" });
+    const frame = page.frameLocator(".kaizenReport");
+    await expect(frame.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(frame.locator("main h2").first()).toBeVisible();
+    if (id === "training") {
+      await expect(frame.locator(".c h3").first()).toHaveCSS("color", "rgb(177, 206, 255)");
+      await expect(frame.locator(".c").first()).toHaveCSS("background-color", "rgb(29, 29, 35)");
+    }
+  }
 });

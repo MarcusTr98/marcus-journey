@@ -1,12 +1,13 @@
+import { ThemeProvider } from "next-themes";
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource/jetbrains-mono/400.css";
 import "./globals.css";
-import "./portfolio.css";
 import "./fonts.css";
 import "../styles/cv-center.css";
 import "../styles/memory-landmarks.css";
 import "../styles/mobile.css";
+import "./portfolio.css";
 import { profile } from "@/data/profile";
 export const metadata: Metadata = {
   metadataBase: new URL("https://marcus-journey.vercel.app"),
@@ -51,15 +52,16 @@ const personSchema = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{const root=document.documentElement;root.dataset.theme=localStorage.getItem("marcus-theme")==="mono"?"mono":"light";root.lang=location.pathname.split("/")[1]||"vi"}catch{}`,
-          }}
-        />
-      </head>
       <body>
-        {children}
+        <ThemeProvider
+          attribute="data-theme"
+          storageKey="marcus-appearance"
+          defaultTheme="light"
+          enableSystem={false}
+          themes={["light", "dark"]}
+        >
+          {children}
+        </ThemeProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

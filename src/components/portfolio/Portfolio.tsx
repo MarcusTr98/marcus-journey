@@ -14,9 +14,6 @@ import {
   Copy,
   Mail,
   Phone,
-  Sun,
-  Contrast,
-  Check,
   Route,
   MapPin,
   PanelsTopLeft,
@@ -29,16 +26,23 @@ import {
   BookOpen,
   ArrowLeft,
   ArrowRight,
-  Menu,
-  X,
 } from "lucide-react";
 import { career } from "@/data/career";
 import { portfolio } from "@/data/portfolio";
 import { profile } from "@/data/profile";
 import { allExperience, copy } from "@/data/i18n";
-import { languages } from "@/data/locales";
 import type { Language } from "@/types";
-import CvCenter from "./CvCenter";
+import dynamic from "next/dynamic";
+import { useTheme } from "next-themes";
+import { AnimatePresence, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import Navigation from "./Navigation";
+import { Hint, Indicator, Effects, spotlight, useAppear } from "./Effects";
+const CopyNotice = dynamic(() => import("./CopyNotice"), { ssr: false });
+const CvCenter = dynamic(() => import("./CvCenter"), { ssr: false });
+const normalize = (tech: string) => tech.replace(/ \d+$/, "");
 
 const icons = {
   tasks: PanelsTopLeft,
@@ -72,7 +76,11 @@ function Clock() {
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
   }, []);
-  return <time>{time}</time>;
+  return (
+    <time>
+      <span key={time}>{time}</span>
+    </time>
+  );
 }
 export default function Portfolio({
   language,
@@ -85,15 +93,19 @@ export default function Portfolio({
 }) {
   const { t, projects, cases, groups, simulation, ongoing } = portfolio(language);
   const experience = allExperience(language);
-  const [theme, setTheme] = useState("light");
+  useAppear();
+  const reduced = useReducedMotion();
+  const [loaded, setLoaded] = useState(false);
+  const [skill, setSkill] = useState("");
+  const matches = (p: (typeof projects)[number], name: string) =>
+    p.stack.some((x) => normalize(x) === normalize(name));
+  const drag = useRef<[number, number] | null>(null);
+  const [direction, setDirection] = useState(1);
+
+  const [copied, setCopied] = useState(0);
   const [cv, setCv] = useState(false);
-  const [menu, setMenu] = useState(false);
+
   const [filter, setFilter] = useState("");
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme || "light");
-    document.documentElement.lang = language;
-  }, [language]);
   const home = "/" + language;
   const work = home + "/work/";
   const nav = [
@@ -102,10 +114,6 @@ export default function Portfolio({
     ["case-studies", t("Kinh nghiệm ngoài lập trình", "Beyond programming", "编程之外的经历")],
     ["contact", copy[language].contact],
   ];
-  const themes = [
-    ["light", Sun, t("Sáng", "Light", "浅色")],
-    ["mono", Contrast, t("Đơn sắc", "Monochrome", "单色")],
-  ] as const;
   const project = projects.find((p) => p.id === slug);
   const study = cases.find((p) => p.id === slug);
   const article = articles.find((a) => a.id === slug);
@@ -151,475 +159,532 @@ export default function Portfolio({
   const rows = chapters[chapter].rows;
   const size = 1;
   const pages = Math.ceil(rows.length / size);
+  function move(next: number) {
+    if (next < 0 || next >= pages || next === page) return;
+    setDirection(next > page ? 1 : -1);
+    setPage(next);
+  }
   return (
-    <div className="folio">
-      <header className="mast">
-        <div className="wrap flex items-center justify-between">
-          <a className="brand" href={home}>
-            <b>
-              M<span>.</span>
-            </b>{" "}
-            Marcus Journey
-          </a>
-          <nav className={menu ? "open" : ""}>
-            {nav.map(([id, name]) => (
-              <a key={id} href={home + "#" + id} onClick={() => setMenu(false)}>
-                {name}
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2">
-            <div className="switch">
-              {themes.map(([id, Icon, label]) => (
-                <button
-                  key={id}
-                  aria-label={label}
-                  title={label}
-                  aria-pressed={theme === id}
-                  onClick={() => {
-                    setTheme(id);
-                    document.documentElement.dataset.theme = id;
-                    try {
-                      localStorage.setItem("marcus-theme", id);
-                    } catch {}
-                  }}
-                >
-                  <Icon size={16} />
-                </button>
-              ))}
-            </div>
-            <select
-              aria-label="Language"
-              value={language}
-              onChange={(e) =>
-                location.assign(
-                  "/" + e.target.value + (slug ? "/work/" + slug : "") + location.hash,
-                )
-              }
-            >
-              {languages.map((l) => (
-                <option value={l} key={l}>
-                  {l.toUpperCase()}
-                </option>
-              ))}
-            </select>
-            <button
-              className="burger"
-              aria-label="Menu"
-              aria-expanded={menu}
-              onClick={() => setMenu(!menu)}
-            >
-              {menu ? <X /> : <Menu />}
-            </button>
-          </div>
-        </div>
-      </header>
-      <main className="wrap">
-        {item ? (
-          <article className="detail">
-            <a href={home + (project ? "#projects" : article ? "#blog" : "#case-studies")}>
-              <ArrowLeft size={18} /> {project ? nav[0][1] : article ? "Blog" : nav[2][1]}
-            </a>
-            <div className="tile">
-              <div className="productHead">
-                <ProjectIcon id={item.id} />
-                {project?.url && (
-                  <a className="cta" href={project.url} target="_blank" rel="noreferrer">
-                    {project.id === "mastery"
-                      ? t("Học trực tuyến", "Start learning", "在线学习")
-                      : t("Mở trang sản phẩm", "Open product site", "打开产品主页")}
-                    <ArrowUpRight />
-                  </a>
-                )}
-              </div>
-              <small>
-                {item.date} · {project?.group || (article ? "Blog" : "Case study")}
-              </small>
-              <h1>{item.title}</h1>
-              {study?.id === "events" && (
-                <a
-                  className="eventSite"
-                  href="https://event.vhunter.vn/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  VHunter Event <ArrowUpRight size={16} />
+    <Effects>
+      <div className="folio">
+        <Navigation language={language} slug={slug} nav={nav} />
+        <main className="wrap">
+          {item ? (
+            <article className="detail">
+              <BlurFade blur="3px" duration={0.35}>
+                <a href={home + (project ? "#projects" : article ? "#blog" : "#case-studies")}>
+                  <ArrowLeft size={18} /> {project ? nav[0][1] : article ? "Blog" : nav[2][1]}
                 </a>
-              )}
-              {article?.content[language].paragraphs.map((text, i) => (
-                <p key={i}>{text}</p>
-              ))}
-              {project && (
-                <>
-                  <p>{project.intro}</p>
-                  <div className="tags">
-                    {project.stack.map((s) => (
-                      <span key={s}>
-                        <TechLogo name={s} />
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </>
-              )}
-              {study?.metric && <p className="note">{simulation}</p>}
-              {report && <Report html={report} title={item.title} />}
-              {original && (
-                <>
-                  <h2>{original.role}</h2>
-                  <p>{original.summary}</p>
-                  <ul>
-                    {original.highlights.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {(!report || language === "zh") &&
-                steps?.map((s, i) => (
-                  <section key={s}>
-                    <h2>
-                      {
-                        [
-                          project
-                            ? t("Bài toán thực tế", "Use case", "使用场景")
-                            : t("Bối cảnh", "Context", "背景"),
-                          project
-                            ? t("Cách hoạt động", "How it works", "工作原理")
-                            : t("Cách thực hiện", "Approach", "实施"),
-                          project
-                            ? t("Triển khai", "Delivery", "交付")
-                            : study?.id === "events"
-                              ? t("Vận hành tại hiện trường", "On-site delivery", "现场执行")
-                              : t("Kết quả", "Outcome", "成果"),
-                        ][i]
-                      }
-                    </h2>
-                    <p>{s}</p>
-                  </section>
-                ))}
-              {project?.url && (
-                <>
-                  {project.id !== "response" && (
-                    <iframe
-                      className="sitePreview"
-                      title={project.title}
-                      loading="lazy"
-                      src={project.url}
-                      sandbox="allow-scripts allow-same-origin allow-popups allow-downloads"
-                      referrerPolicy="no-referrer"
-                    />
-                  )}
-                </>
-              )}
-            </div>
-          </article>
-        ) : (
-          <>
-            <section className="hero">
-              <div className="intro tile">
-                <h1>
-                  Marcus Tran<span>.</span>
-                </h1>
-                <strong>Software Developer</strong>
-                <p>
-                  {t(
-                    "Bảy năm ở nhà máy dạy tôi cách tìm điểm nghẽn. Giờ tôi viết phần mềm để gỡ chúng, từ khâu giao việc trong một ca sản xuất đến cách cả lớp cùng luyện SQL.",
-                    "Seven years on the factory floor taught me to spot bottlenecks. Now I build software to remove them, from shift handovers to SQL practice for an entire class.",
-                    "七年的工厂经历让我学会发现流程瓶颈。如今，我用软件解决这些问题，从班组任务分配到全班一起练习 SQL。",
-                  )}
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <button className="cta" onClick={() => setCv(true)}>
-                    <ArrowDownToLine size={18} />
-                    {copy[language].cv}
-                  </button>
-                  <a className="cta secondary" href="#contact">
-                    {copy[language].contact}
-                    <ArrowUpRight size={18} />
-                  </a>
-                </div>
-              </div>
-              <a className="ride tile" href={home + "/journey"}>
-                <small>
-                  <Route size={18} /> {copy[language].journeyNav}
-                </small>
-                <ArrowUpRight />
-              </a>
-              <div className="location tile flex items-center justify-between">
-                <small>
-                  <MapPin size={16} />
-                  Hải Phòng, VN
-                </small>
-                <Clock />
-              </div>
-            </section>
-            <section
-              className="skillGrid"
-              aria-label={t("Kỹ năng lập trình", "Programming skills", "编程技能")}
-            >
-              {(
-                [
-                  ["Backend", Server, ["Java", "Spring Boot", "Go", "Node.js"]],
-                  ["Frontend", BrowserIcon, ["Vue 3", "React", "TypeScript", "Tailwind CSS"]],
-                  ["Desktop", Laptop, ["C#", ".NET", "WPF", "Wails"]],
-                  ["Database", Database, ["PostgreSQL", "SQL Server", "SQLite"]],
-                ] as const
-              ).map(([group, Icon, skills]) => (
-                <div className="tile" key={group}>
-                  <h3>
-                    <Icon size={14} />
-                    {group}
-                  </h3>
-                  <ul>
-                    {skills.map((skill) => (
-                      <li key={skill}>
-                        <TechLogo name={skill} />
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </section>
-            <section id="projects">
-              <div className="sectionHead">
-                <h2>
-                  {nav[0][1]}
-                  <span>.</span>
-                </h2>
-                <div className="filters">
-                  {["", ...groups].map((g) => (
-                    <button key={g} aria-pressed={filter === g} onClick={() => setFilter(g)}>
-                      {g || t("Tất cả", "All", "全部")}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="cards">
-                {projects
-                  .filter((p) => !filter || p.group === filter)
-                  .map((p) => (
-                    <a key={p.id} className="tile project" href={work + p.id}>
-                      <div className="flex items-center justify-between">
-                        <ProjectIcon id={p.id} />
+                <div className="tile">
+                  <div className="productHead">
+                    <ProjectIcon id={item.id} />
+                    {project?.url && (
+                      <a className="cta" href={project.url} target="_blank" rel="noreferrer">
+                        {project.id === "mastery"
+                          ? t("Học trực tuyến", "Start learning", "在线学习")
+                          : t("Mở trang sản phẩm", "Open product site", "打开产品主页")}
                         <ArrowUpRight />
-                      </div>
-                      <small>
-                        {p.group} · {p.date}
-                      </small>
-                      <h3>{p.title}</h3>
-                      <p>{p.intro}</p>
+                      </a>
+                    )}
+                  </div>
+                  <small>
+                    {item.date} · {project?.group || (article ? "Blog" : "Case study")}
+                  </small>
+                  <h1>{item.title}</h1>
+                  {study?.id === "events" && (
+                    <a
+                      className="eventSite"
+                      href="https://event.vhunter.vn/"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      VHunter Event <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                  {article?.content[language].paragraphs.map((text, i) => (
+                    <p key={i}>{text}</p>
+                  ))}
+                  {project && (
+                    <>
+                      <p>{project.intro}</p>
                       <div className="tags">
-                        {p.stack.slice(0, 4).map((s) => (
+                        {project.stack.map((s) => (
                           <span key={s}>
                             <TechLogo name={s} />
                             {s}
                           </span>
                         ))}
                       </div>
-                    </a>
-                  ))}
-              </div>
-            </section>
-            <section id="about">
-              <h2>
-                {nav[1][1]}
-                <span>.</span>
-              </h2>
-              <div className="journeyGrid">
-                <div className="chapters">
-                  {chapters.map((part, i) => (
-                    <button
-                      key={part.name}
-                      aria-pressed={i === chapter}
-                      onClick={() => {
-                        setChapter(i);
-                        setPage(0);
-                      }}
-                    >
-                      <span>0{i + 1}</span>
-                      <div>
-                        <small>{part.date}</small>
-                        {part.name}
-                      </div>
-                    </button>
-                  ))}
-                  <a href={home + "/journey"}>
-                    <Route size={18} />
-                    {copy[language].journeyNav}
-                    <ArrowUpRight size={16} />
-                  </a>
-                </div>
-                <div className="pathway" aria-live="polite">
-                  {rows.slice(page * size, (page + 1) * size).map(([date, title, text, ids]) => (
-                    <article key={title}>
-                      <div className="when">
-                        <small>{date}</small>
-                      </div>
-                      <div className="chapter tile">
-                        <h3>{title}</h3>
-                        <p>{text}</p>
-                        <div className="related">
-                          {ids.map((id) => (
-                            <a key={id} href={work + id}>
-                              {[...projects, ...cases].find((p) => p.id === id)?.title}
-                              <ArrowUpRight size={14} />
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                  {pages > 1 && (
-                    <div
-                      className="pageTabs"
-                      role="group"
-                      aria-label={t("Phân trang", "Pagination", "分页")}
-                    >
-                      <button
-                        disabled={!page}
-                        aria-label={t("Trang trước", "Previous", "上一页")}
-                        onClick={() => setPage(page - 1)}
-                      >
-                        <ArrowLeft size={16} />
-                      </button>
-                      {Array.from({ length: pages }, (_, n) => (
-                        <button
-                          key={n}
-                          aria-label={t("Trang", "Page", "页") + " " + (n + 1)}
-                          aria-pressed={page === n}
-                          onClick={() => setPage(n)}
-                        >
-                          {n + 1}
-                        </button>
-                      ))}
-                      <button
-                        disabled={page === pages - 1}
-                        aria-label={t("Trang sau", "Next", "下一页")}
-                        onClick={() => setPage(page + 1)}
-                      >
-                        <ArrowRight size={16} />
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </section>
-            <section id="case-studies">
-              <h2>
-                {nav[2][1]}
-                <span>.</span>
-              </h2>
-              <div className="cards">
-                {cases.map((c) => (
-                  <a key={c.id} className="tile project" href={work + c.id}>
-                    <small>{c.date}</small>
-                    <h3>{c.title}</h3>
-                    {c.metric ? (
-                      <p className="note">
-                        {simulation} <b>{c.metric}</b>
-                      </p>
-                    ) : (
-                      <p>{c.steps[0]}</p>
-                    )}
-                    <ArrowRight />
-                  </a>
-                ))}
-              </div>
-            </section>
-            {articles.length > 0 && (
-              <section id="blog">
-                <h2>Blog</h2>
-                {articles.map((a) => (
-                  <a key={a.id} href={work + a.id} className="file tile">
-                    <small>{a.date}</small>
-                    {a.content[language].title}
-                    <ArrowUpRight />
-                  </a>
-                ))}
-              </section>
-            )}
-          </>
-        )}
-        <section id="contact">
-          <div className="business tile">
-            <Image src="/images/marcus.jpg" width={921} height={921} alt="Marcus Tran" />
-            <div className="reach">
-              <small>Marcus Tran · Software Developer</small>
-              <h2>
-                {t("Liên hệ công việc", "Work enquiries", "工作联系")}
-                <span>.</span>
-              </h2>
-              <p>
-                {t(
-                  "Tôi đồng hành cùng các đơn vị trong quá trình chuyển đổi số, xây dựng giải pháp số hóa quy trình từ giao việc, quản lý hồ sơ đến tự động hóa báo cáo.",
-                  "I help organisations digitise everyday workflows, from assigning tasks and managing records to automating reports.",
-                  "我为各单位提供数字化转型支持，涵盖任务分配、档案管理和报表自动化。",
-                )}
-              </p>
-              <div className="channels">
-                <a href={"mailto:" + profile.email}>
-                  <Mail />
-                  {profile.email}
-                </a>
-                <button
-                  aria-label={t("Sao chép email", "Copy email", "复制邮箱")}
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(profile.email);
-                      setCopied(true);
-                      setTimeout(() => setCopied(false), 2200);
-                    } catch {
-                      window.prompt("Email", profile.email);
-                    }
-                  }}
-                >
-                  {copied ? (
-                    <>
-                      <Check />
-                      {t("Đã sao chép", "Copied", "已复制")}
                     </>
-                  ) : (
-                    <Copy />
                   )}
-                </button>
-                <a href={profile.phoneHref}>
-                  <Phone />
-                  {profile.phoneDisplay}
-                </a>
-                <a href={profile.github}>
-                  GitHub
+                  {study?.metric && <p className="note">{simulation}</p>}
+                  {report && <Report html={report} title={item.title} />}
+                  {original && (
+                    <>
+                      <h2>{original.role}</h2>
+                      <p>{original.summary}</p>
+                      <ul>
+                        {original.highlights.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {(!report || language === "zh") &&
+                    steps?.map((s, i) => (
+                      <section key={s}>
+                        <h2>
+                          {
+                            [
+                              project
+                                ? t("Bài toán thực tế", "Use case", "使用场景")
+                                : t("Bối cảnh", "Context", "背景"),
+                              project
+                                ? t("Cách hoạt động", "How it works", "工作原理")
+                                : t("Cách thực hiện", "Approach", "实施"),
+                              project
+                                ? t("Triển khai", "Delivery", "交付")
+                                : study?.id === "events"
+                                  ? t("Vận hành tại hiện trường", "On-site delivery", "现场执行")
+                                  : t("Kết quả", "Outcome", "成果"),
+                            ][i]
+                          }
+                        </h2>
+                        <p>{s}</p>
+                      </section>
+                    ))}
+                  {project?.url && (
+                    <>
+                      {project.id !== "response" && (
+                        <div className="previewHolder" aria-busy={!loaded}>
+                          <iframe
+                            onLoad={() => setLoaded(true)}
+                            className="sitePreview"
+                            title={project.title}
+                            loading="lazy"
+                            src={project.url}
+                            sandbox="allow-scripts allow-same-origin allow-popups allow-downloads"
+                            referrerPolicy="no-referrer"
+                          />
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </BlurFade>
+            </article>
+          ) : (
+            <>
+              <section className="hero">
+                <div className="intro tile magic" onPointerMove={spotlight}>
+                  <BlurFade blur="3px">
+                    <h1>
+                      Marcus Tran<span>.</span>
+                    </h1>
+                    <strong>Software Developer</strong>
+                    <p>
+                      {t(
+                        "Bảy năm ở nhà máy dạy tôi cách tìm điểm nghẽn. Giờ tôi viết phần mềm để gỡ chúng, từ khâu giao việc trong một ca sản xuất đến cách cả lớp cùng luyện SQL.",
+                        "Seven years on the factory floor taught me to spot bottlenecks. Now I build software to remove them, from shift handovers to SQL practice for an entire class.",
+                        "七年的工厂经历让我学会发现流程瓶颈。如今，我用软件解决这些问题，从班组任务分配到全班一起练习 SQL。",
+                      )}
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <button className="cta" onClick={() => setCv(true)}>
+                        <ArrowDownToLine size={18} />
+                        {copy[language].cv}
+                      </button>
+                      <a className="cta secondary" href="#contact">
+                        {copy[language].contact}
+                        <ArrowUpRight size={18} />
+                      </a>
+                    </div>
+                  </BlurFade>
+                </div>
+                <a className="ride tile" href={home + "/journey"}>
+                  <small>
+                    <Route size={18} /> {copy[language].journeyNav}
+                  </small>
                   <ArrowUpRight />
                 </a>
+                <div className="location tile flex items-center justify-between">
+                  <small>
+                    <MapPin size={16} />
+                    Hải Phòng, VN
+                  </small>
+                  <Clock />
+                </div>
+              </section>
+              <section
+                className="skillGrid"
+                aria-label={t("Kỹ năng lập trình", "Programming skills", "编程技能")}
+              >
+                {(
+                  [
+                    ["Backend", Server, ["Java", "Spring Boot", "Go", "Node.js"]],
+                    ["Frontend", BrowserIcon, ["Vue 3", "React", "TypeScript", "Tailwind CSS"]],
+                    ["Desktop", Laptop, ["C#", ".NET", "WPF", "Wails"]],
+                    ["Database", Database, ["PostgreSQL", "SQL Server", "SQLite"]],
+                  ] as const
+                ).map(([group, Icon, skills]) => (
+                  <div className="tile" key={group}>
+                    <h3>
+                      <Icon size={14} />
+                      {group}
+                    </h3>
+                    <ul>
+                      {skills.map((skill) => {
+                        const count = projects.filter((p) => matches(p, skill)).length;
+                        const label =
+                          skill +
+                          " · " +
+                          count +
+                          " " +
+                          t("dự án", count === 1 ? "project" : "projects", "个项目");
+                        return (
+                          <li key={skill}>
+                            <Hint label={label}>
+                              <button
+                                aria-label={label}
+                                aria-disabled={!count}
+                                onClick={() => {
+                                  if (!count) return;
+                                  setFilter("");
+                                  setSkill(skill);
+                                  document.getElementById("projects")?.scrollIntoView();
+                                }}
+                              >
+                                <TechLogo name={skill} />
+                                {skill}
+                              </button>
+                            </Hint>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </section>
+              <section id="projects">
+                <div className="sectionHead">
+                  <h2>
+                    {nav[0][1]}
+                    <span>.</span>
+                  </h2>
+                  <div className="filters">
+                    {skill && (
+                      <button aria-pressed="true" onClick={() => setSkill("")}>
+                        {skill} ×
+                      </button>
+                    )}
+                    {["", ...groups].map((g) => (
+                      <button
+                        key={g}
+                        aria-pressed={!skill && filter === g}
+                        onClick={() => {
+                          setFilter(g);
+                          setSkill("");
+                        }}
+                      >
+                        {!skill && filter === g && <Indicator id="filter" />}
+                        {g || t("Tất cả", "All", "全部")}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="cards">
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {projects
+                      .filter((p) => (skill ? matches(p, skill) : !filter || p.group === filter))
+                      .map((p) => (
+                        <m.a
+                          layout="position"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: reduced ? 0 : 0.24 }}
+                          key={p.id}
+                          className="tile project magic"
+                          onPointerMove={spotlight}
+                          href={work + p.id}
+                        >
+                          <div className="flex items-center justify-between">
+                            <ProjectIcon id={p.id} />
+                            <ArrowUpRight />
+                          </div>
+                          <small>
+                            {p.group} · {p.date}
+                          </small>
+                          <h3>{p.title}</h3>
+                          <p>{p.intro}</p>
+                          <div className="tags">
+                            {p.stack.slice(0, 4).map((s) => (
+                              <span key={s}>
+                                <TechLogo name={s} />
+                                {s}
+                              </span>
+                            ))}
+                          </div>
+                        </m.a>
+                      ))}
+                  </AnimatePresence>
+                </div>
+              </section>
+              <section id="about">
+                <h2>
+                  {nav[1][1]}
+                  <span>.</span>
+                </h2>
+                <div className="journeyGrid">
+                  <div className="chapters">
+                    {chapters.map((part, i) => (
+                      <button
+                        key={part.name}
+                        aria-pressed={i === chapter}
+                        onClick={() => {
+                          setDirection(i > chapter ? 1 : -1);
+                          setChapter(i);
+                          setPage(0);
+                        }}
+                      >
+                        {chapter === i && <Indicator id="chapter" />}
+                        <span>0{i + 1}</span>
+                        <div>
+                          <small>{part.date}</small>
+                          {part.name}
+                        </div>
+                      </button>
+                    ))}
+                    <a href={home + "/journey"}>
+                      <Route size={18} />
+                      {copy[language].journeyNav}
+                      <ArrowUpRight size={16} />
+                    </a>
+                  </div>
+                  <m.div
+                    layout="size"
+                    transition={{ duration: 0.28 }}
+                    className="pathway"
+                    aria-live="polite"
+                    onTouchStart={(e) => {
+                      drag.current =
+                        e.touches.length === 1
+                          ? [e.touches[0].clientX, e.touches[0].clientY]
+                          : null;
+                    }}
+                    onTouchEnd={(e) => {
+                      if (!drag.current) return;
+                      const [x, y] = drag.current;
+                      drag.current = null;
+                      const dx = e.changedTouches[0].clientX - x;
+                      if (
+                        Math.abs(dx) > 55 &&
+                        Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - y) * 1.5
+                      )
+                        move(page + (dx < 0 ? 1 : -1));
+                    }}
+                  >
+                    {rows.slice(page * size, (page + 1) * size).map(([date, title, text, ids]) => (
+                      <m.article
+                        key={title}
+                        initial={reduced ? false : { x: direction * 14, opacity: 0.45 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        transition={{ duration: 0.28 }}
+                      >
+                        <div className="when">
+                          <small>{date}</small>
+                        </div>
+                        <div className="chapter tile">
+                          <h3>{title}</h3>
+                          <p>{text}</p>
+                          <div className="related">
+                            {ids.map((id) => (
+                              <a key={id} href={work + id}>
+                                {[...projects, ...cases].find((p) => p.id === id)?.title}
+                                <ArrowUpRight size={14} />
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </m.article>
+                    ))}
+                    {pages > 1 && (
+                      <div
+                        className="pageTabs"
+                        role="group"
+                        aria-label={t("Phân trang", "Pagination", "分页")}
+                      >
+                        <button
+                          disabled={!page}
+                          aria-label={t("Trang trước", "Previous", "上一页")}
+                          onClick={() => move(page - 1)}
+                        >
+                          <ArrowLeft size={16} />
+                        </button>
+                        {Array.from({ length: pages }, (_, n) => (
+                          <button
+                            key={n}
+                            aria-label={t("Trang", "Page", "页") + " " + (n + 1)}
+                            aria-pressed={page === n}
+                            onClick={() => move(n)}
+                          >
+                            {n === page && <Indicator id="page" />}
+                            {n + 1}
+                          </button>
+                        ))}
+                        <button
+                          disabled={page === pages - 1}
+                          aria-label={t("Trang sau", "Next", "下一页")}
+                          onClick={() => move(page + 1)}
+                        >
+                          <ArrowRight size={16} />
+                        </button>
+                      </div>
+                    )}
+                  </m.div>
+                </div>
+              </section>
+              <section id="case-studies">
+                <h2>
+                  {nav[2][1]}
+                  <span>.</span>
+                </h2>
+                <div className="cards">
+                  {cases.map((c) => (
+                    <a key={c.id} className="tile project" href={work + c.id}>
+                      <small>{c.date}</small>
+                      <h3>{c.title}</h3>
+                      {c.metric ? (
+                        <p className="note">
+                          {simulation}{" "}
+                          <b aria-label={c.metric}>
+                            {!reduced && c.metric.includes("%") ? (
+                              <>
+                                −<NumberTicker value={parseInt(c.metric.slice(1))} />%
+                              </>
+                            ) : (
+                              c.metric
+                            )}
+                          </b>
+                        </p>
+                      ) : (
+                        <p>{c.steps[0]}</p>
+                      )}
+                      <ArrowRight />
+                    </a>
+                  ))}
+                </div>
+              </section>
+              {articles.length > 0 && (
+                <section id="blog">
+                  <h2>Blog</h2>
+                  {articles.map((a) => (
+                    <a key={a.id} href={work + a.id} className="file tile">
+                      <small>{a.date}</small>
+                      {a.content[language].title}
+                      <ArrowUpRight />
+                    </a>
+                  ))}
+                </section>
+              )}
+            </>
+          )}
+          <section id="contact">
+            <div className="business tile magic" onPointerMove={spotlight}>
+              <Image src="/images/marcus.jpg" width={921} height={921} alt="Marcus Tran" />
+              <div className="reach">
+                <small>Marcus Tran · Software Developer</small>
+                <h2>
+                  {t("Liên hệ công việc", "Work enquiries", "工作联系")}
+                  <span>.</span>
+                </h2>
+                <p>
+                  {t(
+                    "Tôi đồng hành cùng các đơn vị trong quá trình chuyển đổi số, xây dựng giải pháp số hóa quy trình từ giao việc, quản lý hồ sơ đến tự động hóa báo cáo.",
+                    "I help organisations digitise everyday workflows, from assigning tasks and managing records to automating reports.",
+                    "我为各单位提供数字化转型支持，涵盖任务分配、档案管理和报表自动化。",
+                  )}
+                </p>
+                <div className="channels">
+                  <a href={"mailto:" + profile.email}>
+                    <Mail />
+                    {profile.email}
+                  </a>
+                  <button
+                    aria-label={t("Sao chép email", "Copy email", "复制邮箱")}
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(profile.email);
+                        setCopied((n) => n + 1);
+                      } catch {
+                        window.prompt("Email", profile.email);
+                      }
+                    }}
+                  >
+                    <Copy />
+                  </button>
+                  <a href={profile.phoneHref}>
+                    <Phone />
+                    {profile.phoneDisplay}
+                  </a>
+                  <a href={profile.github}>
+                    GitHub
+                    <ArrowUpRight />
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      </main>
-      {cv && <CvCenter language={language} onClose={() => setCv(false)} />}
-    </div>
+          </section>
+        </main>
+        {copied > 0 && <CopyNotice count={copied} message={t("Đã sao chép", "Copied", "已复制")} />}
+        {cv && <CvCenter language={language} onClose={() => setCv(false)} />}
+      </div>
+    </Effects>
   );
 }
 
 function Report({ html, title }: { html: string; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
+  const { resolvedTheme } = useTheme();
+  useEffect(() => {
+    const root = ref.current?.contentDocument?.documentElement;
+    if (root) root.dataset.theme = resolvedTheme || "light";
+  }, [resolvedTheme]);
+
   useEffect(() => {
     const frame = ref.current!;
     let observer: ResizeObserver | undefined;
+    let charts: IntersectionObserver | undefined;
     function resize() {
       const main = frame.contentDocument?.querySelector("main");
       if (!main) return;
+      main.ownerDocument.documentElement.dataset.theme =
+        document.documentElement.dataset.theme || "light";
       observer?.disconnect();
       observer = new ResizeObserver(() => {
         frame.style.height = Math.ceil(main.getBoundingClientRect().height + 30) + "px";
       });
       observer.observe(main);
+      charts?.disconnect();
+      charts = new IntersectionObserver((entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            charts?.unobserve(entry.target);
+          }
+        }),
+      );
+      main
+        .querySelectorAll(".compare-fill,.result-chart-fill,#result-title ~ .tbl")
+        .forEach((el) => charts!.observe(el));
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+        main.querySelectorAll("svg").forEach((el) => el.pauseAnimations());
     }
     frame.addEventListener("load", resize);
     resize();
     return () => {
       observer?.disconnect();
+      charts?.disconnect();
       frame.removeEventListener("load", resize);
     };
   }, [html]);
