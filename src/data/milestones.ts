@@ -71,7 +71,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
     accent: "#005EB8",
     position: [4, 0, -41],
     upgrade: "Java Web · Hibernate · WebSocket · Application Security",
-    projectUrl: "https://github.com/MarcusTr98/Marcus-video",
   },
   {
     id: "solutions",
@@ -110,7 +109,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
     accent: "#F46300",
     position: [-4, 0, -77],
     upgrade: "REST API · Spring Security · VNPAY · Database 3NF",
-    projectUrl: "https://github.com/MarcusTr98/Marcus-electronics",
   },
   {
     id: "workshop",
@@ -147,7 +145,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
     accent: "#F46300",
     position: [-4, 0, -101],
     upgrade: "AI Commerce Architecture · Gemini · Transaction Integrity · Analytics",
-    projectUrl: "https://github.com/MarcusTr98/DATN-MarcusStore",
   },
   {
     id: "graduation",

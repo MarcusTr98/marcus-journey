@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{const root=document.documentElement;root.dataset.theme=localStorage.getItem("marcus-theme")||"dark";root.lang=location.pathname.split("/")[1]||"vi"}catch{}`,
+            __html: `try{const root=document.documentElement;root.dataset.theme=localStorage.getItem("marcus-theme")==="mono"?"mono":"light";root.lang=location.pathname.split("/")[1]||"vi"}catch{}`,
           }}
         />
       </head>

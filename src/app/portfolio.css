@@ -1,24 +1,12 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 .folio {
-  --base: #09090b;
-  --surface: #131316;
-  --edge: #29292f;
-  --txt: #fafafa;
-  --sub: #b0b0bc;
-  --hot: #ff8649;
-  --ok: #57d9a0;
-  --cool: #79adff;
-  --red: #ff8386;
   font-family: "Inter Variable", sans-serif;
   min-height: 100vh;
   background: var(--base);
   color: var(--txt);
   line-height: 1.5;
   padding-bottom: 80px;
-  color-scheme: dark;
-}
-[data-theme="light"] .folio {
   --base: #f6f6f8;
   --surface: white;
   --edge: #dedee6;
@@ -30,7 +18,9 @@
   --red: #bb2639;
   color-scheme: light;
 }
-html[data-theme="mono"] {
+[data-theme="mono"] .folio > main,
+[data-theme="mono"] .folio > .mast,
+[data-theme="mono"] .journey-shell:not(:has(.cv-modal)) > :not(.cv-modal) {
   filter: grayscale(1);
 }
 .folio :is(h1, h2, h3, p) {
@@ -171,16 +161,6 @@ html[data-theme="mono"] {
     monospace;
   color: var(--sub);
 }
-.folio .status {
-  color: var(--ok);
-}
-.status i {
-  background: currentColor;
-  width: 7px;
-  height: 7px;
-  border-radius: 100%;
-  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent);
-}
 .folio h1 {
   font-size: clamp(48px, 6.1vw, 84px);
   letter-spacing: -0.075em;
@@ -248,32 +228,6 @@ html[data-theme="mono"] {
 .folio time {
   color: var(--txt);
   font-size: 16px;
-}
-.folio .stack {
-  padding: 19px 26px;
-  margin-top: 16px;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 14px;
-}
-.folio .stack span:before {
-  content: "";
-  display: inline-block;
-  background: var(--cool);
-  height: 6px;
-  width: 6px;
-  margin-right: 7px;
-  border-radius: 2px;
-  vertical-align: middle;
-}
-.folio .stack span:nth-child(3n):before {
-  background: var(--ok);
-}
-.folio .stack span:nth-child(3n + 1):before {
-  background: var(--hot);
-}
-.folio .stack span:nth-child(4n):before {
-  background: var(--red);
 }
 .folio main > section[id] {
   padding-top: 70px;
@@ -646,5 +600,243 @@ html[data-theme="mono"] {
 @media (min-width: 761px) {
   .cv-language-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.folio .intro h1 {
+  margin-top: 0;
+}
+.folio .toolkit {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 16px 0 0;
+}
+.toolkit > div {
+  background: white;
+  border: 1px solid var(--edge);
+  padding: 18px;
+  border-radius: 16px;
+}
+.toolkit small {
+  color: var(--cool);
+  font-weight: 700;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.toolkit div:nth-child(2) small {
+  color: var(--hot);
+}
+.toolkit div:nth-child(3) small {
+  color: var(--ok);
+}
+.toolkit div:nth-child(4) small {
+  color: var(--red);
+}
+.toolkit p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.journeyGrid {
+  display: grid;
+  grid-template-columns: 33% 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.chapters,
+.pathway {
+  display: grid;
+  gap: 10px;
+}
+.folio .chapters button,
+.chapters a {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 16px;
+  border-radius: 16px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: 640;
+}
+.chapters small {
+  margin-bottom: 4px;
+}
+.chapters button span {
+  display: grid;
+  place-items: center;
+  font: 14px "JetBrains Mono";
+  border-radius: 50%;
+  background: white;
+  color: var(--sub);
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+.folio .chapters button[aria-pressed="true"] {
+  background: #ffeadc;
+}
+.chapters button[aria-pressed="true"] span {
+  background: #c34907;
+  color: white;
+}
+.chapters button:hover {
+  background: #eeeef2;
+}
+.chapters a {
+  color: var(--hot);
+}
+.chapter {
+  padding: 26px;
+}
+.chapter p,
+.reach p {
+  margin: 12px 0 20px;
+}
+.when small {
+  color: var(--cool);
+  margin: 4px 0 9px;
+}
+.related,
+.channels {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.related a,
+.channels a,
+.channels button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: var(--base);
+}
+.related a:hover,
+.channels a:hover {
+  background: #ffeadc;
+}
+.business {
+  display: grid;
+  grid-template-columns: minmax(240px, 32%) 1fr;
+  align-items: center;
+  padding: 22px;
+  gap: 5%;
+  background: linear-gradient(120deg, #f0f6ff, white 50%) !important;
+}
+.business img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.reach {
+  padding: 16px 20px 16px 0;
+  min-width: 0;
+}
+.reach small {
+  color: var(--cool);
+}
+.reach h2 {
+  margin: 14px 0;
+}
+.folio .channels button {
+  padding: 9px;
+  color: var(--cool);
+}
+.channels a:first-child {
+  background: #17243d;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.sitePreview {
+  width: 100%;
+  height: min(75vh, 780px);
+  margin-top: 24px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: white;
+}
+.folio .detail:has(.sitePreview) {
+  max-width: 1120px;
+}
+.exitDrive {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  background: white;
+  color: #213040;
+  border: 1px solid #dadce2;
+  border-radius: 22px;
+  padding: 10px 15px;
+  z-index: 30;
+  text-decoration: none;
+  font:
+    bold 11px "Inter Variable",
+    sans-serif;
+}
+@media (max-width: 1000px) {
+  .folio .toolkit {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .folio .toolkit {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .toolkit > div {
+    padding: 13px;
+  }
+  .toolkit > div:last-child {
+    grid-column: span 2;
+  }
+  .journeyGrid,
+  .business {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .chapters {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .folio .chapters button {
+    display: block;
+    padding: 12px;
+    font-size: 13px;
+  }
+  .chapters button span {
+    display: none;
+  }
+  .chapters a {
+    grid-column: span 2;
+    justify-content: center;
+  }
+  .chapter {
+    padding: 18px;
+  }
+  .business {
+    padding: 16px;
+  }
+  .business img {
+    width: 124px;
+    border-radius: 50%;
+  }
+  .reach {
+    padding: 0;
+  }
+  .channels a {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .folio .channels button {
+    padding: 5px;
+  }
+  .exitDrive {
+    top: 8px;
+    left: 8px;
+    font-size: 10px;
   }
 }

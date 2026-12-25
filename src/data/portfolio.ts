@@ -1,16 +1,14 @@
 import type { Language } from "@/types";
 import { teachingStudies } from "./teachingStudies";
-import { profile } from "./profile";
 
 export function translator(language: Language) {
   return (vi: string, en: string, zh: string) => ({ vi, en, zh })[language];
 }
-export const source = (name: string) => profile.github + "/" + name;
 export const downloads = [
   {
     name: "Giao Việc Nhanh",
     version: "Windows · 0.3.0-beta.1",
-    url: source("giao-viec-nhanh/releases"),
+    url: "https://marcustr98.github.io/giao-viec-nhanh/",
   },
   {
     name: "USB Sentry",
@@ -28,7 +26,7 @@ export function portfolio(language: Language) {
   const school = t("Trong thời gian học FPT", "During studies at FPT", "在 FPT 就读期间");
   const ongoing = t("Từ khi học tại FPT đến nay", "Since studying at FPT", "在 FPT 就读期间至今");
   const commercial = t("Thương mại", "Commercial", "商业项目"),
-    academic = t("Học tập", "Academic", "课程项目"),
+    academic = t("Bài tập", "Coursework", "课程项目"),
     community = t("Cộng đồng", "Community", "社区");
   const upgrade = t("Đầu → cuối 2026", "Early → late 2026", "2026 年初至年底");
   const projects = [
@@ -50,23 +48,23 @@ export function portfolio(language: Language) {
       ],
       url: downloads[0].url,
       intro: t(
-        "Giao việc và theo dõi tiến độ ngay trong mạng nội bộ.",
+        "Từ lúc giao việc đến khi duyệt kết quả, cả nhóm làm việc trên một bảng chung qua mạng LAN. Lịch tháng cho biết ngày nào tập trung nhiều hạn chót.",
         "Assign tasks and track progress on a local network.",
         "在局域网内分配任务并跟进进度。",
       ),
       steps: [
         t(
-          "Người giao việc cần biết ai đã nhận nhiệm vụ và việc nào đang chờ duyệt.",
+          "Đầu ca, người phụ trách lọc bảng theo trạng thái để biết việc nào chưa có người xác nhận. Cuối ca, danh sách chờ duyệt cho biết kết quả nào cần kiểm tra trước khi bàn giao.",
           "Supervisors need to distinguish acknowledged tasks from work awaiting approval.",
           "负责人需要区分已接收和待审核的任务。",
         ),
         t(
-          "Bản đầu dùng Java, Spring Boot, Thymeleaf và SQLite. Người nhận xác nhận, cập nhật tiến độ và báo cáo hoàn thành.",
+          "Người nhận mở thẻ công việc để xem tài liệu, xác nhận và báo cáo tiến độ. Bốn cột trên bảng thể hiện trạng thái của từng nhiệm vụ. Khi cần đối chiếu hạn, cả nhóm chuyển sang chế độ lịch mà vẫn dùng cùng dữ liệu.",
           "The original Java, Spring Boot, Thymeleaf and SQLite app supports acknowledgment, progress updates and completion reports.",
           "初版采用 Java、Spring Boot、Thymeleaf 和 SQLite，支持签收、进度更新及完工报告。",
         ),
         t(
-          "Cuối năm chuyển sang Go và Wails, bổ sung xuất Excel, PDF và sao lưu SQLite. Bản Windows công khai đang thử nghiệm, chỉ dùng dữ liệu mẫu.",
+          "Đầu năm 2026 tôi xây dựng phiên bản Java, Spring Boot, Thymeleaf và SQLite. Cuối năm tôi chuyển sang Go và Wails, bổ sung xuất Excel, PDF và sao lưu SQLite. Bản Windows công khai đang thử nghiệm, chỉ dùng dữ liệu mẫu.",
           "The late-year Go and Wails rebuild adds Excel and PDF exports and SQLite backups. The public Windows beta is for sample data only.",
           "年底改用 Go 和 Wails，支持导出 Excel、PDF 和备份 SQLite。公开测试版仅限示例数据。",
         ),
@@ -80,13 +78,13 @@ export function portfolio(language: Language) {
       stack: ["C#", ".NET 10", "WPF", "Windows Forms", "Windows Service", "WMI"],
       url: downloads[1].url,
       intro: t(
-        "Giám sát thiết bị USB trên Windows khi không có Internet.",
+        "Ứng dụng Windows chạy nền, nhận diện ổ USB và thiết bị di động lạ ngay cả khi ngoại tuyến. Nhật ký được giữ trên máy.",
         "Monitor USB devices on Windows without internet access.",
         "离线监测 Windows 上的 USB 设备。",
       ),
       steps: [
         t(
-          "Máy tính nội bộ cần nhận diện thiết bị lạ ngay cả khi ngoại tuyến.",
+          "Máy tính dùng chung có thể bị cắm ổ lưu trữ hoặc điện thoại khi người dùng rời bàn. USB Sentry theo dõi kết nối ngay trên máy và yêu cầu khóa màn hình khi phát hiện thiết bị lạ.",
           "Internal computers need to detect unfamiliar devices offline.",
           "内部电脑需要离线识别陌生设备。",
         ),
@@ -96,7 +94,7 @@ export function portfolio(language: Language) {
           "初版使用 Java Swing、JNA、Windows API 和 PowerShell。2.3 版改用 C#，将后台服务与界面分离。",
         ),
         t(
-          "Ứng dụng theo dõi thiết bị và yêu cầu khóa màn hình. Khả năng hạn chế truy cập tùy phiên bản Windows.",
+          "Trên Windows Home, khóa màn hình không ngăn truy cập tệp sau khi mở khóa. Các phiên bản Windows được hỗ trợ có thể hạn chế ổ rời theo chính sách hệ thống. Bản 2.3 dùng bộ cài ngoại tuyến, không gửi nhật ký hay tự tải bản cập nhật.",
           "The app monitors devices and requests a screen lock. Access restrictions vary by Windows edition.",
           "应用监测设备并请求锁屏。访问限制取决于 Windows 版本。",
         ),
@@ -118,7 +116,7 @@ export function portfolio(language: Language) {
         "Zod",
       ],
       intro: t(
-        "Theo dõi yêu cầu hỗ trợ và tiến độ xử lý trên bản đồ.",
+        "Một bản đồ chung cho ba câu hỏi khi điều phối cứu trợ. Ai cần hỗ trợ? Đội nào đang đến? Điểm sơ tán nào còn chỗ?",
         "Map requests for assistance and follow their progress.",
         "在地图上跟踪求助信息和处理进度。",
       ),
@@ -129,7 +127,7 @@ export function portfolio(language: Language) {
           "2026 年 12 月受托开发。",
         ),
         t(
-          "Kết nối tiếp nhận thông tin, phân công và cập nhật trạng thái trên cùng bản đồ.",
+          "Người dân gửi yêu cầu, tổ phụ trách tiếp nhận và cập nhật tiến độ. Người điều phối theo dõi các cụm yêu cầu trên bản đồ Leaflet để phân biệt khu vực đang xử lý với nơi còn chờ hỗ trợ.",
           "Connect intake, assignment and status updates on a shared map.",
           "在同一地图上整合信息接收、任务分配和状态更新。",
         ),
@@ -141,11 +139,40 @@ export function portfolio(language: Language) {
       ],
     },
     {
+      id: "mastery",
+      title: "GitHub Mastery",
+      group: community,
+      date: "2026",
+      stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+      url: "https://marcustr98.github.io/github-mastery/",
+      intro: t(
+        "Học Git bằng cách đưa một ứng dụng xuất hóa đơn từ commit đầu tiên đến bản phát hành. Giáo trình tiếng Việt có thể mở ngay trên web hoặc học ngoại tuyến.",
+        "Learn Git through one project, from first commit to release.",
+        "通过一个项目从首次提交学到发布。",
+      ),
+      steps: [
+        t(
+          "Người mới cần thực hành Git trong bối cảnh một sản phẩm cụ thể.",
+          "Beginners need a concrete project to practise Git.",
+          "初学者需要通过实际项目练习 Git。",
+        ),
+        t(
+          "Người mới đi theo từng bước lưu mã, kiểm thử, đóng gói và phát hành. Người đã dùng Git có thể vào Kho công thức để tra cách xử lý tình huống đang gặp, rồi quay lại bài thực hành để thử trên dự án mẫu.",
+          "The Vietnamese course follows an invoicing app online or offline.",
+          "越南语课程围绕开票应用展开，支持在线和离线学习。",
+        ),
+        t(
+          "23 chương, 9 bài thực hành và 62 ý tưởng tự luyện.",
+          "23 chapters, 9 labs and 62 practice ideas.",
+          "23 章、9 次实验和 62 个练习思路。",
+        ),
+      ],
+    },
+    {
       id: "store",
       title: "Marcus Store",
       group: academic,
       date: "05/2026 – 09/2026",
-      url: source("DATN-MarcusStore"),
       stack: [
         "Java 21",
         "Spring Boot",
@@ -162,7 +189,7 @@ export function portfolio(language: Language) {
       image: "marcus-store",
       milestone: "store",
       intro: t(
-        "Đồ án tốt nghiệp về thương mại điện tử có trợ lý AI.",
+        "Cửa hàng thiết bị công nghệ với trợ lý Gemini tư vấn theo danh mục. Một đơn hàng đi từ khâu chọn máy đến thanh toán, giao hàng và bảo hành trên cùng hệ thống.",
         "Graduation project with an AI shopping assistant.",
         "带有 AI 导购的电商毕业项目。",
       ),
@@ -172,12 +199,11 @@ export function portfolio(language: Language) {
       title: "Marcus Electronics",
       group: academic,
       date: "01/2026 – 04/2026",
-      url: source("Marcus-electronics"),
       stack: ["Java 21", "Spring Boot 4", "Vue 3", "SQL Server", "JWT", "Axios", "Chart.js"],
       image: "marcus-electronics",
       milestone: "electronics",
       intro: t(
-        "Quản lý biến thể sản phẩm, tồn kho và thanh toán.",
+        "Cùng một mẫu máy, mỗi cấu hình có giá và tồn kho riêng. Marcus Electronics theo dõi từng SKU từ lúc khách chọn phiên bản đến khi cửa hàng xử lý đơn COD hoặc VNPAY.",
         "Manage product variants, stock and payments.",
         "管理商品规格、库存与支付。",
       ),
@@ -187,7 +213,6 @@ export function portfolio(language: Language) {
       title: "Marcus Video",
       group: academic,
       date: "12/2025 – 04/2026",
-      url: source("Marcus-video"),
       stack: [
         "Java",
         "Jakarta Servlet 6",
@@ -201,7 +226,7 @@ export function portfolio(language: Language) {
       image: "marcus-video",
       milestone: "video",
       intro: t(
-        "Nền tảng video có lịch sử xem và trò chuyện trực tiếp.",
+        "Xem, lưu và chia sẻ video trong lúc trò chuyện trực tiếp. Các thao tác tương tác dùng Fetch và WebSocket để người xem không phải tải lại trang.",
         "Video platform with watch history and live chat.",
         "提供观看历史和实时聊天的视频平台。",
       ),
@@ -211,10 +236,9 @@ export function portfolio(language: Language) {
       title: "SQL Master Quiz",
       date: school,
       group: academic,
-      url: source("Quiz-clb-sql"),
       stack: ["Vue 3", "JavaScript", "Firebase", "Vite"],
       intro: t(
-        "Ứng dụng thi SQL cho thành viên CLB IT.",
+        "Biến buổi ôn SQL thành cuộc thi trắc nghiệm trên trình duyệt. Tôi phát triển ứng dụng cho các thành viên khi làm Chủ nhiệm CLB IT.",
         "SQL competitions for IT Club members.",
         "IT 俱乐部的 SQL 竞赛应用。",
       ),
@@ -225,39 +249,9 @@ export function portfolio(language: Language) {
           "担任 IT 俱乐部主席期间，我希望成员一起练习 SQL。",
         ),
         t(
-          "Tôi xây dựng ứng dụng trắc nghiệm bằng Vue và Firebase cho các cuộc thi của CLB.",
+          "Tôi dùng Vue 3 để trình bày câu hỏi và lựa chọn trả lời, kết nối Firebase để hỗ trợ cuộc thi. Mỗi câu hỏi là điểm khởi đầu để cả nhóm thảo luận vì sao một truy vấn cho ra kết quả đó.",
           "I built a Vue and Firebase quiz app for club competitions.",
           "我用 Vue 和 Firebase 开发了俱乐部竞赛应用。",
-        ),
-      ],
-    },
-    {
-      id: "mastery",
-      title: "GitHub Mastery",
-      group: community,
-      date: "2026",
-      stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-      url: "https://marcustr98.github.io/github-mastery/",
-      intro: t(
-        "Tự học Git qua một dự án từ commit đầu đến bản phát hành.",
-        "Learn Git through one project, from first commit to release.",
-        "通过一个项目从首次提交学到发布。",
-      ),
-      steps: [
-        t(
-          "Người mới cần thực hành Git trong bối cảnh một sản phẩm cụ thể.",
-          "Beginners need a concrete project to practise Git.",
-          "初学者需要通过实际项目练习 Git。",
-        ),
-        t(
-          "Giáo trình tiếng Việt theo sát một ứng dụng xuất hóa đơn, học trực tuyến hoặc tải về học ngoại tuyến.",
-          "The Vietnamese course follows an invoicing app online or offline.",
-          "越南语课程围绕开票应用展开，支持在线和离线学习。",
-        ),
-        t(
-          "23 chương, 9 bài thực hành và 62 ý tưởng tự luyện.",
-          "23 chapters, 9 labs and 62 practice ideas.",
-          "23 章、9 次实验和 62 个练习思路。",
         ),
       ],
     },
@@ -363,5 +357,5 @@ export function portfolio(language: Language) {
       steps: [s.intro, s.topics.join(" · "), s.outcome],
     })),
   ];
-  return { t, projects, cases, simulation, ongoing, groups: [commercial, academic, community] };
+  return { t, projects, cases, simulation, ongoing, groups: [commercial, community, academic] };
 }

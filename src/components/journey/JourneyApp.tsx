@@ -8,7 +8,7 @@ import QuickProfile from "@/components/portfolio/QuickProfile";
 import CvCenter from "@/components/portfolio/CvCenter";
 import { profile } from "@/data/profile";
 import { getStageLabel, stageOrder } from "@/data/stages";
-import { useRouter } from "next/navigation";
+
 import type { Language } from "@/types";
 import { useJourneyNavigation } from "@/hooks/useJourneyNavigation";
 import ArrowIcon from "@/components/ArrowIcon";
@@ -22,11 +22,6 @@ const ACTION_LABEL = {
   vi: "XEM CASE STUDY",
   en: "VIEW CASE STUDY",
   zh: "查看案例",
-};
-const SOURCE_LABEL = {
-  vi: "XEM SOURCE CODE",
-  en: "VIEW SOURCE CODE",
-  zh: "查看源代码",
 };
 const IT_CLUB_MILESTONE: Record<Language, Milestone> = {
   vi: {
@@ -109,7 +104,6 @@ const MARCUS_VIDEO_MILESTONE: Record<Language, Milestone> = {
     position: [0, 0, 0],
     upgrade: "Java Web · Hibernate · WebSocket · Bảo mật ứng dụng",
     stage: "transformation",
-    projectLinks: [{ label: "XEM SOURCE CODE", url: "https://github.com/MarcusTr98/Marcus-video" }],
   },
   en: {
     id: "video-learning",
@@ -129,9 +123,6 @@ const MARCUS_VIDEO_MILESTONE: Record<Language, Milestone> = {
     position: [0, 0, 0],
     upgrade: "Java Web · Hibernate · WebSocket · Application Security",
     stage: "transformation",
-    projectLinks: [
-      { label: "VIEW SOURCE CODE", url: "https://github.com/MarcusTr98/Marcus-video" },
-    ],
   },
   zh: {
     id: "video-learning",
@@ -151,7 +142,6 @@ const MARCUS_VIDEO_MILESTONE: Record<Language, Milestone> = {
     position: [0, 0, 0],
     upgrade: "Java Web · Hibernate · WebSocket · 应用安全",
     stage: "transformation",
-    projectLinks: [{ label: "查看源代码", url: "https://github.com/MarcusTr98/Marcus-video" }],
   },
 };
 export default function JourneyApp({
@@ -163,7 +153,6 @@ export default function JourneyApp({
   children?: ReactNode;
   journeyMode?: boolean;
 }) {
-  const router = useRouter();
   const [quick, setQuick] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
   const [albumOpen, setAlbumOpen] = useState(false);
@@ -282,37 +271,9 @@ export default function JourneyApp({
     );
   return (
     <div className={`journey-shell ${journeyActive ? "is-started" : ""}`}>
-      <header className="topbar">
-        <a className="logo" href={`/${language}`}>
-          <b>M</b>
-          <span>
-            MARCUSTRAN <i>PORTFOLIO</i>
-          </span>
-        </a>
-        <nav aria-label="Portfolio navigation">
-          <a href={journeyMode ? `/${language}#projects` : "#case-studies"}>{t.projects}</a>
-          <a href={journeyMode ? "#journey-track" : `/${language}/journey`}>{t.journeyNav}</a>
-          <button onClick={() => setCvOpen(true)}>{t.viewCv}</button>
-          <a className="topbar-contact" href={`mailto:${profile.email}`}>
-            {t.contact}
-          </a>
-        </nav>
-        <div className="controls">
-          <select
-            value={language}
-            onChange={(e) => {
-              const nextLanguage = e.target.value as Language;
-              setLanguage(nextLanguage);
-              router.push(`/${nextLanguage}${journeyMode ? "/journey" : ""}${location.hash}`);
-            }}
-            aria-label="Language"
-          >
-            <option value="vi">🇻🇳 VI</option>
-            <option value="en">🇬🇧 EN</option>
-            <option value="zh">🇨🇳 中文</option>
-          </select>
-        </div>
-      </header>
+      <a className="exitDrive" href={`/${language}#about`}>
+        ← {t.returnToPortfolio}
+      </a>
       {!journeyMode && (
         <>
           <section id="garage" className="garage">
@@ -491,10 +452,14 @@ export default function JourneyApp({
                   {t.unlocked} <b>{active.upgrade}</b>
                 </div>
                 {(
-                  active.projectLinks ??
-                  (active.projectUrl
-                    ? [{ label: SOURCE_LABEL[language], url: active.projectUrl }]
-                    : [{ label: ACTION_LABEL[language], url: `/${language}#case-studies` }])
+                  active.projectLinks ?? [
+                    {
+                      label: ACTION_LABEL[language],
+                      url: ["video", "electronics", "store"].includes(active.id)
+                        ? `/${language}/work/${active.id}`
+                        : `/${language}#case-studies`,
+                    },
+                  ]
                 ).map((link) => (
                   <a
                     key={link.url}

@@ -9,7 +9,6 @@ import {
   Copy,
   Mail,
   Phone,
-  Moon,
   Sun,
   Contrast,
   Check,
@@ -25,12 +24,11 @@ import {
   BookOpen,
   ArrowLeft,
   ArrowRight,
-  Plus,
   Menu,
   X,
 } from "lucide-react";
 import { career } from "@/data/career";
-import { portfolio, downloads, source } from "@/data/portfolio";
+import { portfolio } from "@/data/portfolio";
 import { profile } from "@/data/profile";
 import { allExperience, copy } from "@/data/i18n";
 import { languages } from "@/data/locales";
@@ -74,26 +72,24 @@ function Clock() {
 export default function Portfolio({ language, slug }: { language: Language; slug?: string }) {
   const { t, projects, cases, groups, simulation } = portfolio(language);
   const experience = allExperience(language);
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   const [cv, setCv] = useState(false);
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState("");
   const [copied, setCopied] = useState(false);
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme || "dark");
+    setTheme(document.documentElement.dataset.theme || "light");
     document.documentElement.lang = language;
   }, [language]);
   const home = "/" + language;
   const work = home + "/work/";
   const nav = [
-    ["projects", t("Dự án", "Projects", "项目")],
+    ["projects", t("Dự án phần mềm", "Software projects", "软件项目")],
     ["about", t("Hành trình", "Experience", "经历")],
-    ["case-studies", t("Chuyên đề", "Case studies", "案例")],
-    ["downloads", t("Tải về", "Downloads", "下载")],
+    ["case-studies", t("Kinh nghiệm thực tiễn", "Field experience", "实践案例")],
     ["contact", copy[language].contact],
   ];
   const themes = [
-    ["dark", Moon, t("Tối", "Dark", "深色")],
     ["light", Sun, t("Sáng", "Light", "浅色")],
     ["mono", Contrast, t("Đơn sắc", "Monochrome", "单色")],
   ] as const;
@@ -112,6 +108,29 @@ export default function Portfolio({ language, slug }: { language: Language; slug
   const original = experience.find((m) => m.id === project?.milestone);
   const steps = item?.steps;
   const timeline = career(language);
+  const chapters = [
+    {
+      name: t("Từ nhà máy đến Kaizen", "Manufacturing and Kaizen", "制造与改善"),
+      date: "2016 – 2023",
+      rows: timeline.slice(8),
+    },
+    {
+      name: t("Học nghề, dẫn dắt và tổ chức", "Study, leadership and events", "学习、领导与活动"),
+      date: "2023 – 2026",
+      rows: timeline.slice(5, 8).reverse(),
+    },
+    {
+      name: t("Giảng dạy và làm phần mềm", "Teaching and freelance work", "教学与软件开发"),
+      date: t("Từ khi học FPT", "Since FPT", "就读 FPT 至今"),
+      rows: timeline.slice(3, 5),
+    },
+    {
+      name: t("Sản phẩm và cộng đồng", "Products and community", "产品与社区"),
+      date: "2026",
+      rows: timeline.slice(0, 3).reverse(),
+    },
+  ];
+  const [chapter, setChapter] = useState(0);
   return (
     <div className="folio">
       <header className="mast">
@@ -225,9 +244,15 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                   <h2>
                     {
                       [
-                        t("Bối cảnh", "Context", "背景"),
-                        t("Cách thực hiện", "Approach", "实施"),
-                        t("Kết quả", "Outcome", "成果"),
+                        project
+                          ? t("Bài toán thực tế", "Use case", "使用场景")
+                          : t("Bối cảnh", "Context", "背景"),
+                        project
+                          ? t("Cách hoạt động", "How it works", "工作原理")
+                          : t("Cách thực hiện", "Approach", "实施"),
+                        project
+                          ? t("Triển khai", "Delivery", "交付")
+                          : t("Kết quả", "Outcome", "成果"),
                       ][i]
                     }
                   </h2>
@@ -235,19 +260,24 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                 </section>
               ))}
               {project?.url && (
-                <a className="cta" href={project.url}>
-                  {project.group === groups[0]
-                    ? nav[3][1]
-                    : project.id === "mastery"
+                <>
+                  <a className="cta" href={project.url} target="_blank" rel="noreferrer">
+                    {project.id === "mastery"
                       ? t("Học trực tuyến", "Start learning", "在线学习")
-                      : "GitHub"}
-                  <ArrowUpRight />
-                </a>
-              )}
-              {project?.id === "mastery" && (
-                <a className="cta secondary" href={source("github-mastery")}>
-                  GitHub
-                </a>
+                      : t("Mở trang sản phẩm", "Open product site", "打开产品主页")}
+                    <ArrowUpRight />
+                  </a>
+                  {project.group === groups[0] && (
+                    <iframe
+                      className="sitePreview"
+                      title={project.title}
+                      loading="lazy"
+                      src={project.url}
+                      sandbox="allow-scripts allow-same-origin allow-popups allow-downloads"
+                      referrerPolicy="no-referrer"
+                    />
+                  )}
+                </>
               )}
             </div>
           </article>
@@ -255,19 +285,15 @@ export default function Portfolio({ language, slug }: { language: Language; slug
           <>
             <section className="hero">
               <div className="intro tile">
-                <small className="status">
-                  <i />
-                  {t("Nhận dự án freelance", "Available for freelance", "可承接自由项目")}
-                </small>
                 <h1>
                   Marcus Tran<span>.</span>
                 </h1>
                 <strong>Software Developer</strong>
                 <p>
                   {t(
-                    "Tôi xây dựng phần mềm số hóa quy trình và công cụ học trực tuyến. Bảy năm làm việc tại nhà máy giúp tôi hiểu những vướng mắc trong công việc hằng ngày.",
-                    "I build workflow software and online learning tools. Seven years in manufacturing taught me where everyday processes break down.",
-                    "我开发流程数字化软件和在线学习工具。七年制造业经验让我了解日常工作中遇到的实际难题。",
+                    "Bảy năm ở nhà máy dạy tôi cách tìm điểm nghẽn. Giờ tôi viết phần mềm để gỡ chúng, từ khâu giao việc trong một ca sản xuất đến cách cả lớp cùng luyện SQL.",
+                    "Seven years on the factory floor taught me to spot bottlenecks. Now I build software to remove them, from shift handovers to SQL practice for an entire class.",
+                    "七年的工厂经历让我学会发现流程瓶颈。如今，我用软件解决这些问题，从班组任务分配到全班一起练习 SQL。",
                   )}
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -295,20 +321,25 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                 <Clock />
               </div>
             </section>
-            <div className="stack tile">
+            <div className="toolkit">
               {[
-                "Java",
-                "Spring Boot",
-                "Vue 3",
-                "TypeScript",
-                "Go",
-                "C# / .NET",
-                "Node.js",
-                "PostgreSQL",
-                "SQL Server",
-                "SQLite",
-              ].map((s) => (
-                <span key={s}>{s}</span>
+                ["Backend", "Java · Spring Boot · Go · Node.js"],
+                ["Frontend", "Vue 3 · React · TypeScript · Tailwind"],
+                ["Desktop", "C# · .NET · WPF · Wails"],
+                ["Database", "PostgreSQL · SQL Server · SQLite"],
+                [
+                  "AI / Agents",
+                  t(
+                    "Gemini · Trợ lý tư vấn theo danh mục",
+                    "Gemini · Catalog assistant",
+                    "Gemini · 商品导购助手",
+                  ),
+                ],
+              ].map(([group, tools]) => (
+                <div key={group}>
+                  <small>{group}</small>
+                  <p>{tools}</p>
+                </div>
               ))}
             </div>
             <section id="projects">
@@ -353,24 +384,49 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                 {nav[1][1]}
                 <span>.</span>
               </h2>
-              {timeline.map(([date, title, text, ids]) => (
-                <details key={title}>
-                  <summary>
-                    <small>{date}</small>
-                    <b>{title}</b>
-                    <Plus size={18} />
-                  </summary>
-                  <div>
-                    <p>{text}</p>
-                    {ids.map((id) => (
-                      <a key={id} href={work + id}>
-                        {[...projects, ...cases].find((p) => p.id === id)?.title}
-                        <ArrowUpRight size={16} />
-                      </a>
-                    ))}
-                  </div>
-                </details>
-              ))}
+              <div className="journeyGrid">
+                <div className="chapters">
+                  {chapters.map((part, i) => (
+                    <button
+                      key={part.name}
+                      aria-pressed={i === chapter}
+                      onClick={() => setChapter(i)}
+                    >
+                      <span>0{i + 1}</span>
+                      <div>
+                        <small>{part.date}</small>
+                        {part.name}
+                      </div>
+                    </button>
+                  ))}
+                  <a href={home + "/journey"}>
+                    <Route size={18} />
+                    {copy[language].journeyNav}
+                    <ArrowUpRight size={16} />
+                  </a>
+                </div>
+                <div className="pathway" aria-live="polite">
+                  {chapters[chapter].rows.map(([date, title, text, ids]) => (
+                    <article key={title}>
+                      <div className="when">
+                        <small>{date}</small>
+                      </div>
+                      <div className="chapter tile">
+                        <h3>{title}</h3>
+                        <p>{text}</p>
+                        <div className="related">
+                          {ids.map((id) => (
+                            <a key={id} href={work + id}>
+                              {[...projects, ...cases].find((p) => p.id === id)?.title}
+                              <ArrowUpRight size={14} />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
             </section>
             <section id="case-studies">
               <h2>
@@ -393,16 +449,6 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                   </a>
                 ))}
               </div>
-              <div className="studyLinks">
-                {projects
-                  .filter((p) => !["electronics", "video"].includes(p.id))
-                  .map((p) => (
-                    <a className="tile" key={p.id} href={work + p.id}>
-                      {p.title}
-                      <ArrowUpRight size={18} />
-                    </a>
-                  ))}
-              </div>
             </section>
             {articles.length > 0 && (
               <section id="blog">
@@ -416,67 +462,60 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                 ))}
               </section>
             )}
-            <section id="downloads">
+          </>
+        )}
+        <section id="contact">
+          <div className="business tile">
+            <Image src="/images/marcus.jpg" width={921} height={921} alt="Marcus Tran" />
+            <div className="reach">
+              <small>Marcus Tran · Software Developer</small>
               <h2>
-                {nav[3][1]}
+                {t("Cùng làm việc", "Let’s work together", "联系我")}
                 <span>.</span>
               </h2>
               <p>
                 {t(
-                  "Bản thử nghiệm cho Windows. Chỉ dùng dữ liệu mẫu khi thử Giao Việc Nhanh.",
-                  "Windows test releases. Use sample data only with Giao Việc Nhanh.",
-                  "Windows 测试版本。Giao Việc Nhanh 仅使用示例数据。",
+                  "Anh chị đang muốn số hóa một quy trình hay xây dựng lớp học trực tuyến? Hãy kể tôi nghe bài toán của mình.",
+                  "Planning a digital workflow or an online classroom? Tell me what you’re building.",
+                  "想把工作流程数字化或搭建在线课堂？欢迎和我聊聊。",
                 )}
               </p>
-              {downloads.map((d) => (
-                <a className="file tile" key={d.name} href={d.url}>
-                  <b>{d.name}</b>
-                  <small>{d.version}</small>
-                  <ArrowDownToLine />
+              <div className="channels">
+                <a href={"mailto:" + profile.email}>
+                  <Mail />
+                  {profile.email}
                 </a>
-              ))}
-            </section>
-          </>
-        )}
-        <section id="contact">
-          <h2>
-            {nav[4][1]}
-            <span>.</span>
-          </h2>
-          <div className="flex flex-wrap gap-4 items-center">
-            <a href={"mailto:" + profile.email}>
-              <Mail />
-              {profile.email}
-            </a>
-            <button
-              aria-label={t("Sao chép email", "Copy email", "复制邮箱")}
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(profile.email);
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 2200);
-                } catch {
-                  window.prompt("Email", profile.email);
-                }
-              }}
-            >
-              {copied ? (
-                <>
-                  <Check />
-                  {t("Đã sao chép", "Copied", "已复制")}
-                </>
-              ) : (
-                <Copy />
-              )}
-            </button>
-            <a href={profile.phoneHref}>
-              <Phone />
-              {profile.phoneDisplay}
-            </a>
-            <a href={profile.github}>
-              GitHub
-              <ArrowUpRight />
-            </a>
+                <button
+                  aria-label={t("Sao chép email", "Copy email", "复制邮箱")}
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(profile.email);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2200);
+                    } catch {
+                      window.prompt("Email", profile.email);
+                    }
+                  }}
+                >
+                  {copied ? (
+                    <>
+                      <Check />
+                      {t("Đã sao chép", "Copied", "已复制")}
+                    </>
+                  ) : (
+                    <Copy />
+                  )}
+                </button>
+                <a href={profile.phoneHref}>
+                  <Phone />
+                  {profile.phoneDisplay}
+                </a>
+                <a href={profile.github}>
+                  GitHub
+                  <ArrowUpRight />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
       </main>

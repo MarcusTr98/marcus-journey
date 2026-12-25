@@ -52,7 +52,7 @@
 }
 .cv-language-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 18px 0;
 }
@@ -72,7 +72,6 @@
 .cv-language-list button.is-active {
   border-color: #c64c00;
   background: #fff8f2;
-  box-shadow: inset 3px 0 var(--orange);
 }
 .cv-language-list button > span {
   grid-row: span 2;
