@@ -41,7 +41,9 @@ export default function QuickProfile({ onClose }: { onClose: () => void }) {
             {profile.legalName.toUpperCase()} · {profile.preferredName}
           </strong>
           <span>{t.tagline}</span>
-          <a href={`mailto:${profile.email}`}>{profile.email} <ArrowIcon /></a>
+          <a href={`mailto:${profile.email}`}>
+            {profile.email} <ArrowIcon />
+          </a>
           <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
           <span>{profile.location}</span>
           <a href={profile.github} target="_blank" rel="noreferrer">

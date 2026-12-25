@@ -1,8 +1,9 @@
 import type { Language } from "@/types";
-import { milestones } from "./milestones";
+import { portfolio } from "./portfolio";
+import { milestones, milestoneCatalog } from "./milestones";
 export const copy = {
   en: {
-    tagline: "PROCESS ENGINEERING • KAIZEN • QUALITY",
+    tagline: "SOFTWARE DEVELOPMENT • DIGITALIZATION • EDTECH",
     subtitle:
       "Shop-floor insight, translated into safer, more stable and more efficient processes.",
     start: "EXPLORE THE 3D JOURNEY",
@@ -29,7 +30,7 @@ export const copy = {
     journey: "Journey progress",
     scroll: "Scroll to drive",
     unlocked: "Skills unlocked",
-    destination: "DESTINATION · SMART FACTORY",
+    destination: "DESTINATION · SOFTWARE & EDTECH",
     finalTitle: "Build systems that\nmove people forward.",
     promise: "Factory insight. Better processes.\nPractical digital systems. Shared knowledge.",
     contact: "Contact",
@@ -38,7 +39,7 @@ export const copy = {
     profileTitle: "Production mind.\nDigital builder.",
   },
   vi: {
-    tagline: "KỸ THUẬT QUY TRÌNH • KAIZEN • CHẤT LƯỢNG",
+    tagline: "PHÁT TRIỂN PHẦN MỀM • SỐ HÓA • GIÁO DỤC",
     subtitle: "Từ vấn đề tại hiện trường đến quy trình an toàn, ổn định và hiệu quả hơn.",
     start: "KHÁM PHÁ HÀNH TRÌNH 3D",
     caseStudies: "XEM CASE STUDY KAIZEN",
@@ -54,8 +55,7 @@ export const copy = {
     journeyInviteLabel: "TÙY CHỌN · TRẢI NGHIỆM TƯƠNG TÁC",
     journeyInviteTitle: "Khám phá hành trình\nnghề nghiệp.",
     journeyInviteBody: "Cuộn trang để xem các cột mốc từ sản xuất đến phát triển phần mềm.",
-    journeyControlHint:
-      "Cuộn xuống bằng chuột hoặc trackpad để lái xe, hoặc dùng nút bên dưới.",
+    journeyControlHint: "Cuộn xuống bằng chuột hoặc trackpad để lái xe, hoặc dùng nút bên dưới.",
     driveForward: "Bắt đầu di chuyển",
     returnToPortfolio: "QUAY LẠI PORTFOLIO",
     quick: "HỒ SƠ NHANH",
@@ -64,7 +64,7 @@ export const copy = {
     journey: "Tiến độ hành trình",
     scroll: "Cuộn để lái xe",
     unlocked: "Kỹ năng đã mở khóa",
-    destination: "ĐÍCH ĐẾN · NHÀ MÁY THÔNG MINH",
+    destination: "ĐÍCH ĐẾN · SỐ HÓA & GIÁO DỤC",
     finalTitle: "Xây hệ thống\nđưa con người tiến lên.",
     promise: "Am hiểu hiện trường. Cải tiến quy trình.\nSố hóa hệ thống. Chia sẻ tri thức.",
     contact: "Liên hệ",
@@ -73,7 +73,7 @@ export const copy = {
     profileTitle: "Tư duy sản xuất.\nKiến tạo số.",
   },
   zh: {
-    tagline: "工艺工程 • 持续改善 • 质量",
+    tagline: "软件开发 • 流程数字化 • 教育科技",
     subtitle: "将现场问题转化为更安全、更稳定、更高效的生产流程。",
     start: "体验3D职业历程",
     caseStudies: "查看改善案例",
@@ -98,7 +98,7 @@ export const copy = {
     journey: "旅程进度",
     scroll: "滚动以驾驶",
     unlocked: "已解锁技能",
-    destination: "终点 · 智慧工厂",
+    destination: "终点 · 流程数字化与在线教育",
     finalTitle: "构建系统，\n推动人们前进。",
     promise: "理解生产现场，持续改善流程。\n推动系统数字化，沉淀并分享经验。",
     contact: "联系",
@@ -192,9 +192,9 @@ const vi: L[] = [
   ],
   [
     "Giảng viên · Nhà giáo dục ứng dụng AI · Lập trình viên",
-    "Giảng dạy Robocon, lập trình và kỹ năng số, đồng thời phát triển phần mềm, website và ứng dụng AI có kiểm soát trong thiết kế học liệu.",
+    "Giảng dạy lập trình và kỹ năng số, đồng thời phát triển phần mềm, website và ứng dụng AI có kiểm soát trong thiết kế học liệu.",
     [
-      "Robocon, lập trình và năng lực số",
+      "lập trình và năng lực số",
       "Microsoft Office & Google Workspace",
       "Thiết kế bài giảng và cá nhân hóa bằng AI",
       "Phát triển phần mềm/website freelance",
@@ -295,9 +295,9 @@ const zh: L[] = [
   ],
   [
     "讲师 · AI赋能教育者 · 开发者",
-    "教授Robocon、编程和办公技术，同时为客户开发软件与网站；将生成式AI作为受控协作工具用于课程研究、教案设计、练习生成、分层教学和个性化反馈。",
+    "教授编程和办公技术，同时为客户开发软件与网站；将生成式AI作为受控协作工具用于课程研究、教案设计、练习生成、分层教学和个性化反馈。",
     [
-      "Robocon、编程与数字素养",
+      "编程与数字素养",
       "Microsoft Office与Google Workspace",
       "AI辅助课程设计和个性化",
       "自由职业软件与网站交付",
@@ -329,8 +329,8 @@ const upgrades = {
     "REST API · Spring Security · VNPAY · Cơ sở dữ liệu 3NF",
     "Lãnh đạo CLB IT · Mentoring · Vue 3",
     "Kiến trúc AI Commerce · Gemini · Toàn vẹn giao dịch · Analytics",
-    "Giáo dục ứng dụng AI · Robocon · Phát triển freelance",
-    "Smart Factory · Tự động hóa · Dữ liệu · AI có trách nhiệm",
+    "Giáo dục ứng dụng AI · Phát triển freelance",
+    "Process Digitalization & EdTech · Tự động hóa · Dữ liệu · AI có trách nhiệm",
     "Thành tích học thuật · Lãnh đạo · Học tập suốt đời",
   ],
   zh: [
@@ -342,8 +342,8 @@ const upgrades = {
     "REST API · Spring Security · VNPAY · 3NF数据库",
     "IT俱乐部领导力 · 指导 · Vue 3",
     "AI电商架构 · Gemini · 交易完整性 · 数据分析",
-    "AI辅助教育 · Robocon · 自由职业交付",
-    "智慧工厂 · 自动化 · 数据 · 负责任AI",
+    "AI辅助教育 · 自由职业交付",
+    "流程数字化与在线教育 · 自动化 · 数据 · 负责任AI",
     "学术卓越 · 领导力 · 终身学习",
   ],
 };
@@ -378,7 +378,7 @@ const localizedTitles: Record<Exclude<Language, "en">, Record<string, string>> =
     store: "Đồ án tốt nghiệp · Marcus Store",
     graduation: "Tốt nghiệp FPT Polytechnic",
     teaching: "Đào tạo công nghệ\nPhát triển phần mềm",
-    future: "Định hướng nghề nghiệp\nSmart Factory",
+    future: "Định hướng nghề nghiệp\nProcess Digitalization & EdTech",
   },
   zh: {
     vhunter: "活动运营\nVHunter Event Company",
@@ -388,7 +388,7 @@ const localizedTitles: Record<Exclude<Language, "en">, Record<string, string>> =
     store: "毕业项目 · Marcus Store",
     graduation: "FPT Polytechnic毕业",
     teaching: "科技教育\n软件开发",
-    future: "职业方向\n智慧工厂",
+    future: "职业方向\n流程数字化与在线教育",
   },
 };
 
@@ -421,18 +421,72 @@ const localizedShortTitles: Record<Exclude<Language, "en">, Record<string, strin
   },
 };
 
-export function getMilestones(language: Language) {
-  if (language === "en") return milestones;
-  return milestones.map((m) => {
-    const content = localizedContent[language][m.id];
-    return {
-      ...m,
-      shortTitle: localizedShortTitles[language][m.id] ?? m.shortTitle,
-      title: localizedTitles[language][m.id] ?? m.title,
-      role: content[0],
-      summary: content[1],
-      highlights: content[2],
-      upgrade: localizedUpgrades[language][m.id],
-    };
+export function getMilestones(language: Language, items = milestones) {
+  const { projects, simulation, ongoing, t } = portfolio(language);
+  const mastery = projects.find((p) => p.id === "mastery")!;
+  const response = projects.find((p) => p.id === "response")!;
+  const products = projects.filter((p) => p.id === "tasks" || p.id === "sentry");
+  const localized =
+    language === "en"
+      ? items
+      : items.map((m) => {
+          const [role, summary, highlights] = localizedContent[language][m.id];
+          return {
+            ...m,
+            role,
+            summary,
+            highlights,
+            title: localizedTitles[language][m.id] ?? m.title,
+            shortTitle: localizedShortTitles[language][m.id] ?? m.shortTitle,
+            upgrade: localizedUpgrades[language][m.id],
+          };
+        });
+  return localized.map((m) => {
+    if (m.id === "toyota")
+      return { ...m, summary: simulation + " " + m.summary, highlights: m.highlights };
+    if (m.id === "solutions")
+      return {
+        ...m,
+        period: "2026",
+        summary: t(
+          "Hai sản phẩm thương mại được phát triển đầu năm và được nâng cấp cuối năm.",
+          "Two paid products built early in the year and upgraded later.",
+          "年初开发、年底升级的两款商业产品。",
+        ),
+        highlights: products.flatMap((p) => [p.title + " · " + p.intro, p.steps![1]]),
+        projectLinks: products.map((p) => ({
+          label: p.title,
+          url: "/" + language + "/work/" + p.id,
+        })),
+      };
+    if (m.id === "teaching")
+      return {
+        ...m,
+        period: ongoing,
+        projectLinks: [{ label: mastery.title, url: "/" + language + "/work/mastery" }],
+        highlights: [...m.highlights.slice(0, 3), mastery.title + " · " + mastery.intro],
+      };
+    if (m.id === "future")
+      return {
+        ...m,
+        period: "2026 →",
+        summary: t(
+          "Số hóa quy trình và xây dựng hệ thống dạy học trực tuyến.",
+          "Digitising workflows and building online teaching systems.",
+          "推动流程数字化，开发在线教学系统。",
+        ),
+        highlights: [
+          response.date + " · " + response.title,
+          "Business Automation",
+          "EdTech",
+          "Community Education",
+        ],
+      };
+    return m;
   });
 }
+export const allExperience = (language: Language) =>
+  getMilestones(
+    language,
+    milestoneCatalog.map((m) => ({ ...m, stage: "transformation" as const })),
+  );

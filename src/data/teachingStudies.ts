@@ -15,20 +15,6 @@ export const teachingStudies = {
       cta: "Mở chuyên đề",
     },
     {
-      slug: "robocon",
-      title: "Robocon & điều khiển",
-      label: "TỪ CẢM BIẾN ĐẾN CHUYỂN ĐỘNG",
-      image: "lesson-robocon",
-      intro: "Khám phá cách robot cảm nhận môi trường, ra quyết định và chuyển động.",
-      topics: [
-        "Làm quen cảm biến và cơ cấu",
-        "Thử logic điều khiển qua nhiệm vụ",
-        "Chạy thử, quan sát và tinh chỉnh",
-      ],
-      outcome: "Thử thách: giúp robot hoàn thành một nhiệm vụ theo luật chơi.",
-      cta: "Mở chuyên đề",
-    },
-    {
       slug: "digital-technology",
       title: "Công nghệ số",
       label: "KỸ NĂNG SỐ",
@@ -59,20 +45,6 @@ export const teachingStudies = {
       cta: "Open lesson",
     },
     {
-      slug: "robocon",
-      title: "Robocon & control",
-      label: "FROM SENSOR TO MOTION",
-      image: "lesson-robocon",
-      intro: "Explore how a robot senses its environment, makes decisions and moves.",
-      topics: [
-        "Get familiar with sensors and mechanisms",
-        "Try control logic through a task",
-        "Test, observe and refine",
-      ],
-      outcome: "Challenge: help a robot complete a task under a set of rules.",
-      cta: "Open lesson",
-    },
-    {
       slug: "digital-technology",
       title: "Digital technology",
       label: "DIGITAL SKILLS",
@@ -96,16 +68,6 @@ export const teachingStudies = {
       intro: "从动手开始：把一个小问题变成可运行的程序。",
       topics: ["将问题拆解为清晰步骤", "编写、运行并调试代码", "完成并分享一个迷你项目"],
       outcome: "成果：由学习者亲手完成的小作品。",
-      cta: "查看课程",
-    },
-    {
-      slug: "robocon",
-      title: "Robocon与控制",
-      label: "从传感器到运动",
-      image: "lesson-robocon",
-      intro: "了解机器人如何感知环境、作出判断并完成动作。",
-      topics: ["认识传感器与执行机构", "通过任务练习控制逻辑", "测试、观察并持续调整"],
-      outcome: "挑战：让机器人按规则完成一项任务。",
       cta: "查看课程",
     },
     {

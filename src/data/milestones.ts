@@ -1,5 +1,5 @@
 import type { JourneyStage, Milestone } from "@/types";
-const milestoneCatalog: Omit<Milestone, "stage">[] = [
+export const milestoneCatalog: Omit<Milestone, "stage">[] = [
   {
     id: "toyota",
     shortTitle: "Manufacturing",
@@ -174,21 +174,21 @@ const milestoneCatalog: Omit<Milestone, "stage">[] = [
     period: "During FPT — Present",
     role: "Instructor · AI-enabled Educator · Developer",
     summary:
-      "Teaching Robocon, programming and workplace technology while building client software and websites. Generative AI is used as a disciplined co-pilot for lesson research, curriculum design, exercise generation, differentiation and personalized learner feedback.",
+      "Teaching programming and workplace technology while building client software and websites. Generative AI is used as a disciplined co-pilot for lesson research, curriculum design, exercise generation, differentiation and personalized learner feedback.",
     highlights: [
-      "Robocon, programming and digital literacy",
+      "programming and digital literacy",
       "Microsoft Office & Google Workspace",
       "AI-assisted lesson design and personalization",
       "Freelance software and website delivery",
     ],
     accent: "#005EB8",
     position: [3, 0, -113],
-    upgrade: "AI-assisted Education · Robocon · Freelance Delivery",
+    upgrade: "AI-assisted Education · Freelance Delivery",
   },
   {
     id: "future",
     shortTitle: "Career Direction",
-    title: "Smart Factory",
+    title: "Process Digitalization & EdTech",
     period: "2026 — The road ahead",
     role: "Production × Quality × Software × AI",
     summary:
@@ -201,7 +201,7 @@ const milestoneCatalog: Omit<Milestone, "stage">[] = [
     ],
     accent: "#F46300",
     position: [0, 0, -127],
-    upgrade: "Smart Factory · Automation · Data · Responsible AI",
+    upgrade: "Process Digitalization & EdTech · Automation · Data · Responsible AI",
   },
 ];
 const chronologicalOrder = [

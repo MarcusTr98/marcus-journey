@@ -1,0 +1,650 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+.folio {
+  --base: #09090b;
+  --surface: #131316;
+  --edge: #29292f;
+  --txt: #fafafa;
+  --sub: #b0b0bc;
+  --hot: #ff8649;
+  --ok: #57d9a0;
+  --cool: #79adff;
+  --red: #ff8386;
+  font-family: "Inter Variable", sans-serif;
+  min-height: 100vh;
+  background: var(--base);
+  color: var(--txt);
+  line-height: 1.5;
+  padding-bottom: 80px;
+  color-scheme: dark;
+}
+[data-theme="light"] .folio {
+  --base: #f6f6f8;
+  --surface: white;
+  --edge: #dedee6;
+  --txt: #19191e;
+  --sub: #565662;
+  --hot: #bc4600;
+  --ok: #087249;
+  --cool: #225bbb;
+  --red: #bb2639;
+  color-scheme: light;
+}
+html[data-theme="mono"] {
+  filter: grayscale(1);
+}
+.folio :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.folio a {
+  text-decoration: none;
+}
+.folio :is(button, select) {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.folio :is(button, a, summary, select) {
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+.folio .wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+.folio .mast {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: color-mix(in srgb, var(--base) 90%, transparent);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--edge);
+}
+.mast .wrap {
+  height: 76px;
+}
+.folio .brand,
+.folio nav,
+.folio .switch,
+.folio small,
+.folio .cta,
+.folio .filters,
+.folio .tags,
+.folio .stack,
+.folio #contact :is(a, button),
+.folio details a,
+.detail > a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.folio .brand {
+  font-weight: 680;
+  letter-spacing: -0.05em;
+  font-size: 18px;
+}
+.folio .brand b {
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -0.1em;
+}
+.folio :is(.brand, h1, h2) span {
+  color: var(--hot);
+}
+.folio nav {
+  gap: 26px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.folio nav a:hover,
+.folio details a:hover,
+.folio #contact a:hover,
+.folio .detail > a:hover {
+  color: var(--hot);
+}
+.folio .switch {
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface);
+  border-radius: 11px;
+  border: 1px solid var(--edge);
+}
+.switch button,
+.folio .burger {
+  display: grid;
+  place-items: center;
+  color: var(--sub);
+  width: 31px;
+  height: 30px;
+  border-radius: 7px;
+}
+.folio .burger {
+  display: none;
+}
+.folio [aria-pressed="true"] {
+  background: var(--edge);
+  color: var(--txt);
+}
+.folio select {
+  font-size: 13px;
+  font-weight: 650;
+}
+.folio option {
+  background: var(--surface);
+}
+.folio .hero {
+  margin-top: 38px;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 16px;
+}
+.folio .tile {
+  border-radius: 22px;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  overflow: hidden;
+}
+.folio .intro {
+  grid-row: span 2;
+  padding: clamp(30px, 4vw, 54px);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--hot) 12%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(var(--edge) 0.85px, transparent 1px) 0 0/19px 19px,
+    var(--surface);
+}
+.folio small,
+.folio .tags,
+.folio .stack,
+.folio time {
+  font:
+    400 12px/1.55 "JetBrains Mono",
+    monospace;
+  color: var(--sub);
+}
+.folio .status {
+  color: var(--ok);
+}
+.status i {
+  background: currentColor;
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent);
+}
+.folio h1 {
+  font-size: clamp(48px, 6.1vw, 84px);
+  letter-spacing: -0.075em;
+  line-height: 1.11;
+  margin: 32px 0 6px;
+  font-weight: 740;
+}
+.folio strong {
+  font-size: clamp(20px, 2vw, 29px);
+  letter-spacing: -0.04em;
+  color: var(--hot);
+  font-weight: 550;
+}
+.folio p,
+.folio li {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--sub);
+  text-wrap: pretty;
+}
+.folio .intro p {
+  max-width: 490px;
+  margin: 18px 0 32px;
+}
+.folio .cta {
+  width: fit-content;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-weight: 650;
+  font-size: 14px;
+  padding: 12px 20px;
+  background: #ff8545;
+  color: #201106;
+}
+.folio .secondary {
+  background: var(--surface);
+  border-color: var(--edge);
+  color: var(--txt);
+}
+.folio .cta:hover {
+  transform: translateY(-2px);
+  border-color: var(--hot);
+}
+.folio .ride {
+  background: #221936 url(/images/sunset.svg) center 60% / cover;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px;
+  color: white;
+  min-height: 310px;
+}
+.folio .ride small {
+  color: white;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #100e23;
+}
+.folio .location {
+  padding: 20px 26px;
+}
+.folio .location svg {
+  color: var(--hot);
+}
+.folio time {
+  color: var(--txt);
+  font-size: 16px;
+}
+.folio .stack {
+  padding: 19px 26px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+}
+.folio .stack span:before {
+  content: "";
+  display: inline-block;
+  background: var(--cool);
+  height: 6px;
+  width: 6px;
+  margin-right: 7px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+.folio .stack span:nth-child(3n):before {
+  background: var(--ok);
+}
+.folio .stack span:nth-child(3n + 1):before {
+  background: var(--hot);
+}
+.folio .stack span:nth-child(4n):before {
+  background: var(--red);
+}
+.folio main > section[id] {
+  padding-top: 70px;
+  scroll-margin-top: 60px;
+}
+.folio h2 {
+  font-size: clamp(30px, 3vw, 42px);
+  letter-spacing: -0.055em;
+  line-height: 1.25;
+  margin-bottom: 24px;
+}
+.folio .sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+.sectionHead h2 {
+  margin: 0;
+}
+.folio .filters {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.folio .filters button {
+  font-size: 13px;
+  padding: 8px 13px;
+  color: var(--sub);
+  border-radius: 9px;
+}
+.folio .filters button:is([aria-pressed="true"], :hover) {
+  color: var(--txt);
+  background: var(--edge);
+}
+.folio .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.folio .project {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px;
+}
+.folio .projectIcon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border-radius: 15px;
+  color: var(--cool);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+.folio .projectIcon:is(.tasks, .store) {
+  color: var(--hot);
+}
+.folio .projectIcon:is(.response, .video) {
+  color: var(--red);
+}
+.folio .projectIcon:is(.quiz, .mastery) {
+  color: var(--ok);
+}
+.folio .project small {
+  margin-top: 10px;
+}
+.folio h3 {
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+.folio .project p {
+  font-size: 14px;
+  flex: 1;
+}
+.folio .tags {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11px;
+}
+.folio .tags span {
+  padding: 4px 7px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+.folio a.tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--hot);
+  box-shadow: 0 8px 28px #ff6b0810;
+}
+.folio details {
+  border-top: 1px solid var(--edge);
+}
+.folio summary,
+.folio .file {
+  display: grid;
+  grid-template-columns: 30% 1fr auto;
+  align-items: center;
+  padding: 22px 0;
+  gap: 12px;
+}
+.folio summary::-webkit-details-marker {
+  display: none;
+}
+.folio details[open] summary svg {
+  transform: rotate(45deg);
+  color: var(--hot);
+}
+.folio details div {
+  padding: 0 6% 24px calc(30% + 12px);
+}
+.folio details a {
+  display: inline-flex;
+  margin: 16px 20px 0 0;
+  font-size: 14px;
+  color: var(--cool);
+}
+.folio .file {
+  margin-top: 14px;
+  padding: 20px;
+}
+.folio .note {
+  color: var(--red);
+}
+.folio #contact svg {
+  width: 18px;
+}
+.folio .detail {
+  max-width: 800px;
+  margin: 42px auto;
+}
+.folio .detail .tile {
+  margin-top: 24px;
+  padding: clamp(22px, 5vw, 60px);
+}
+.folio .detail h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  margin: 14px 0 24px;
+}
+.folio .detail h2 {
+  font-size: 23px;
+  margin: 32px 0 12px;
+  letter-spacing: -0.03em;
+}
+.folio .detail :is(small, .tags) {
+  margin-top: 20px;
+}
+.folio .detail .cta {
+  display: inline-flex;
+  margin: 26px 8px 0 0;
+}
+.folio .detail li {
+  margin: 10px 0;
+}
+@media (max-width: 980px) {
+  .folio .burger {
+    display: grid;
+  }
+  .folio nav {
+    display: none;
+  }
+  .folio nav.open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--edge);
+  }
+  .folio .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folio .hero {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .folio .stack {
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  .mast .wrap {
+    height: 64px;
+  }
+  .folio .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .folio .hero {
+    grid-template-columns: 1fr;
+    margin-top: 18px;
+    gap: 12px;
+  }
+  .folio .intro {
+    padding: 28px 22px;
+  }
+  .folio h1 {
+    font-size: clamp(35px, 10.8vw, 62px);
+    margin-top: 23px;
+  }
+  .folio p {
+    font-size: 15px;
+  }
+  .folio .ride {
+    min-height: 0;
+    aspect-ratio: 1.58;
+    background-position: center 68%;
+    padding: 16px;
+  }
+  .folio .ride small {
+    background: #171524ad;
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 10px;
+  }
+  .folio .location {
+    padding: 15px 20px;
+  }
+  .folio .cta {
+    padding: 11px 15px;
+  }
+  .folio .cards {
+    grid-template-columns: 1fr;
+  }
+  .folio .stack {
+    margin-top: 12px;
+    padding: 16px;
+    gap: 10px;
+    font-size: 11px;
+  }
+  .folio .filters button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .folio main > section[id] {
+    padding-top: 48px;
+  }
+  .folio summary,
+  .folio .file {
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  .folio :is(summary, .file) svg {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .folio details div {
+    padding: 0 0 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .folio * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .folio a.tile:hover {
+    transform: none;
+  }
+}
+.folio .cv-center {
+  background: var(--surface);
+  color: var(--txt);
+  border-color: var(--edge);
+}
+.folio .cv-center header h2 {
+  color: var(--txt);
+  margin: 0;
+}
+.folio .cv-center header p {
+  color: var(--sub);
+}
+.folio .cv-center button {
+  color: var(--txt);
+  background: var(--base);
+  padding: 10px;
+  border: 1px solid var(--edge);
+}
+.folio .cv-center button.is-active {
+  border-color: var(--hot);
+}
+.folio .cv-center strong {
+  color: var(--txt);
+  font-size: 16px;
+}
+.folio .cv-center small {
+  font-size: 11px;
+}
+.folio .cv-preview a {
+  color: #151515;
+  background: #ff914f;
+  font-size: 12px;
+}
+.folio .studyLinks {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.folio .studyLinks a {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.folio .detail img {
+  border-radius: 12px;
+  width: 100%;
+  height: auto;
+  margin-top: 28px;
+}
+@media (max-width: 760px) {
+  .folio .studyLinks {
+    grid-template-columns: 1fr;
+  }
+  .folio .cv-modal {
+    padding: 10px;
+  }
+  .folio .cv-center {
+    height: 90dvh;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .folio .cv-center header {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .folio .cv-center header h2 {
+    font-size: 20px;
+  }
+  .folio .cv-center header p,
+  .folio .cv-center small,
+  .folio .cv-center button span {
+    display: none;
+  }
+  .folio .cv-language-list {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+  }
+  .folio .cv-language-list button {
+    display: block;
+    flex: 1;
+    padding: 8px 2px;
+  }
+  .folio .cv-center strong {
+    font-size: 13px;
+  }
+  .folio .cv-preview {
+    flex: 1;
+  }
+}
+.cv-center {
+  display: flex;
+  flex-direction: column;
+}
+.cv-preview {
+  flex: 1;
+  min-height: 0;
+}
+@media (min-width: 761px) {
+  .cv-language-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -290,7 +290,7 @@ export default function JourneyApp({
           </span>
         </a>
         <nav aria-label="Portfolio navigation">
-          <a href={journeyMode ? `/${language}#case-studies` : "#case-studies"}>{t.projects}</a>
+          <a href={journeyMode ? `/${language}#projects` : "#case-studies"}>{t.projects}</a>
           <a href={journeyMode ? "#journey-track" : `/${language}/journey`}>{t.journeyNav}</a>
           <button onClick={() => setCvOpen(true)}>{t.viewCv}</button>
           <a className="topbar-contact" href={`mailto:${profile.email}`}>
@@ -494,7 +494,7 @@ export default function JourneyApp({
                   active.projectLinks ??
                   (active.projectUrl
                     ? [{ label: SOURCE_LABEL[language], url: active.projectUrl }]
-                    : [{ label: ACTION_LABEL[language], url: "#case-studies" }])
+                    : [{ label: ACTION_LABEL[language], url: `/${language}#case-studies` }])
                 ).map((link) => (
                   <a
                     key={link.url}
@@ -580,13 +580,7 @@ export default function JourneyApp({
         <a className="footer-brand" href={`/${language}`}>
           MARCUS TRAN <span>PORTFOLIO</span>
         </a>
-        <p className="footer-tagline">
-          {language === "vi"
-            ? "Kỹ thuật quy trình · Kaizen · Chất lượng"
-            : language === "en"
-              ? "Process Engineering · Kaizen · Quality"
-              : "工艺工程 · 持续改善 · 质量"}
-        </p>
+        <p className="footer-tagline">{t.tagline}</p>
         <a className="footer-contact" href={`mailto:${profile.email}`}>
           {t.contact} <ArrowIcon />
         </a>

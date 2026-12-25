@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import JourneyApp from "@/components/journey/JourneyApp";
-import ServerProfile from "@/components/portfolio/ServerProfile";
+
+import Portfolio from "@/components/portfolio/Portfolio";
 import { isLanguage, languages, localeMetadata } from "@/data/locales";
 
 export function generateStaticParams() {
@@ -32,11 +32,5 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
 export default async function LocalizedHome({ params }: LocalePageProps) {
   const { locale } = await params;
   if (!isLanguage(locale)) notFound();
-  return (
-    <main>
-      <JourneyApp initialLanguage={locale} journeyMode={false}>
-        <ServerProfile language={locale} />
-      </JourneyApp>
-    </main>
-  );
+  return <Portfolio language={locale} />;
 }

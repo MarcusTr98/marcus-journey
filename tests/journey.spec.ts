@@ -1,27 +1,46 @@
-import { expect, test } from "@playwright/test";
-
-test("root redirects to Vietnamese journey", async ({ page }) => {
+import { test, expect } from "@playwright/test";
+test("Vietnamese landing, commercial links and timeline", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/vi$/);
-  await expect(page.getByRole("heading", { name: /MARCUS JOURNEY/i })).toBeVisible();
+  await expect(page.locator("h1")).toHaveText("Marcus Tran.");
+  await expect(page.locator("#projects .project")).toHaveCount(8);
+  await page.getByRole("button", { name: "Thương mại" }).click();
+  await expect(page.locator("#projects .project")).toHaveCount(3);
+  await expect(page.locator("#case-studies a")).toHaveCount(12);
+  await page.getByText("Toyota Boshoku · Hải Phòng").click();
+  await expect(page.locator("details[open]")).toContainText("Số liệu mô phỏng");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBeTruthy();
+  await page.locator("#projects a").first().click();
+  await expect(page.locator("article")).toContainText("Wails");
+  await expect(page.locator("article a.cta")).toHaveAttribute("href", /giao-viec-nhanh\/releases/);
 });
-
-test("renders localized semantic portfolio", async ({ page }) => {
+test("themes persist across localized detail pages", async ({ page }) => {
   await page.goto("/en");
-  await expect(
-    page.getByRole("heading", { name: "The journey, available without 3D." }),
-  ).toBeVisible();
-  await page.goto("/zh");
-  await expect(page.getByRole("heading", { name: "无需3D，也能完整了解这段旅程。" })).toBeVisible();
+  await page.getByRole("button", { name: "Light", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Monochrome" }).click();
+  await page.goto("/zh/work/training");
+  await expect(page.locator("html")).toHaveCSS("filter", "grayscale(1)");
+  await expect(page.locator("article")).toContainText("模拟");
+  await page.goto("/cases/usb-guardian.en.html");
+  await expect(page.locator("article")).toContainText(".NET 10");
 });
-
-test("CV center previews all three languages", async ({ page, isMobile }) => {
-  test.skip(isMobile, "The compact header intentionally hides utility navigation");
+test("CV preview and download", async ({ page }) => {
   await page.goto("/vi");
-  await page.getByRole("button", { name: "Tải CV", exact: true }).first().click();
-  const dialog = page.getByRole("dialog", { name: "Hồ sơ năng lực" });
-  await expect(dialog).toBeVisible();
+  await page.getByRole("button", { name: "Tải CV", exact: true }).click();
+  const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("tab")).toHaveCount(3);
   await dialog.getByRole("tab", { name: /English/ }).click();
-  await expect(dialog.locator("iframe")).toHaveAttribute("src", /marcus-tran-cv-en\.pdf/);
+  await expect(dialog.locator("iframe")).toHaveAttribute("src", /marcus-tran-cv-en.pdf/);
+  await expect(dialog.locator("a[download]")).toBeInViewport();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+});
+test("3D route opens separately", async ({ page }) => {
+  await page.goto("/vi");
+  await page.locator("a.ride").click();
+  await expect(page).toHaveURL(/vi\/journey/);
+  await expect(page.locator(".journey-shell")).toBeVisible();
 });

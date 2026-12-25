@@ -8,17 +8,15 @@ export function isLanguage(value: string): value is Language {
 
 export const localeMetadata = {
   vi: {
-    title: "Kỹ thuật quy trình & Kaizen",
-    description:
-      "Kinh nghiệm sản xuất, cải tiến liên tục và các dự án kỹ thuật quy trình của Marcus Tran.",
+    title: "Marcus Tran · Software Developer",
+    description: "Marcus Tran phát triển phần mềm số hóa quy trình và công cụ học trực tuyến.",
   },
   en: {
-    title: "Process Engineering & Kaizen",
-    description:
-      "Marcus Tran's manufacturing experience, continuous-improvement work and process-engineering projects.",
+    title: "Marcus Tran · Software Developer",
+    description: "Software for workflow digitalization and online learning by Marcus Tran.",
   },
   zh: {
-    title: "工艺工程与持续改善",
-    description: "Marcus Tran的制造业经验、持续改善成果与工艺工程项目。",
+    title: "Marcus Tran · 软件开发者",
+    description: "Marcus Tran 的流程数字化与在线教育软件项目。",
   },
-} as const;
+};

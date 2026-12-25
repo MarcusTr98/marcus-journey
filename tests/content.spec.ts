@@ -18,3 +18,20 @@ test("every milestone has complete localized content", () => {
     }
   }
 });
+
+import { portfolio } from "../src/data/portfolio";
+import { career } from "../src/data/career";
+test("commercial privacy, simulation disclosures and linked work", () => {
+  for (const lang of languages) {
+    const { projects, cases, groups, simulation } = portfolio(lang);
+    const ids = new Set([...projects, ...cases].map((p) => p.id));
+    expect(ids.size).toBe(14);
+    for (const p of projects.filter((p) => p.group === groups[0]))
+      if (p.url) expect(p.url).toMatch(/github.io\/USB-Sentry-Download|giao-viec-nhanh\/releases/);
+    for (const row of career(lang)) for (const id of row[3]) expect(ids.has(id)).toBe(true);
+    expect(getMilestones(lang)[0].summary).toContain(simulation);
+    expect(JSON.stringify([getMilestones(lang), projects, cases])).not.toMatch(
+      /robocon|hồng bàng|bchqs/i,
+    );
+  }
+});

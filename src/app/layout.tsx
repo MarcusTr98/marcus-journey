@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource/jetbrains-mono/400.css";
 import "./globals.css";
+import "./portfolio.css";
 import "./fonts.css";
 import "../styles/cv-center.css";
 import "../styles/memory-landmarks.css";
@@ -11,11 +14,10 @@ export const metadata: Metadata = {
     default: "Marcus Tran - Portfolio",
     template: "%s | Marcus Tran - Portfolio",
   },
-  description:
-    "Marcus Tran — process engineering, manufacturing, continuous improvement and quality.",
+  description: "Marcus Tran — software development, process digitalization and EdTech.",
   openGraph: {
     title: "Marcus Tran - Portfolio",
-    description: "Process engineering, manufacturing, continuous improvement and quality.",
+    description: "Software development, process digitalization and EdTech.",
     type: "website",
     locale: "en_US",
     url: "/",
@@ -33,7 +35,7 @@ const personSchema = {
   telephone: profile.phoneDisplay,
   address: { "@type": "PostalAddress", addressLocality: "Hải Phòng", addressCountry: "VN" },
   sameAs: [profile.github],
-  jobTitle: "Process Engineer Candidate",
+  jobTitle: "Software Developer",
   knowsAbout: [
     "Production Management",
     "Kaizen",
@@ -43,12 +45,19 @@ const personSchema = {
     "Vue.js",
     "Software Engineering",
     "Artificial Intelligence in Education",
-    "Smart Factory",
+    "EdTech",
   ],
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{const root=document.documentElement;root.dataset.theme=localStorage.getItem("marcus-theme")||"dark";root.lang=location.pathname.split("/")[1]||"vi"}catch{}`,
+          }}
+        />
+      </head>
       <body>
         {children}
         <script
