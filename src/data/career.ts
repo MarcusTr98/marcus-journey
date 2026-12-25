@@ -1,81 +1,50 @@
 import type { Language } from "@/types";
-import { allExperience } from "./i18n";
 import { portfolio } from "./portfolio";
+
 export function career(language: Language) {
-  const { t, projects, cases, ongoing } = portfolio(language);
-  const experience = allExperience(language);
-  const response = projects.find((p) => p.id === "response")!;
+  const { t, projects, cases, ongoing, toyota, fpt } = portfolio(language);
   const mastery = projects.find((p) => p.id === "mastery")!;
   const events = cases.find((c) => c.id === "events")!;
-  const timeline = [
-    ["12/2026", response.title, response.steps![0] + " " + response.intro, ["response"]],
-    [
-      "2026",
-      t("Sản phẩm thương mại", "Commercial products", "商业产品"),
-      t(
-        "Đầu năm viết hai ứng dụng bằng Java. Cuối năm nâng cấp bằng Go và C#, mở trang tải riêng trên GitHub Pages.",
-        "Built two paid Java apps early in the year. Later rebuilt them in Go and C# and published download pages.",
-        "年初用 Java 开发两款商业应用，年底用 Go 和 C# 升级并发布下载页面。",
-      ),
-      ["tasks", "sentry"],
+  return {
+    production: [
+      ["11/2016 – 09/2023", "Toyota Boshoku · Hải Phòng", toyota, ["waste", "training", "tpm"]],
     ],
-    [
-      "2026",
-      t("Giáo dục cộng đồng", "Community education", "社区教育"),
-      mastery.intro +
-        " " +
+    education: [
+      [
+        "09/2023 – 09/2026",
+        "FPT Polytechnic · Hải Phòng",
+        fpt,
+        ["video", "electronics", "store", "quiz"],
+      ],
+      [events.date, events.title, events.steps.join(" "), ["events"]],
+    ],
+    ongoing: [
+      [
+        ongoing,
+        "Freelance Software Developer",
         t(
-          "Các học liệu cộng đồng khác đang được phát triển.",
-          "More community resources are in progress.",
-          "更多社区课程正在开发中。",
+          "Tôi nhận phát triển website và phần mềm theo yêu cầu, từ khảo sát quy trình đến triển khai và nâng cấp sản phẩm.",
+          "I develop custom websites and software, from workflow analysis through delivery and upgrades.",
+          "从流程分析到交付升级，为客户定制网站和软件。",
         ),
-      ["mastery"],
-    ],
-    [
-      ongoing,
-      t("Giảng dạy công nghệ", "Technology instructor", "技术教学"),
-      experience.find((m) => m.id === "teaching")!.summary,
-      [],
-    ],
-    [
-      ongoing,
-      "Freelance Software Developer",
-      t(
-        "Nhận phát triển website và phần mềm theo yêu cầu, từ phân tích quy trình đến triển khai và nâng cấp.",
-        "Building custom websites and software from workflow analysis through delivery and upgrades.",
-        "从流程分析到交付升级，为客户定制网站和软件。",
-      ),
-      ["tasks", "sentry", "response"],
-    ],
-    [
-      "2024 – 09/2026",
-      t("Chủ nhiệm CLB IT", "IT Club chair", "IT 俱乐部主席"),
-      experience.find((m) => m.id === "workshop")!.summary,
-      ["quiz"],
-    ],
-    [events.date, events.title, events.steps.join(" "), ["events"]],
-    [
-      "09/2023 – 09/2026",
-      "FPT Polytechnic · Hải Phòng",
-      t(
-        "Tốt nghiệp Phát triển phần mềm, GPA 3.9/4.0. Sinh viên xuất sắc nhiều kỳ, Ong Vàng SP26 – Top 1 Hải Phòng. Gemini Certified Educator.",
-        "Software Development graduate, GPA 3.9/4.0. Multiple academic distinctions, Golden Bee SP26 – first in Hải Phòng. Gemini Certified Educator.",
-        "软件开发毕业，GPA 3.9/4.0。多学期优秀学生，SP26 金蜂奖海防第一名。Gemini 认证教育者。",
-      ),
-      ["video", "electronics", "store"],
-    ],
-    [
-      "11/2016 – 09/2023",
-      "Toyota Boshoku · Hải Phòng",
-      experience.find((m) => m.id === "toyota")!.summary +
-        " " +
+        ["tasks", "sentry", "response"],
+      ],
+      [
+        ongoing,
+        t("Giảng dạy công nghệ", "Technology instructor", "技术教学"),
         t(
-          "Khoảng 40 máy laser, 400 người/ca, lỗi nghiêm trọng dưới 0,01%.",
-          "About 40 laser cutters, 400 people per shift, serious defects below 0.01%.",
-          "约 40 台激光切割机，每班 400 人，严重缺陷率低于 0.01%。",
+          "Tôi dạy lập trình và kỹ năng số, xây dựng bài tập từ tình huống thực tế và ứng dụng AI để thiết kế học liệu. Mỗi nội dung đều được tôi kiểm tra trước khi đưa vào lớp.",
+          "I teach programming and digital skills through practical exercises and review AI-assisted materials before using them in class.",
+          "我教授编程和数字技能，用实际案例设计练习，并在课堂使用前审核 AI 辅助制作的教材。",
         ),
-      ["waste", "training", "tpm"],
+        [],
+      ],
+      [
+        "2026",
+        t("Giáo dục cộng đồng", "Community education", "社区教育"),
+        mastery.intro,
+        ["mastery"],
+      ],
     ],
-  ] as const;
-  return timeline;
+  } as const;
 }

@@ -325,27 +325,50 @@ export function portfolio(language: Language) {
     },
     {
       id: "events",
-      title: t("Tổ chức hội nghị và đêm gala", "Conference and gala production", "会议与晚宴策划"),
+      title: t(
+        "Chuyên viên tổ chức sự kiện · VHunter Event",
+        "Event specialist · VHunter Event",
+        "活动策划专员 · VHunter Event",
+      ),
       date: "09/2024 – 09/2025",
       metric: "",
       steps: [
         t(
-          "Tổ chức hội nghị và gala cho 2.000 khách với ngân sách khoảng 800 triệu đồng.",
-          "Deliver a conference and gala for 2,000 guests with about VND 800 million.",
-          "为 2,000 人筹办会议和晚宴，预算约 8 亿越南盾。",
+          "Tại VHunter Event, tôi tham gia tổ chức các chương trình doanh nghiệp như lễ khai trương, khởi công, hội nghị, hội thảo và tiệc cuối năm.",
+          "At VHunter Event I worked on corporate openings, groundbreaking ceremonies, conferences, seminars and year-end parties.",
+          "在 VHunter Event，我参与筹办企业开业、奠基仪式、会议、研讨会和年会。",
         ),
         t(
-          "Tham gia thắng thầu, đàm phán với nhà cung cấp và điều phối các bộ phận tại hiện trường.",
-          "Helped win the bid, negotiated with suppliers and coordinated teams on site.",
-          "参与中标、供应商谈判和现场协调。",
+          "Tôi khảo sát và đo đạc mặt bằng, thiết kế layout sân khấu, khu vực khách mời và lối di chuyển. Từ bản vẽ, tôi xây dựng proposal và lập bảng đơn giá cho từng hạng mục.",
+          "I surveyed and measured venues, planned stage placement, seating and circulation, then prepared proposals and itemised unit prices.",
+          "我实地测量场地，设计舞台、观众席和动线布局，编写活动提案并逐项报价。",
         ),
         t(
-          "Chi phí tổ chức giảm 20%, mức độ hài lòng đạt 98%.",
-          "Costs fell 20% and attendee satisfaction reached 98%.",
-          "活动费用降低 20%，满意度达到 98%。",
+          "Khi triển khai, tôi làm việc với nhà cung cấp và phối hợp các đội tại hiện trường để bám sát phương án đã thống nhất.",
+          "During delivery I coordinated suppliers and on-site crews against the agreed plan.",
+          "执行阶段，我与供应商和现场团队协调，落实确认的方案。",
         ),
       ],
     },
   ];
-  return { t, projects, cases, simulation, ongoing, groups: [commercial, community, academic] };
+  const toyota = t(
+    "Từ nhân viên sản xuất năm 2016, tôi trở thành trợ lý quản lý sản xuất năm 2017 tại xưởng có khoảng 40 máy laser và 400 người mỗi ca. Giai đoạn 2018–2023, tôi quản lý hồ sơ, số hóa báo cáo và phân tích dữ liệu cho các dự án Kaizen với phương châm Zero Defect.",
+    "I joined a workshop with about 40 laser cutters and 400 people per shift in 2016 and became a production management assistant in 2017. From 2018 to 2023, I managed records, digitised reporting and analysed data for Kaizen projects guided by Zero Defect.",
+    "2016 年进入拥有约 40 台激光切割机、每班 400 人的车间，次年担任生产管理助理。2018 至 2023 年负责档案管理、报表数字化和改善项目的数据分析，秉持零缺陷（Zero Defect）理念。",
+  );
+  const fpt = t(
+    "Tôi tốt nghiệp ngành Phát triển phần mềm với GPA 3.9/4.0, đạt danh hiệu Sinh viên xuất sắc nhiều kỳ và Ong Vàng SP26 – Top 1 Hải Phòng. Với vai trò Chủ nhiệm CLB IT, tôi điều hành CLB, tổ chức workshop kỹ thuật, cố vấn dự án thực hành và xây dựng SQL Master Quiz cho các cuộc thi của thành viên.",
+    "I graduated in Software Development with a 3.9/4.0 GPA, multiple academic distinctions and the SP26 Golden Bee award, ranking first in Hải Phòng. As IT Club chair, I ran technical workshops, mentored projects and built SQL Master Quiz for club competitions.",
+    "软件开发专业毕业，GPA 3.9/4.0，多次获优秀学生称号，SP26 金蜂奖海防第一名。担任 IT 俱乐部主席期间，我组织技术工作坊、指导实践项目，并为会员竞赛开发 SQL Master Quiz。",
+  );
+  return {
+    toyota,
+    fpt,
+    t,
+    projects,
+    cases,
+    simulation,
+    ongoing,
+    groups: [commercial, community, academic],
+  };
 }

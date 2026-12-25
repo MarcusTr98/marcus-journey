@@ -30,7 +30,8 @@ test("commercial privacy, simulation disclosures and linked work", () => {
     for (const p of projects.filter((p) => p.group === groups[0]))
       if (p.id === "response") expect(p.url).toBe("https://ptds-hongbang.onrender.com");
       else expect(p.url).toMatch(/github.io\/USB-Sentry-Download|giao-viec-nhanh\//);
-    for (const row of career(lang)) for (const id of row[3]) expect(ids.has(id)).toBe(true);
+    for (const row of Object.values(career(lang)).flat())
+      for (const id of row[3]) expect(ids.has(id)).toBe(true);
     expect(getMilestones(lang)[0].summary).toContain(simulation);
     expect(JSON.stringify([getMilestones(lang), projects, cases])).not.toMatch(
       /robocon|hồng bàng|bchqs/i,

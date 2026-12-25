@@ -541,12 +541,6 @@
   align-items: center;
   justify-content: space-between;
 }
-.folio .detail img {
-  border-radius: 12px;
-  width: 100%;
-  height: auto;
-  margin-top: 28px;
-}
 @media (max-width: 760px) {
   .folio .studyLinks {
     grid-template-columns: 1fr;
@@ -800,49 +794,54 @@
 .folio .skillGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 14px;
 }
 .skillGrid .tile {
-  padding: 20px;
+  padding: 13px 15px;
+  border-radius: 14px;
 }
 .folio .skillGrid h3 {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 17px;
-  letter-spacing: -0.03em;
+  gap: 7px;
+  font-size: 13px;
+  letter-spacing: -0.015em;
 }
-.skillGrid svg {
+.skillGrid h3 svg {
   color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 9%, white);
-  border-radius: 10px;
-  padding: 9px;
-  box-sizing: content-box;
 }
 .skillGrid ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 0;
-  margin: 16px 0 0;
-  gap: 9px;
+  gap: 5px 8px;
   list-style: none;
+  padding: 0;
+  margin: 9px 0 0;
 }
-.folio .skillGrid li {
-  font-size: 13px;
-  line-height: 1.5;
-  display: flex;
+.folio .skillGrid li,
+.folio .tags span {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #404048;
+  white-space: nowrap;
 }
-.skillGrid li:before {
-  content: "";
-  height: 5px;
-  width: 5px;
-  background: var(--tone);
-  border-radius: 50%;
+.folio .skillGrid li {
+  font-size: 12px;
+  color: #43434e;
+  line-height: 1.45;
+}
+.folio .techLogo {
+  object-fit: contain;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
+}
+.folio .eventSite {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cool);
 }
 .skillGrid > div,
 .tags span {
@@ -880,17 +879,33 @@
   padding: 10px 14px;
 }
 .folio .pageTabs {
-  justify-content: flex-start;
+  justify-self: center;
+  gap: 4px;
+  padding: 4px;
+  margin: 6px 0;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid var(--edge);
 }
 .folio .pageTabs button {
-  padding: 7px 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 34px;
   font-size: 13px;
+  font-weight: 600;
   border-radius: 10px;
-  background: white;
+}
+.folio .pageTabs button:hover:not(:disabled) {
+  background: #ffeadc;
 }
 .folio .pageTabs button[aria-pressed="true"] {
-  background: #192641;
-  color: white;
+  background: #ffeadc;
+  color: #963a07;
+}
+.folio .pageTabs button:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 .folio .detail:has(.kaizenReport) {
   max-width: 1120px;
@@ -915,14 +930,7 @@
     gap: 9px;
   }
   .skillGrid .tile {
-    padding: 14px;
-  }
-  .folio .skillGrid h3 {
-    font-size: 15px;
-    gap: 6px;
-  }
-  .skillGrid svg {
-    padding: 6px;
+    padding: 12px;
   }
   .skillGrid ul,
   .folio #case-studies .cards {

@@ -8,11 +8,11 @@ export const homepageMetrics: {
 }[] = [
   {
     id: "critical-defects",
-    value: "<0.01%",
+    value: "Zero Defect",
     labels: {
-      vi: "Lỗi nghiêm trọng",
-      en: "Serious defects",
-      zh: "严重缺陷",
+      vi: "Phương châm chất lượng",
+      en: "Quality principle",
+      zh: "质量理念",
     },
   },
   {

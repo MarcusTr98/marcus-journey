@@ -9,7 +9,7 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
     summary:
       "Coordinated production and quality across Laser Cutting CNC operations in a shift of approximately 400 people.",
     highlights: [
-      "Standardized Work, Check Sheets, Pareto and Q-Point → serious defects below 0.01%",
+      "Standardized Work, Check Sheets, Pareto and Q-Point → Zero Defect",
       "Led QCC/Kaizen and 5W1H–5 Whys analysis → approximately 30% less operational waste",
       "TPM, 5S and Safety Dojo → 50% fewer equipment incidents and training time reduced from 15 to 7 days (about 53.3%)",
       "Records management, data analysis and reporting automation",
@@ -39,16 +39,15 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
   {
     id: "vhunter",
     shortTitle: "Field Experience",
-    title: "Conference and gala production",
+    title: "VHunter Event",
     period: "09/2024 — 09/2025",
     role: "Event Organization & Management Specialist",
-    summary:
-      "Strengthened commercial awareness and leadership beyond the classroom by winning and delivering a 2,000-guest conference and gala from supplier negotiation to live execution.",
+    summary: "Corporate events at VHunter Event.",
     highlights: [
-      "Managed a budget of ~VND 800 million",
-      "98% attendee satisfaction",
-      "Reduced organization costs by 20%",
-      "Cross-functional coordination under pressure",
+      "Venue surveys and measurements",
+      "Stage and seating layouts",
+      "Proposals and itemised quotes",
+      "On-site coordination",
     ],
     accent: "#F46300",
     position: [-4, 0, -29],

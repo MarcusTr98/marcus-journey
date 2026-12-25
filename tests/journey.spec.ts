@@ -8,7 +8,7 @@ test("Vietnamese landing, commercial links and timeline", async ({ page }) => {
   await expect(page.locator("#projects .project")).toHaveCount(3);
   await expect(page.locator("#case-studies a")).toHaveCount(4);
   await expect(page.locator(".pathway")).toContainText("Toyota Boshoku");
-  await expect(page.locator(".pathway")).toContainText("Số liệu mô phỏng");
+  await expect(page.locator(".pathway")).toContainText("Zero Defect");
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBeTruthy();
@@ -59,7 +59,10 @@ test("career chapters, portrait and archived reports", async ({ page }) => {
   await expect(page.locator(".chapters button")).toHaveCount(3);
   await page.locator(".chapters button").nth(1).click();
   await page.getByRole("button", { name: "Trang 2" }).click();
+  await expect(page.locator(".pathway")).toContainText("VHunter Event");
+  await page.locator(".chapters button").nth(2).click();
   await expect(page.locator(".pathway")).toContainText("Freelance");
+  await expect(page.locator(".pathway article")).toHaveCount(3);
   expect(
     await page.locator(".business img").evaluate((img) => {
       for (let e: Element | null = img; e; e = e.parentElement)
