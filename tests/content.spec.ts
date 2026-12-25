@@ -26,9 +26,10 @@ test("commercial privacy, simulation disclosures and linked work", () => {
     const { projects, cases, groups, simulation } = portfolio(lang);
     const ids = new Set([...projects, ...cases].map((p) => p.id));
     expect(projects.filter((p) => p.url?.includes("github.com"))).toHaveLength(0);
-    expect(ids.size).toBe(14);
+    expect(ids.size).toBe(12);
     for (const p of projects.filter((p) => p.group === groups[0]))
-      if (p.url) expect(p.url).toMatch(/github.io\/USB-Sentry-Download|giao-viec-nhanh\//);
+      if (p.id === "response") expect(p.url).toBe("https://ptds-hongbang.onrender.com");
+      else expect(p.url).toMatch(/github.io\/USB-Sentry-Download|giao-viec-nhanh\//);
     for (const row of career(lang)) for (const id of row[3]) expect(ids.has(id)).toBe(true);
     expect(getMilestones(lang)[0].summary).toContain(simulation);
     expect(JSON.stringify([getMilestones(lang), projects, cases])).not.toMatch(

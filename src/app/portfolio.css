@@ -18,7 +18,8 @@
   --red: #bb2639;
   color-scheme: light;
 }
-[data-theme="mono"] .folio > main,
+[data-theme="mono"] .folio > main > :not(#contact),
+[data-theme="mono"] .reach,
 [data-theme="mono"] .folio > .mast,
 [data-theme="mono"] .journey-shell:not(:has(.cv-modal)) > :not(.cv-modal) {
   filter: grayscale(1);
@@ -605,38 +606,6 @@
 .folio .intro h1 {
   margin-top: 0;
 }
-.folio .toolkit {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin: 16px 0 0;
-}
-.toolkit > div {
-  background: white;
-  border: 1px solid var(--edge);
-  padding: 18px;
-  border-radius: 16px;
-}
-.toolkit small {
-  color: var(--cool);
-  font-weight: 700;
-  margin-bottom: 7px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.toolkit div:nth-child(2) small {
-  color: var(--hot);
-}
-.toolkit div:nth-child(3) small {
-  color: var(--ok);
-}
-.toolkit div:nth-child(4) small {
-  color: var(--red);
-}
-.toolkit p {
-  font-size: 13px;
-  line-height: 1.65;
-}
 .journeyGrid {
   display: grid;
   grid-template-columns: 33% 1fr;
@@ -777,22 +746,7 @@
     bold 11px "Inter Variable",
     sans-serif;
 }
-@media (max-width: 1000px) {
-  .folio .toolkit {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
 @media (max-width: 760px) {
-  .folio .toolkit {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-  .toolkit > div {
-    padding: 13px;
-  }
-  .toolkit > div:last-child {
-    grid-column: span 2;
-  }
   .journeyGrid,
   .business {
     grid-template-columns: 1fr;
@@ -838,5 +792,147 @@
     top: 8px;
     left: 8px;
     font-size: 10px;
+  }
+}
+[data-theme="mono"] .folio .business {
+  background: white !important;
+}
+.folio .skillGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.skillGrid .tile {
+  padding: 20px;
+}
+.folio .skillGrid h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.skillGrid svg {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 9%, white);
+  border-radius: 10px;
+  padding: 9px;
+  box-sizing: content-box;
+}
+.skillGrid ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  margin: 16px 0 0;
+  gap: 9px;
+  list-style: none;
+}
+.folio .skillGrid li {
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #404048;
+}
+.skillGrid li:before {
+  content: "";
+  height: 5px;
+  width: 5px;
+  background: var(--tone);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.skillGrid > div,
+.tags span {
+  --tone: var(--cool);
+}
+.skillGrid > div:nth-child(2),
+.tags span:nth-child(4n + 2) {
+  --tone: var(--hot);
+}
+.skillGrid > div:nth-child(3),
+.tags span:nth-child(4n + 3) {
+  --tone: var(--ok);
+}
+.skillGrid > div:nth-child(4),
+.tags span:nth-child(4n) {
+  --tone: var(--red);
+}
+.folio .tags span {
+  border: 1px solid color-mix(in srgb, var(--tone) 42%, white);
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 4%, white);
+  padding: 4px 9px;
+  border-radius: 9px;
+}
+.productHead,
+.pageTabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.folio .productHead .cta {
+  margin: 0;
+  font-size: 13px;
+  padding: 10px 14px;
+}
+.folio .pageTabs {
+  justify-content: flex-start;
+}
+.folio .pageTabs button {
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 10px;
+  background: white;
+}
+.folio .pageTabs button[aria-pressed="true"] {
+  background: #192641;
+  color: white;
+}
+.folio .detail:has(.kaizenReport) {
+  max-width: 1120px;
+}
+.kaizenReport {
+  width: 100%;
+  height: 650px;
+  display: block;
+  border: none;
+  margin-top: 20px;
+}
+.folio #case-studies .cards {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 1050px) {
+  .folio .skillGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .folio .skillGrid {
+    gap: 9px;
+  }
+  .skillGrid .tile {
+    padding: 14px;
+  }
+  .folio .skillGrid h3 {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .skillGrid svg {
+    padding: 6px;
+  }
+  .skillGrid ul,
+  .folio #case-studies .cards {
+    grid-template-columns: 1fr;
+  }
+  .folio .productHead .cta {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .folio .detail:has(.kaizenReport) .tile {
+    padding: 14px;
   }
 }

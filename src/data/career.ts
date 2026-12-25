@@ -2,7 +2,7 @@ import type { Language } from "@/types";
 import { allExperience } from "./i18n";
 import { portfolio } from "./portfolio";
 export function career(language: Language) {
-  const { t, projects, cases, simulation, ongoing } = portfolio(language);
+  const { t, projects, cases, ongoing } = portfolio(language);
   const experience = allExperience(language);
   const response = projects.find((p) => p.id === "response")!;
   const mastery = projects.find((p) => p.id === "mastery")!;
@@ -35,7 +35,7 @@ export function career(language: Language) {
       ongoing,
       t("Giảng dạy công nghệ", "Technology instructor", "技术教学"),
       experience.find((m) => m.id === "teaching")!.summary,
-      ["programming", "digital-technology"],
+      [],
     ],
     [
       ongoing,
@@ -53,7 +53,7 @@ export function career(language: Language) {
       experience.find((m) => m.id === "workshop")!.summary,
       ["quiz"],
     ],
-    [events.date, "VHunter Event Company", events.steps.join(" "), ["events"]],
+    [events.date, events.title, events.steps.join(" "), ["events"]],
     [
       "09/2023 – 09/2026",
       "FPT Polytechnic · Hải Phòng",
@@ -67,13 +67,7 @@ export function career(language: Language) {
     [
       "11/2016 – 09/2023",
       "Toyota Boshoku · Hải Phòng",
-      t(
-        "2016 nhân viên sản xuất, 2017 trợ lý quản lý sản xuất, 2018–2023 phụ trách dữ liệu và Kaizen tại Cutting–Inspection. Điều phối nhân lực, vật tư, Kanban và báo cáo KPI.",
-        "Production operator in 2016, management assistant in 2017, data and Kaizen at Cutting–Inspection from 2018 to 2023. Coordinated staffing, materials, Kanban and KPIs.",
-        "2016 年生产员工，2017 年生产管理助理，2018–2023 年负责裁剪检验部门数据与改善，协调人员、物料、看板和 KPI。",
-      ) +
-        " " +
-        simulation +
+      experience.find((m) => m.id === "toyota")!.summary +
         " " +
         t(
           "Khoảng 40 máy laser, 400 người/ca, lỗi nghiêm trọng dưới 0,01%.",

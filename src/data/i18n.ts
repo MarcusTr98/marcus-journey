@@ -116,7 +116,7 @@ const vi: L[] = [
       "Chuẩn hóa thao tác, Check Sheet, Pareto và Q-Point → kiểm soát lỗi nghiêm trọng dưới 0.01%",
       "Điều hành QCC/Kaizen, phân tích 5W1H–5 Why → giảm khoảng 30% lãng phí vận hành",
       "Triển khai TPM, 5S và Safety Dojo → giảm 50% sự cố thiết bị, thời gian đào tạo hội nhập giảm tương đương 53.3%, từ 15 xuống 7 ngày",
-      "Điều độ sản xuất theo Plan/Kanban, cân đối nhân lực–vật tư và quản trị báo cáo hiệu suất",
+      "Quản lý hồ sơ, phân tích dữ liệu và số hóa quy trình báo cáo",
     ],
   ],
   [
@@ -229,7 +229,7 @@ const zh: L[] = [
       "标准作业 · 检查表 · 帕累托 · Q-Point → 严重缺陷率低于0.01%",
       "QCC · 改善 · 5W1H/5Why → 运营浪费降低约30%",
       "TPM → 设备故障减少50% · Safety Dojo/5S → 入职培训时间从15天缩短至7天，约减少53.3%",
-      "使用生产计划/Kanban调度，并建立绩效看板、报告与数据归档体系",
+      "数据分析、报表数字化与档案管理",
     ],
   ],
   [
@@ -321,7 +321,7 @@ const zh: L[] = [
 ];
 const upgrades = {
   vi: [
-    "Standard Work · QCC · Pareto · Q-Point · TPM · Kanban · Safety Dojo",
+    "Standard Work · QCC · Pareto · Q-Point · TPM · Safety Dojo",
     "Java · Spring Boot · SQL · Kỹ nghệ phần mềm",
     "Lãnh đạo · Đàm phán · Vận hành sự kiện",
     "Java Web · Hibernate · WebSocket · Bảo mật ứng dụng",
@@ -334,7 +334,7 @@ const upgrades = {
     "Thành tích học thuật · Lãnh đạo · Học tập suốt đời",
   ],
   zh: [
-    "标准作业 · QCC · 帕累托 · Q-Point · TPM · Kanban · Safety Dojo",
+    "标准作业 · QCC · 帕累托 · Q-Point · TPM · Safety Dojo",
     "Java · Spring Boot · SQL · 软件工程",
     "领导力 · 谈判 · 活动运营",
     "Java Web · Hibernate · WebSocket · 应用安全",
@@ -371,7 +371,7 @@ const localizedUpgrades = {
 
 const localizedTitles: Record<Exclude<Language, "en">, Record<string, string>> = {
   vi: {
-    vhunter: "Điều phối sự kiện\nVHunter Event Company",
+    vhunter: "Tổ chức hội nghị và đêm gala",
     video: "Dự án website Marcus Video",
     solutions: "Sản phẩm thực tế",
     electronics: "Dự án website Marcus Electronics",
@@ -381,7 +381,7 @@ const localizedTitles: Record<Exclude<Language, "en">, Record<string, string>> =
     future: "Định hướng nghề nghiệp\nProcess Digitalization & EdTech",
   },
   zh: {
-    vhunter: "活动运营\nVHunter Event Company",
+    vhunter: "会议与晚宴策划",
     video: "Marcus Video网站项目",
     solutions: "实际产品",
     electronics: "Marcus Electronics电商网站项目",
@@ -443,7 +443,18 @@ export function getMilestones(language: Language, items = milestones) {
         });
   return localized.map((m) => {
     if (m.id === "toyota")
-      return { ...m, summary: simulation + " " + m.summary, highlights: m.highlights };
+      return {
+        ...m,
+        role: t("Dữ liệu sản xuất và Kaizen", "Production data and Kaizen", "生产数据与改善"),
+        summary:
+          t(
+            "Tôi bắt đầu tại xưởng sản xuất năm 2016, chuyển sang trợ lý quản lý sản xuất năm 2017. Từ 2018 đến 2023 tại bộ phận Cutting–Inspection, tôi quản lý hồ sơ, tổng hợp báo cáo và phân tích dữ liệu để tìm nguyên nhân lỗi. Tôi dùng các phân tích đó trong dự án Kaizen và số hóa một số bước thu thập, xử lý số liệu trước đây làm trên giấy.",
+            "I started on the factory floor in 2016 and became a production management assistant in 2017. From 2018 to 2023 at Cutting–Inspection, I managed records, prepared reports, analysed defects for Kaizen projects and digitised parts of paper-based data collection.",
+            "2016 年进入车间，2017 年担任生产管理助理。2018 至 2023 年在裁剪检验部门管理档案、编制报表、分析缺陷数据，参与改善项目并将部分纸质数据流程数字化。",
+          ) +
+          " " +
+          simulation,
+      };
     if (m.id === "solutions")
       return {
         ...m,

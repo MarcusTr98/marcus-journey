@@ -1,3 +1,4 @@
+import { reportFor } from "@/data/reports";
 import { articles } from "@/data/articles";
 import { isLanguage, languages } from "@/data/locales";
 import { portfolio } from "@/data/portfolio";
@@ -29,5 +30,5 @@ export async function generateMetadata({ params }: Props) {
 export default async function Work({ params }: Props) {
   const { locale, slug } = await params;
   if (!isLanguage(locale) || !entries(locale).some((p) => p.id === slug)) notFound();
-  return <Portfolio language={locale} slug={slug} />;
+  return <Portfolio language={locale} slug={slug} report={await reportFor(slug, locale)} />;
 }

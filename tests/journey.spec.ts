@@ -6,7 +6,7 @@ test("Vietnamese landing, commercial links and timeline", async ({ page }) => {
   await expect(page.locator("#projects .project")).toHaveCount(8);
   await page.getByRole("button", { name: "Thương mại" }).click();
   await expect(page.locator("#projects .project")).toHaveCount(3);
-  await expect(page.locator("#case-studies a")).toHaveCount(6);
+  await expect(page.locator("#case-studies a")).toHaveCount(4);
   await expect(page.locator(".pathway")).toContainText("Toyota Boshoku");
   await expect(page.locator(".pathway")).toContainText("Số liệu mô phỏng");
   expect(
@@ -22,7 +22,7 @@ test("themes persist across localized detail pages", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Monochrome" }).click();
   await page.goto("/zh/work/training");
-  await expect(page.locator("main")).toHaveCSS("filter", "grayscale(1)");
+  await expect(page.locator(".detail")).toHaveCSS("filter", "grayscale(1)");
   await expect(page.locator("article")).toContainText("模拟");
   await page.goto("/cases/usb-guardian.en.html");
   await expect(page.locator("article")).toContainText(".NET 10");
@@ -51,4 +51,29 @@ test("3D route opens separately", async ({ page }) => {
   await expect(page).toHaveURL(/vi\/journey/);
   await expect(page.locator(".topbar")).toHaveCount(0);
   await expect(page.locator(".journey-shell")).toBeVisible();
+});
+
+test("career chapters, portrait and archived reports", async ({ page }) => {
+  await page.goto("/vi");
+  await page.getByRole("button", { name: "Đơn sắc" }).click();
+  await expect(page.locator(".chapters button")).toHaveCount(3);
+  await page.locator(".chapters button").nth(1).click();
+  await page.getByRole("button", { name: "Trang 2" }).click();
+  await expect(page.locator(".pathway")).toContainText("Freelance");
+  expect(
+    await page.locator(".business img").evaluate((img) => {
+      for (let e: Element | null = img; e; e = e.parentElement)
+        if (getComputedStyle(e).filter !== "none") return false;
+      return true;
+    }),
+  ).toBeTruthy();
+  await page.goto("/vi/work/waste");
+  const frame = page.frameLocator(".kaizenReport");
+  await expect(frame.locator("#board")).toBeVisible();
+  await frame.locator("#step").click();
+  await page.goto("/vi/work/mastery");
+  await expect(page.locator("iframe")).toHaveAttribute(
+    "src",
+    "https://marcustr98.github.io/github-mastery/",
+  );
 });

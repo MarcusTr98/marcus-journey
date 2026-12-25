@@ -23,8 +23,8 @@ const nextConfig: NextConfig = {
         })),
       ),
       ...["programming", "digital-technology"].map((id) => ({
-        source: "/:lang(vi|en|zh)/teaching/" + id,
-        destination: "/:lang/work/" + id,
+        source: "/:lang(vi|en|zh)/:section(teaching|work)/" + id,
+        destination: "/:lang#case-studies",
         permanent: false,
       })),
     ];

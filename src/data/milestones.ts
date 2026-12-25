@@ -12,11 +12,11 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "Standardized Work, Check Sheets, Pareto and Q-Point → serious defects below 0.01%",
       "Led QCC/Kaizen and 5W1H–5 Whys analysis → approximately 30% less operational waste",
       "TPM, 5S and Safety Dojo → 50% fewer equipment incidents and training time reduced from 15 to 7 days (about 53.3%)",
-      "Production scheduling through Plan/Kanban, manpower–material balancing and KPI reporting",
+      "Records management, data analysis and reporting automation",
     ],
     accent: "#F46300",
     position: [0, 0, -6],
-    upgrade: "Standard Work · QCC · Pareto · Q-Point · TPM · Kanban · Safety Dojo",
+    upgrade: "Standard Work · QCC · Pareto · Q-Point · TPM · Safety Dojo",
   },
   {
     id: "fpt",
@@ -39,7 +39,7 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
   {
     id: "vhunter",
     shortTitle: "Field Experience",
-    title: "VHunter Event Company",
+    title: "Conference and gala production",
     period: "09/2024 — 09/2025",
     role: "Event Organization & Management Specialist",
     summary:

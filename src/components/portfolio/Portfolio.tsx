@@ -2,8 +2,12 @@
 import { articles } from "@/data/articles";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  Server,
+  PanelsTopLeft as BrowserIcon,
+  Database,
+  Laptop,
   ArrowUpRight,
   ArrowDownToLine,
   Copy,
@@ -69,7 +73,15 @@ function Clock() {
   }, []);
   return <time>{time}</time>;
 }
-export default function Portfolio({ language, slug }: { language: Language; slug?: string }) {
+export default function Portfolio({
+  language,
+  slug,
+  report,
+}: {
+  language: Language;
+  slug?: string;
+  report?: string;
+}) {
   const { t, projects, cases, groups, simulation } = portfolio(language);
   const experience = allExperience(language);
   const [theme, setTheme] = useState("light");
@@ -110,27 +122,30 @@ export default function Portfolio({ language, slug }: { language: Language; slug
   const timeline = career(language);
   const chapters = [
     {
-      name: t("Từ nhà máy đến Kaizen", "Manufacturing and Kaizen", "制造与改善"),
+      name: t("Sản xuất và Kaizen", "Manufacturing and Kaizen", "制造与改善"),
       date: "2016 – 2023",
       rows: timeline.slice(8),
     },
     {
-      name: t("Học nghề, dẫn dắt và tổ chức", "Study, leadership and events", "学习、领导与活动"),
+      name: t("Học tập lập trình", "Learning to code", "学习编程"),
       date: "2023 – 2026",
-      rows: timeline.slice(5, 8).reverse(),
+      rows: timeline.slice(3, 8).reverse(),
     },
     {
-      name: t("Giảng dạy và làm phần mềm", "Teaching and freelance work", "教学与软件开发"),
-      date: t("Từ khi học FPT", "Since FPT", "就读 FPT 至今"),
-      rows: timeline.slice(3, 5),
-    },
-    {
-      name: t("Sản phẩm và cộng đồng", "Products and community", "产品与社区"),
-      date: "2026",
+      name: t(
+        "Phần mềm số hóa và cộng đồng",
+        "Digital solutions and community",
+        "数字化软件与社区",
+      ),
+      date: t("2026 – Nay", "2026 – Present", "2026 年至今"),
       rows: timeline.slice(0, 3).reverse(),
     },
   ];
   const [chapter, setChapter] = useState(0);
+  const [page, setPage] = useState(0);
+  const rows = chapters[chapter].rows;
+  const size = 3;
+  const pages = Math.ceil(rows.length / size);
   return (
     <div className="folio">
       <header className="mast">
@@ -201,7 +216,17 @@ export default function Portfolio({ language, slug }: { language: Language; slug
               <ArrowLeft size={18} /> {project ? nav[0][1] : article ? "Blog" : nav[2][1]}
             </a>
             <div className="tile">
-              <ProjectIcon id={item.id} />
+              <div className="productHead">
+                <ProjectIcon id={item.id} />
+                {project?.url && (
+                  <a className="cta" href={project.url} target="_blank" rel="noreferrer">
+                    {project.id === "mastery"
+                      ? t("Học trực tuyến", "Start learning", "在线学习")
+                      : t("Mở trang sản phẩm", "Open product site", "打开产品主页")}
+                    <ArrowUpRight />
+                  </a>
+                )}
+              </div>
               <small>
                 {item.date} · {project?.group || (article ? "Blog" : "Case study")}
               </small>
@@ -220,14 +245,7 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                 </>
               )}
               {study?.metric && <p className="note">{simulation}</p>}
-              {project?.image && (
-                <Image
-                  width={720}
-                  height={400}
-                  src={"/images/projects/" + project.image + ".svg"}
-                  alt={project.title}
-                />
-              )}
+              {report && <Report html={report} title={item.title} />}
               {original && (
                 <>
                   <h2>{original.role}</h2>
@@ -239,35 +257,30 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                   </ul>
                 </>
               )}
-              {steps?.map((s, i) => (
-                <section key={s}>
-                  <h2>
-                    {
-                      [
-                        project
-                          ? t("Bài toán thực tế", "Use case", "使用场景")
-                          : t("Bối cảnh", "Context", "背景"),
-                        project
-                          ? t("Cách hoạt động", "How it works", "工作原理")
-                          : t("Cách thực hiện", "Approach", "实施"),
-                        project
-                          ? t("Triển khai", "Delivery", "交付")
-                          : t("Kết quả", "Outcome", "成果"),
-                      ][i]
-                    }
-                  </h2>
-                  <p>{s}</p>
-                </section>
-              ))}
+              {(!report || language === "zh") &&
+                steps?.map((s, i) => (
+                  <section key={s}>
+                    <h2>
+                      {
+                        [
+                          project
+                            ? t("Bài toán thực tế", "Use case", "使用场景")
+                            : t("Bối cảnh", "Context", "背景"),
+                          project
+                            ? t("Cách hoạt động", "How it works", "工作原理")
+                            : t("Cách thực hiện", "Approach", "实施"),
+                          project
+                            ? t("Triển khai", "Delivery", "交付")
+                            : t("Kết quả", "Outcome", "成果"),
+                        ][i]
+                      }
+                    </h2>
+                    <p>{s}</p>
+                  </section>
+                ))}
               {project?.url && (
                 <>
-                  <a className="cta" href={project.url} target="_blank" rel="noreferrer">
-                    {project.id === "mastery"
-                      ? t("Học trực tuyến", "Start learning", "在线学习")
-                      : t("Mở trang sản phẩm", "Open product site", "打开产品主页")}
-                    <ArrowUpRight />
-                  </a>
-                  {project.group === groups[0] && (
+                  {project.id !== "response" && (
                     <iframe
                       className="sitePreview"
                       title={project.title}
@@ -321,27 +334,28 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                 <Clock />
               </div>
             </section>
-            <div className="toolkit">
-              {[
-                ["Backend", "Java · Spring Boot · Go · Node.js"],
-                ["Frontend", "Vue 3 · React · TypeScript · Tailwind"],
-                ["Desktop", "C# · .NET · WPF · Wails"],
-                ["Database", "PostgreSQL · SQL Server · SQLite"],
+            <section className="skillGrid" aria-label={t("Kỹ năng", "Skills", "技能")}>
+              {(
                 [
-                  "AI / Agents",
-                  t(
-                    "Gemini · Trợ lý tư vấn theo danh mục",
-                    "Gemini · Catalog assistant",
-                    "Gemini · 商品导购助手",
-                  ),
-                ],
-              ].map(([group, tools]) => (
-                <div key={group}>
-                  <small>{group}</small>
-                  <p>{tools}</p>
+                  ["Backend", Server, ["Java", "Spring Boot", "Go", "Node.js"]],
+                  ["Frontend", BrowserIcon, ["Vue 3", "React", "TypeScript", "Tailwind CSS"]],
+                  ["Desktop", Laptop, ["C#", ".NET", "WPF", "Wails"]],
+                  ["Database", Database, ["PostgreSQL", "SQL Server", "SQLite"]],
+                ] as const
+              ).map(([group, Icon, skills]) => (
+                <div className="tile" key={group}>
+                  <h3>
+                    <Icon size={19} />
+                    {group}
+                  </h3>
+                  <ul>
+                    {skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
                 </div>
               ))}
-            </div>
+            </section>
             <section id="projects">
               <div className="sectionHead">
                 <h2>
@@ -390,7 +404,10 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                     <button
                       key={part.name}
                       aria-pressed={i === chapter}
-                      onClick={() => setChapter(i)}
+                      onClick={() => {
+                        setChapter(i);
+                        setPage(0);
+                      }}
                     >
                       <span>0{i + 1}</span>
                       <div>
@@ -406,7 +423,16 @@ export default function Portfolio({ language, slug }: { language: Language; slug
                   </a>
                 </div>
                 <div className="pathway" aria-live="polite">
-                  {chapters[chapter].rows.map(([date, title, text, ids]) => (
+                  {pages > 1 && (
+                    <div className="pageTabs">
+                      {Array.from({ length: pages }, (_, n) => (
+                        <button key={n} aria-pressed={page === n} onClick={() => setPage(n)}>
+                          {t("Trang", "Page", "页")} {n + 1}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {rows.slice(page * size, (page + 1) * size).map(([date, title, text, ids]) => (
                     <article key={title}>
                       <div className="when">
                         <small>{date}</small>
@@ -475,7 +501,7 @@ export default function Portfolio({ language, slug }: { language: Language; slug
               </h2>
               <p>
                 {t(
-                  "Anh chị đang muốn số hóa một quy trình hay xây dựng lớp học trực tuyến? Hãy kể tôi nghe bài toán của mình.",
+                  "Quy trình nào đang ngốn nhiều thời gian nhất của bạn? Cùng tôi biến nó thành một phần mềm mà cả đội muốn dùng mỗi ngày.",
                   "Planning a digital workflow or an online classroom? Tell me what you’re building.",
                   "想把工作流程数字化或搭建在线课堂？欢迎和我聊聊。",
                 )}
@@ -522,4 +548,28 @@ export default function Portfolio({ language, slug }: { language: Language; slug
       {cv && <CvCenter language={language} onClose={() => setCv(false)} />}
     </div>
   );
+}
+
+function Report({ html, title }: { html: string; title: string }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const frame = ref.current!;
+    let observer: ResizeObserver | undefined;
+    function resize() {
+      const main = frame.contentDocument?.querySelector("main");
+      if (!main) return;
+      observer?.disconnect();
+      observer = new ResizeObserver(() => {
+        frame.style.height = Math.ceil(main.getBoundingClientRect().height + 30) + "px";
+      });
+      observer.observe(main);
+    }
+    frame.addEventListener("load", resize);
+    resize();
+    return () => {
+      observer?.disconnect();
+      frame.removeEventListener("load", resize);
+    };
+  }, [html]);
+  return <iframe ref={ref} className="kaizenReport" title={title} srcDoc={html} />;
 }
