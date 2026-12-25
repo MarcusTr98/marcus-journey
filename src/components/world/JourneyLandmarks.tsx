@@ -361,12 +361,14 @@ function GraduationCelebration() {
           </mesh>
         ))}
       </group>
-      <Html center position={[-5.2, 4.25, 0.8]} distanceFactor={9}>
-        <div className="graduation-message">
-          <b>{t.congrats}</b>
-          <span>{t.sub}</span>
-        </div>
-      </Html>
+      {active && (
+        <Html center position={[-5.2, 4.25, 0.8]} distanceFactor={9}>
+          <div className="graduation-message">
+            <b>{t.congrats}</b>
+            <span>{t.sub}</span>
+          </div>
+        </Html>
+      )}
     </group>
   );
 }

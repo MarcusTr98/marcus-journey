@@ -140,3 +140,59 @@ test("readable Kaizen panels in dark mode", async ({ page }) => {
     }
   }
 });
+test("project previews, workflow, keyboard and search", async ({ page }) => {
+  await page.goto("/vi");
+  await expect(page.locator(".demo")).toHaveCount(8);
+  await page.locator(".scene").first().click();
+  await page.locator(".quick").first().click();
+  const panel = page.locator("dialog");
+  await panel.getByText("Quy trình", { exact: true }).click();
+  await panel.getByRole("button", { name: "Trước" }).click();
+  await expect(panel.getByRole("slider")).toHaveValue("0");
+  await panel.getByText("Kiến trúc").click();
+  await expect(panel.locator(".nodes")).toContainText("SQLite");
+  await page.keyboard.press("ArrowRight");
+  await expect(panel).toContainText("USB Sentry");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Control+k");
+  await panel.getByRole("textbox").fill("giang day cong nghe");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".pathway")).toContainText("Giảng dạy công nghệ");
+  await expect(page.locator(".chapters a")).toHaveAttribute("href", /stop=teaching/);
+});
+
+test("tablet sheet, orientation, sample privacy and all project flows", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto("/en");
+  await page.locator(".demo-quiz").getByText("COUNT(*)", { exact: true }).click();
+  await expect(page.locator(".demo-quiz")).toContainText("Correct");
+  await page.locator(".quick").first().click();
+  const sheet = page.locator("dialog");
+  await sheet.getByText("Workflow", { exact: true }).click();
+  await sheet.getByRole("textbox").fill("Check report");
+  await expect(sheet.locator(".contrast")).toContainText("Check report");
+  await page.setViewportSize({ width: 1024, height: 768 });
+  for (let i = 0; i < 8; i++) {
+    await sheet.getByText("Architecture", { exact: true }).click();
+    await expect(sheet.locator(".nodes button")).toHaveCount(3);
+    await sheet.locator(".flow .tools button").nth(1).click();
+    await expect(sheet.locator(".nodes button img,.nodes button svg")).toHaveCount(3);
+    await sheet.locator(".panelFoot button").last().click();
+  }
+  await sheet
+    .locator(".panelTop")
+    .dispatchEvent("touchstart", { touches: [{ identifier: 1, clientX: 180, clientY: 30 }] });
+  await sheet
+    .locator(".panelTop")
+    .dispatchEvent("touchend", { changedTouches: [{ identifier: 1, clientX: 180, clientY: 190 }] });
+  await expect(sheet).toHaveCount(0);
+});
+
+test("3D direct link skips earlier milestones", async ({ page }) => {
+  test.setTimeout(65000);
+  await page.goto("/vi/journey?stop=teaching", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".milestone-panel h2")).toContainText("Đào tạo công nghệ", {
+    timeout: 45000,
+  });
+  await expect(page.locator(".journey-screen-copy,.graduation-message")).toHaveCount(0);
+});

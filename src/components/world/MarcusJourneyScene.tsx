@@ -42,6 +42,9 @@ export default function MarcusJourneyScene() {
     if (journeyState.requestedMilestone !== null) {
       const requestedIndex = journeyState.requestedMilestone;
       actualProgress.current = milestoneCurveProgress[requestedIndex];
+      // A direct jump should not replay rewards from earlier stops.
+      minorLearningTriggered.current = actualProgress.current >= minorLearningCurveProgress;
+      videoLearningTriggered.current = actualProgress.current >= videoLearningCurveProgress;
       journeyState.setProgress(actualProgress.current);
       journeyState.setCurrentMilestone(requestedIndex);
       journeyState.setNavigationPinned(true);
@@ -51,7 +54,7 @@ export default function MarcusJourneyScene() {
     const nextCheckpoint = milestoneCurveProgress[nextIndex];
     const drivingForward = progress > actualProgress.current;
 
-    if (!journeyState.navigationPinned) {
+    if (!journeyState.navigationPinned && journeyState.requestedMilestone === null) {
       const dampedProgress = THREE.MathUtils.damp(actualProgress.current, progress, 4.2, delta);
       const checkpointDistance =
         drivingForward && nextCheckpoint !== undefined

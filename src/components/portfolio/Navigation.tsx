@@ -1,5 +1,5 @@
 "use client";
-import { Moon, Sun, Menu, ChevronDown } from "lucide-react";
+import { Search, Moon, Sun, Menu, ChevronDown } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
@@ -17,10 +17,12 @@ const MobileMenu = dynamic(() => import("./MobileMenu"), {
 });
 const LanguageOptions = dynamic(() => import("./LanguageOptions"), { ssr: false });
 export default function Navigation({
+  open,
   language,
   slug,
   nav,
 }: {
+  open: () => void;
   language: Language;
   slug?: string;
   nav: string[][];
@@ -62,13 +64,41 @@ export default function Navigation({
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <Hint label={t("Tìm kiếm", "Search", "搜索") + " · ⌘/Ctrl K"}>
+            <button className="finder" aria-label={t("Tìm kiếm", "Search", "搜索")} onClick={open}>
+              <Search size={18} />
+            </button>
+          </Hint>
           <div className="switch">
             {choices.map(([id, Icon, label]) => (
               <Hint key={id} label={label}>
                 <button
                   aria-label={label}
                   aria-pressed={(ready ? resolvedTheme : "light") === id}
-                  onClick={() => setTheme(id)}
+                  onClick={(e) => {
+                    if (resolvedTheme === id) return;
+                    if (
+                      !document.startViewTransition ||
+                      matchMedia("(prefers-reduced-motion: reduce)").matches
+                    ) {
+                      setTheme(id);
+                      return;
+                    }
+                    // Persist before the asynchronous snapshot in case navigation interrupts it.
+                    try {
+                      localStorage.setItem("marcus-appearance", id);
+                    } catch {
+                      /* Storage is optional. */
+                    }
+                    const root = document.documentElement;
+                    root.style.setProperty("--origin", e.clientX + "px " + e.clientY + "px");
+                    root.classList.add("revealing");
+                    const transition = document.startViewTransition(() => {
+                      root.dataset.theme = id;
+                      setTheme(id);
+                    });
+                    transition.finished.finally(() => root.classList.remove("revealing"));
+                  }}
                 >
                   <Icon size={16} />
                 </button>
@@ -102,7 +132,7 @@ export default function Navigation({
           )}
         </div>
       </div>
-      {slug && <Progress />}
+      <Progress />
     </header>
   );
 }

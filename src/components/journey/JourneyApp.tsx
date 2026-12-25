@@ -202,10 +202,20 @@ export default function JourneyApp({
   useEffect(() => {
     const journey = useJourneyStore.getState();
     journey.resetJourney();
-    if (journeyMode) journey.start();
+    if (journeyMode) {
+      journey.start();
+      const id = new URLSearchParams(location.search).get("stop");
+      const index = milestones.findIndex((m) => m.id === id);
+      if (index >= 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        journey.requestMilestone(index);
+    }
   }, [journeyMode]);
   useEffect(() => {
     if (!journeyMode) return;
+    if (useJourneyStore.getState().requestedMilestone !== null) {
+      setShowJourneyGuide(false);
+      return;
+    }
     setShowJourneyGuide(true);
     const hideGuide = () => setShowJourneyGuide(false);
     const hideOnWheel = (event: WheelEvent) => {

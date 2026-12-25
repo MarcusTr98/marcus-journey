@@ -40,6 +40,13 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import Navigation from "./Navigation";
 import { Hint, Indicator, Effects, spotlight, useAppear } from "./Effects";
+import { Drive, Road, follow, reset } from "./Drive";
+import Dock from "./Dock";
+const Preview = dynamic(() => import("./Preview"), { ssr: false });
+const Explore = dynamic(() => import("./Explore"), { ssr: false });
+const Commands = dynamic(() => import("./Explore").then((m) => m.Commands), { ssr: false });
+const Reader = dynamic(() => import("./Reader"), { ssr: false });
+const Compare = dynamic(() => import("./Flow").then((m) => m.Compare), { ssr: false });
 const CopyNotice = dynamic(() => import("./CopyNotice"), { ssr: false });
 const CvCenter = dynamic(() => import("./CvCenter"), { ssr: false });
 const normalize = (tech: string) => tech.replace(/ \d+$/, "");
@@ -156,6 +163,43 @@ export default function Portfolio({
   ];
   const [chapter, setChapter] = useState(0);
   const [page, setPage] = useState(0);
+  const [quick, show] = useState("");
+  const [search, find] = useState(false);
+  const visible = projects.filter((p) =>
+    skill ? matches(p, skill) : !filter || p.group === filter,
+  );
+  function select(i: number, j = 0) {
+    setDirection(i > chapter ? 1 : -1);
+    setChapter(i);
+    setPage(j);
+  }
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const i = Number(params.get("chapter")),
+      j = Number(params.get("page"));
+    if (
+      params.has("chapter") &&
+      Number.isInteger(i) &&
+      Number.isInteger(j) &&
+      chapters[i]?.rows[j]
+    ) {
+      setChapter(i);
+      setPage(j);
+    }
+    function key(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (!document.querySelector('[role="dialog"]')) {
+          show("");
+          find((x) => !x);
+        }
+      }
+    }
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+    // Read deep links on entry only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const rows = chapters[chapter].rows;
   const size = 1;
   const pages = Math.ceil(rows.length / size);
@@ -166,11 +210,42 @@ export default function Portfolio({
   }
   return (
     <Effects>
-      <div className="folio">
-        <Navigation language={language} slug={slug} nav={nav} />
+      <div className="folio" id="top">
+        {quick && <Explore id={quick} language={language} items={visible} close={() => show("")} />}
+        {search && (
+          <Commands
+            language={language}
+            nav={nav}
+            close={() => find(false)}
+            cv={() => setCv(true)}
+            chapter={
+              slug
+                ? undefined
+                : (i, j) => {
+                    select(i, j);
+                    document.getElementById("about")?.scrollIntoView();
+                  }
+            }
+          />
+        )}
+        <Dock
+          home={home}
+          nav={nav}
+          open={() => find(true)}
+          search={t("Tìm kiếm", "Search", "搜索")}
+          label={t("Trang chủ", "Home", "首页")}
+        />
+        <Navigation open={() => find(true)} language={language} slug={slug} nav={nav} />
         <main className="wrap">
           {item ? (
             <article className="detail">
+              {(study || project) && (
+                <Reader
+                  language={language}
+                  ids={(study ? cases : projects).map((x) => x.id)}
+                  id={item.id}
+                />
+              )}
               <BlurFade blur="3px" duration={0.35}>
                 <a href={home + (project ? "#projects" : article ? "#blog" : "#case-studies")}>
                   <ArrowLeft size={18} /> {project ? nav[0][1] : article ? "Blog" : nav[2][1]}
@@ -218,6 +293,9 @@ export default function Portfolio({
                     </>
                   )}
                   {study?.metric && <p className="note">{simulation}</p>}
+                  {study?.metric && (
+                    <Compare language={language} steps={study.steps} metric={study.metric} />
+                  )}
                   {report && <Report html={report} title={item.title} />}
                   {original && (
                     <>
@@ -290,18 +368,34 @@ export default function Portfolio({
                       )}
                     </p>
                     <div className="flex flex-wrap gap-3">
-                      <button className="cta" onClick={() => setCv(true)}>
+                      <button
+                        className="cta"
+                        onPointerMove={follow}
+                        onPointerLeave={reset}
+                        onClick={() => setCv(true)}
+                      >
                         <ArrowDownToLine size={18} />
                         {copy[language].cv}
                       </button>
-                      <a className="cta secondary" href="#contact">
+                      <a
+                        onPointerMove={follow}
+                        onPointerLeave={reset}
+                        className="cta secondary"
+                        href="#contact"
+                      >
                         {copy[language].contact}
                         <ArrowUpRight size={18} />
                       </a>
                     </div>
                   </BlurFade>
                 </div>
-                <a className="ride tile" href={home + "/journey"}>
+                <a
+                  className="ride tile"
+                  onPointerMove={follow}
+                  onPointerLeave={reset}
+                  href={home + "/journey"}
+                >
+                  <Drive />
                   <small>
                     <Route size={18} /> {copy[language].journeyNav}
                   </small>
@@ -394,39 +488,53 @@ export default function Portfolio({
                 </div>
                 <div className="cards">
                   <AnimatePresence initial={false} mode="popLayout">
-                    {projects
-                      .filter((p) => (skill ? matches(p, skill) : !filter || p.group === filter))
-                      .map((p) => (
-                        <m.a
-                          layout="position"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: reduced ? 0 : 0.24 }}
-                          key={p.id}
-                          className="tile project magic"
-                          onPointerMove={spotlight}
-                          href={work + p.id}
-                        >
-                          <div className="flex items-center justify-between">
-                            <ProjectIcon id={p.id} />
+                    {visible.map((p) => (
+                      <m.div
+                        layout="position"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: reduced ? 0 : 0.24 }}
+                        key={p.id}
+                        className="tile project magic"
+                        onPointerMove={spotlight}
+                      >
+                        <div className="flex items-center justify-between">
+                          <ProjectIcon id={p.id} />
+                          <a aria-label={p.title} href={work + p.id}>
                             <ArrowUpRight />
-                          </div>
-                          <small>
-                            {p.group} · {p.date}
-                          </small>
-                          <h3>{p.title}</h3>
-                          <p>{p.intro}</p>
-                          <div className="tags">
-                            {p.stack.slice(0, 4).map((s) => (
-                              <span key={s}>
-                                <TechLogo name={s} />
-                                {s}
-                              </span>
-                            ))}
-                          </div>
-                        </m.a>
-                      ))}
+                          </a>
+                        </div>
+                        <div className="demoSlot">
+                          <Preview
+                            language={language}
+                            id={p.id}
+                            blocked={!!quick || search || cv}
+                          />
+                        </div>
+                        <small>
+                          {p.group} · {p.date}
+                        </small>
+                        <h3>
+                          <button
+                            className="quick"
+                            aria-haspopup="dialog"
+                            onClick={() => show(p.id)}
+                          >
+                            {p.title}
+                          </button>
+                        </h3>
+                        <p>{p.intro}</p>
+                        <div className="tags">
+                          {p.stack.slice(0, 4).map((s) => (
+                            <span key={s}>
+                              <TechLogo name={s} />
+                              {s}
+                            </span>
+                          ))}
+                        </div>
+                      </m.div>
+                    ))}
                   </AnimatePresence>
                 </div>
               </section>
@@ -435,6 +543,7 @@ export default function Portfolio({
                   {nav[1][1]}
                   <span>.</span>
                 </h2>
+                <Road chapter={chapter} onSelect={select} names={chapters.map((x) => x.name)} />
                 <div className="journeyGrid">
                   <div className="chapters">
                     {chapters.map((part, i) => (
@@ -442,9 +551,7 @@ export default function Portfolio({
                         key={part.name}
                         aria-pressed={i === chapter}
                         onClick={() => {
-                          setDirection(i > chapter ? 1 : -1);
-                          setChapter(i);
-                          setPage(0);
+                          select(i);
                         }}
                       >
                         {chapter === i && <Indicator id="chapter" />}
@@ -455,7 +562,15 @@ export default function Portfolio({
                         </div>
                       </button>
                     ))}
-                    <a href={home + "/journey"}>
+                    <a
+                      href={
+                        home +
+                        "/journey?stop=" +
+                        [["toyota"], ["fpt", "vhunter"], ["solutions", "teaching", "future"]][
+                          chapter
+                        ][page]
+                      }
+                    >
                       <Route size={18} />
                       {copy[language].journeyNav}
                       <ArrowUpRight size={16} />
@@ -480,8 +595,12 @@ export default function Portfolio({
                       if (
                         Math.abs(dx) > 55 &&
                         Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - y) * 1.5
-                      )
-                        move(page + (dx < 0 ? 1 : -1));
+                      ) {
+                        if (dx < 0 && page === pages - 1 && chapter < 2) select(chapter + 1);
+                        else if (dx > 0 && !page && chapter > 0)
+                          select(chapter - 1, chapters[chapter - 1].rows.length - 1);
+                        else move(page + (dx < 0 ? 1 : -1));
+                      }
                     }}
                   >
                     {rows.slice(page * size, (page + 1) * size).map(([date, title, text, ids]) => (
