@@ -1,23 +1,28 @@
-# Marcus Journey 4 · Kế hoạch local
+# Marcus Journey 4 · Nghiệm thu local
 
-Mục tiêu 30 giây — người xem hiểu hành trình từ sản xuất đến phần mềm, thấy bốn sản phẩm thật và mở được ngay. Giữ Bento, sáng/tối, VI/EN/ZH và Journey 3D. Tinh chỉnh khoảng trắng, chữ, tương phản và chuyển cảnh.
+Nhánh `feature/marcus-journey-4` từ `da37f70`. Giữ nhánh 3 dự phòng. Chưa push, deploy hoặc xoá nhánh. Chỉ phát hành khi Marcus yêu cầu.
 
-## Phạm vi
+## Đã triển khai
 
-- [x] Tạo local `feature/marcus-journey-4` từ nhánh 3 tại `da37f70`. Kế thừa cấu hình deploy main, hai CV EN/ZH và ảnh gốc. Giữ nhánh 3 dự phòng.
-- [ ] Mỗi nhóm một commit local. Chưa push, deploy hay xoá nhánh. Chỉ khi anh yêu cầu phát hành mới đưa lên main, kiểm tra production và dọn nhánh cũ.
+- [x] 01–05 · Hai CV EN/ZH, ảnh gốc và 23 kỹ năng Toyota. Kinh nghiệm Cutting–Inspection từ 2016 đến 2023, có một ô bảo mật ở từng trang chi tiết sản xuất.
+- [x] 06 · Rà sáu báo cáo VI/EN và sơ đồ SVG. Phân biệt kết quả chính với dữ liệu phụ. Thêm kiểm tra tự động cho script, tệp nhúng, liên kết ngoài và một số định danh. Kiểm tra này không xác nhận quyền công bố.
+- [x] 07–09 · Hero, bốn thẻ ngang hàng, lọc đủ tám dự án, ảnh thật có bản thu nhỏ và bản phóng to. Phòng thủ dân sự (demo trên Render), Giao Việc Nhanh, USB Sentry và GitHub Mastery. Kiểm tra trang công khai và HTTP HEAD hai bộ cài.
+- [x] 10–11 · Vai trò, thách thức kỹ thuật VI/EN/ZH, Marcus Store nhóm 5. Mở ảnh chân dung gốc và ảnh sản phẩm bằng chuột, bàn phím hoặc cảm ứng.
+- [x] 12–13 · Dock, nút thoát ở FPT, camera dọc, vạch đường dùng chung hình học, giảm độ phân giải khi chậm. Timeline 11 mốc khi giảm chuyển động hoặc không có WebGL. Pháo hoa, liên hệ, chia sẻ, lái lại.
+- [x] 14–15 · Open Graph 1200×630, ảnh sản phẩm riêng, canonical, sitemap, robots. Tách thẻ sản phẩm, CSS, dữ liệu Journey và nội dung chi tiết. Lưu bộ lọc trên URL.
+- [x] 16 · Kiểm thử bản build local bằng Chromium ở các chiều rộng 320, 360, 390, 768, 1280, 1366 và 1440 px. Kiểm tra sáng/tối, điều hướng bằng bàn phím, quay lại, phóng ảnh, báo cáo, timeline và liên kết 3D.
 
-## Nội dung và giao diện
+## Chạy lại
 
-- [x] Toyota Boshoku Hải Phòng · Cutting–Inspection. Khôi phục lộ trình 2016 → 2017 → 2018–2023, quy mô, kết quả và đủ 23 kỹ năng theo ảnh. Mỗi chi tiết sản xuất chỉ có một ô bảo mật.
-- [ ] Rà cả HTML, biểu đồ, dữ liệu ẩn và ảnh để tránh lộ công thức, định danh và dữ liệu gốc.
-- [ ] Hero có Xem sản phẩm, Tải CV và Lái xe qua 10 năm của tôi. Ngay dưới là 4 thẻ ngang hàng, 2×2 desktop, một cột mobile. Thứ tự Phòng thủ dân sự (Xem bản demo), Giao Việc Nhanh và USB Sentry (Tải ứng dụng), GitHub Mastery (Trải nghiệm). CTA mở sản phẩm, phần còn lại vào chi tiết. Giữ lọc kỹ năng cho cả 8 dự án, tránh trùng thẻ.
-- [ ] Đối chiếu URL, tải xuống và ảnh thật trong phiên mới. Ẩn dữ liệu nhạy cảm, hỗ trợ phóng to ảnh và chân dung nét trên Retina. Phòng thủ dân sự đang chờ thầu, chỉ giới thiệu bản chạy thử. Kiểm tra cài đặt Windows khi có máy sạch.
-- [ ] Chi tiết ghi người dùng, vấn đề, giải pháp, thách thức kỹ thuật, vai trò và kết quả kiểm chứng được. Marcus Tran · Independent Full-Stack Developer hoặc chức danh desktop phù hợp. Marcus Store là đồ án nhóm 5, Marcus trưởng nhóm, làm phần lớn, chọn giải pháp, review, tích hợp và duyệt chức năng.
-- [ ] Sửa dock mobile, logo FPT che nút quay lại, timeline tĩnh khi giảm chuyển động hoặc thiếu WebGL. Tối ưu camera và tải GPU. Cuối hành trình có pháo hoa nhẹ, liên hệ, chia sẻ, lái lại.
-- [ ] Giữ vị trí cuộn và bộ lọc khi quay lại. Kiểm tra CV theo locale, bàn phím, cảm ứng, safe area. Hoàn thiện ảnh chia sẻ 1200×630, metadata từng ngôn ngữ và sản phẩm, canonical, sitemap, robots và schema.
+```sh
+npm run check
+E2E_PRODUCTION=1 npm run test:e2e
+npm run start -- --hostname 127.0.0.1 --port 3215
+```
 
-## Nghiệm thu
+Lighthouse mobile local trên `/vi` đạt 100 hiệu năng, 100 khả năng tiếp cận và 100 SEO. LCP 0,9 giây, CLS 0,001. Dung lượng tải đo được tăng từ 486 lên 648 KiB khi thêm ảnh thật. First Load JS trang chủ giảm từ 204 xuống 198 kB. Không dùng kết quả trang chủ để suy ra FPS của Journey 3D.
 
-- [ ] Tách component và CSS theo nhu cầu, tải chậm ảnh và 3D, dọn mã thừa. Đo bundle, Lighthouse, LCP, CLS và FPS trước/sau. Ưu tiên độ nét, độ mượt và bố cục ổn định.
-- [ ] Chạy `npm run check` và `E2E_PRODUCTION=1 npm run test:e2e`. Soát trực quan desktop/tablet/mobile, hai theme, ba ngôn ngữ, zoom và giảm chuyển động. Ghi riêng các kiểm tra còn thiếu trên máy thật, Zalo và phản hồi 30 giây từ ba người.
+## Còn cần môi trường thật
+
+- [ ] 17 · Marcus duyệt giao diện, nội dung sản phẩm, quyền công bố kết quả tổng hợp và ảnh cổng thông tin công khai. Thử trên điện thoại và GPU thật, cài hai ứng dụng trên Windows sạch, thử link Zalo và khảo sát 30 giây với ba người.
+- [ ] 18 · Khi có yêu cầu phát hành, kiểm tra thay đổi trên main, hợp nhất, xác nhận production và cấu hình Vercel trước khi dọn nhánh.

@@ -12,7 +12,7 @@ test("Vietnamese landing, commercial links and timeline", async ({ page }) => {
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBeTruthy();
-  await page.locator("#projects a").first().click();
+  await page.locator(".tasks .productLink").click();
   await expect(page.locator("article")).toContainText("Wails");
   await expect(page.locator("article a.cta")).toHaveAttribute("href", /giao-viec-nhanh\//);
 });
@@ -165,10 +165,10 @@ test("production reports switch theme without resetting diagrams or progress", a
 });
 test("project previews, workflow, keyboard and search", async ({ page }) => {
   await page.goto("/vi");
-  await expect(page.locator(".demo")).toHaveCount(8);
+  await expect(page.locator(".demo")).toHaveCount(4);
   await expect(page.locator("#projects a.project")).toHaveCount(8);
   await expect(page.locator("#projects .project :is(button,a)")).toHaveCount(0);
-  await page.locator(".scene").first().click();
+  await page.locator(".tasks .productLink").click();
   await expect(page).toHaveURL(/work\/tasks$/);
   await page.locator(".quick").first().click();
   const panel = page.locator("dialog");
@@ -181,7 +181,7 @@ test("project previews, workflow, keyboard and search", async ({ page }) => {
   await expect(panel).toContainText("USB Sentry");
   await page.keyboard.press("Escape");
   await page.goto("/vi");
-  await expect(page.locator(".demo")).toHaveCount(8);
+  await expect(page.locator(".demo")).toHaveCount(4);
   await page.keyboard.press("Control+k");
   await panel.getByRole("textbox").fill("giang day cong nghe");
   await page.keyboard.press("Enter");
@@ -262,4 +262,41 @@ test("Toyota skills and one disclosure per production detail", async ({ page }) 
       await expect(page.locator(".detail .note")).toContainText(/bảo mật|confidential|机密/i);
     }
   }
+});
+
+test("featured products, image zoom and static journey", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/vi");
+  await expect(page.locator(".showcase .productLink")).toHaveCount(4);
+  await expect(page.locator(".showcase .productActions a")).toHaveCount(4);
+  await expect(page.locator(".productLink").first()).toHaveAttribute("href", "/vi/work/response");
+  await page.locator(".shotZoom").first().click();
+  await expect(page.getByRole("dialog").locator("img")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.locator(".portraitZoom").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.goto("/vi/journey?stop=teaching");
+  await expect(page.locator(".staticJourney article")).toHaveCount(11);
+  await expect(page.locator("#stop-teaching")).toBeInViewport();
+  await expect(page.locator("canvas")).toHaveCount(0);
+});
+
+test("the selected filter survives browser back, and no WebGL still leaves a readable journey", async ({
+  page,
+}) => {
+  await page.goto("/en");
+  await page.locator(".filters button").nth(1).click();
+  await expect(page.locator(".productLink")).toHaveCount(3);
+  await page.locator(".tasks .productLink").click();
+  await expect(page.locator(".detail")).toContainText("Engineering challenge");
+  await page.goBack();
+  await expect(page.locator(".productLink")).toHaveCount(3);
+  await expect(page.locator(".filters button").nth(1)).toHaveAttribute("aria-pressed", "true");
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { value: () => null });
+  });
+  await page.goto("/en/journey");
+  await expect(page.locator(".staticJourney article")).toHaveCount(11);
+  await expect(page.locator(".staticJourney")).toContainText("Toyota");
 });
