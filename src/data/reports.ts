@@ -1,3 +1,4 @@
+import { activity } from "../reports/activity";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Language } from "@/types";
@@ -15,5 +16,5 @@ export async function reportFor(id: string, language: Language) {
   ]);
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
  <script>document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||"light"</script>
- <style>${theme}\n${styles}</style></head><body><main>${content}</main></body></html>`;
+ <style>${theme}\n${styles}</style></head><body><main>${content.replace("<!-- activity -->", () => activity(id === "training", lang))}</main></body></html>`;
 }

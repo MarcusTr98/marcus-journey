@@ -92,10 +92,6 @@ svg {
   content: "↓";
   color: var(--mu);
 }
-.process .new {
-  background: var(--blue-bg);
-  border-color: var(--blue-edge);
-}
 .process .start {
   background: var(--okbg);
   border-color: var(--ok-edge);
@@ -104,18 +100,25 @@ svg {
   background: var(--badbg);
   color: var(--bad);
 }
-.process .decision {
-  background: var(--warm-bg);
-  border-color: var(--warm-edge);
-  color: var(--orange);
-  font-weight: 650;
-}
-.process small {
+svg.activity {
   display: block;
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--body);
-  font-weight: 400;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 16px auto;
+}
+.activity text {
+  fill: var(--tx);
+  font:
+    500 14px system-ui,
+    sans-serif;
+}
+.activity .guard {
+  fill: var(--ac);
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 5px;
 }
 @media (max-width: 550px) {
   body {

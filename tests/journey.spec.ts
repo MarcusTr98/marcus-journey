@@ -144,7 +144,11 @@ test("production reports switch theme without resetting diagrams or progress", a
     if (id === "waste") {
       await frame.locator("#step").click();
       await expect(frame.locator("#board .done")).toHaveCount(1);
-    } else await expect(frame.locator(".process")).toHaveCount(2);
+    } else {
+      await expect(frame.locator(".process")).toHaveCount(2);
+      await expect(frame.locator("svg.activity")).toBeVisible();
+      await expect(frame.locator("svg.activity .guard")).toHaveCount(2);
+    }
     await page.getByRole("button", { name: "Tối", exact: true }).click();
     await expect(frame.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(frame.locator("main h2").first()).toBeVisible();
@@ -208,7 +212,10 @@ test("seven project architectures", async ({ page }) => {
     await page.locator(".flow .tools button").nth(1).click();
     await expect(page.locator(".nodes button img,.nodes button svg")).toHaveCount(3);
     await expect(page.locator(".detail")).toHaveCSS("max-width", "1040px");
-    if (id === "store") await expect(page.locator(".detail")).toContainText("Graduation project");
+    if (id === "store") {
+      await expect(page.locator(".detail")).toContainText("Graduation project");
+      await expect(page.locator(".detail")).toContainText("SQL Server");
+    }
   }
 });
 test("3D direct link skips earlier milestones", async ({ page }) => {
