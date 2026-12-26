@@ -14,7 +14,6 @@ import {
   ChartNoAxesCombined,
   GraduationCap,
   Settings2,
-  Tickets,
   ArrowUpRight,
   ArrowDownToLine,
   Copy,
@@ -76,26 +75,6 @@ function ProjectIcon({ id }: { id: string }) {
     </span>
   );
 }
-function Clock() {
-  const [time, set] = useState("");
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      timeZone: "Asia/Ho_Chi_Minh",
-    });
-    const tick = () => set(fmt.format(new Date()));
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
-  }, []);
-  return (
-    <time>
-      <span key={time}>{time}</span>
-    </time>
-  );
-}
 export default function Portfolio({
   language,
   slug,
@@ -129,7 +108,7 @@ export default function Portfolio({
   const nav = [
     ["projects", t("Dự án phần mềm", "Software projects", "软件项目")],
     ["about", t("Hành trình", "Experience", "经历")],
-    ["case-studies", t("Kinh nghiệm ngoài lập trình", "Beyond programming", "编程之外的经历")],
+    ["case-studies", t("Cải tiến & vận hành", "Kaizen & operations", "改善与运营")],
     ["contact", copy[language].contact],
   ];
   const project = projects.find((p) => p.id === slug);
@@ -230,6 +209,15 @@ export default function Portfolio({
     setDirection(next > page ? 1 : -1);
     setPage(next);
   }
+  const rail = (
+    <ProjectRail
+      language={language}
+      work={work}
+      projects={visible.filter((p) => !featured.includes(p.id))}
+      showTitle={!filter && !skill}
+      key={JSON.stringify([filter, skill])}
+    />
+  );
   return (
     <Effects>
       <div className="folio" id="top">
@@ -261,8 +249,26 @@ export default function Portfolio({
           {item ? (
             <article className="detail">
               <BlurFade blur="3px" duration={0.35}>
-                <a href={home + (project ? "#projects" : article ? "#blog" : "#case-studies")}>
-                  <ArrowLeft size={18} /> {project ? nav[0][1] : article ? "Blog" : nav[2][1]}
+                <a
+                  href={
+                    home +
+                    (project
+                      ? "#projects"
+                      : article
+                        ? "#blog"
+                        : study?.id === "events"
+                          ? "#about"
+                          : "#case-studies")
+                  }
+                >
+                  <ArrowLeft size={18} />{" "}
+                  {project
+                    ? nav[0][1]
+                    : article
+                      ? "Blog"
+                      : study?.id === "events"
+                        ? nav[1][1]
+                        : nav[2][1]}
                 </a>
                 <div className="tile">
                   <div className="productHead">
@@ -470,17 +476,20 @@ export default function Portfolio({
           ) : (
             <>
               <section className="hero">
-                <div className="intro tile magic" onPointerMove={spotlight}>
+                <div className="intro">
                   <BlurFade blur="3px">
+                    <small className="origin">
+                      <MapPin size={14} /> Hải Phòng, VN · 2016 — 2026
+                    </small>
                     <h1>
                       Marcus Tran<span>.</span>
                     </h1>
                     <strong>Full-Stack Developer</strong>
                     <p>
                       {t(
-                        "Bảy năm ở nhà máy dạy tôi cách tìm điểm nghẽn. Giờ tôi viết phần mềm để gỡ chúng, từ khâu giao việc trong một ca sản xuất đến cách cả lớp cùng luyện SQL.",
-                        "Seven years on the factory floor taught me to spot bottlenecks. Now I build software to remove them, from shift handovers to SQL practice for an entire class.",
-                        "七年的工厂经历让我学会发现流程瓶颈。如今，我用软件解决这些问题，从班组任务分配到全班一起练习 SQL。",
+                        "Bảy năm ở nhà máy dạy tôi cách tìm điểm nghẽn. Giờ tôi viết phần mềm để gỡ chúng.",
+                        "Seven years on the factory floor taught me to spot bottlenecks. Now I build software to remove them.",
+                        "七年的工厂经历让我学会发现流程瓶颈。如今，我用软件解决这些问题。",
                       )}
                     </p>
                     <div className="flex flex-wrap gap-3">
@@ -498,6 +507,20 @@ export default function Portfolio({
                         {copy[language].cv}
                       </button>
                     </div>
+                    <a className="proof" href={work + "training"}>
+                      <span>15 → 7</span>
+                      <div>
+                        Toyota Boshoku
+                        <small>
+                          {t(
+                            "Ngày đào tạo theo vị trí",
+                            "Days of role-based training",
+                            "岗位培训天数",
+                          )}
+                        </small>
+                      </div>
+                      <ArrowUpRight size={20} />
+                    </a>
                   </BlurFade>
                 </div>
                 <a
@@ -517,13 +540,6 @@ export default function Portfolio({
                   </small>
                   <ArrowUpRight />
                 </a>
-                <div className="location tile flex items-center justify-between">
-                  <small>
-                    <MapPin size={16} />
-                    Hải Phòng, VN
-                  </small>
-                  <Clock />
-                </div>
               </section>
               <section id="projects">
                 <div className="sectionHead">
@@ -554,6 +570,68 @@ export default function Portfolio({
                   </div>
                 </div>
                 <Showcase language={language} projects={visible} />
+                {(filter || skill) && rail}
+                <section id="case-studies">
+                  <small>Toyota Boshoku · 2016 — 2023</small>
+                  <h2>
+                    {nav[2][1]}
+                    <span>.</span>
+                  </h2>
+                  <div className="cards">
+                    {cases
+                      .filter((c) => c.id !== "events")
+                      .map((c) => {
+                        const [Icon, unit] = (
+                          {
+                            waste: [
+                              ChartNoAxesCombined,
+                              t("Tổng lãng phí", "Total waste", "总浪费"),
+                            ],
+                            training: [
+                              GraduationCap,
+                              t("Ngày đào tạo", "Training days", "培训天数"),
+                            ],
+                            tpm: [Settings2, t("Sự cố thiết bị", "Equipment failures", "设备故障")],
+                          } as const
+                        )[c.id as "waste" | "training" | "tpm"];
+                        return (
+                          <a key={c.id} className={"tile practice " + c.id} href={work + c.id}>
+                            <div className="practiceTop">
+                              <span>
+                                <Icon size={21} />
+                              </span>
+                              <b className="practiceTag">
+                                {t("Sản xuất", "Manufacturing", "生产")}
+                              </b>
+                              <time>{c.date}</time>
+                            </div>
+                            <h3>
+                              {c.id === "waste" ? "Kaizen · " : c.id === "tpm" ? "TPM · " : ""}
+                              {c.title}
+                            </h3>
+                            <p>{c.summary ?? c.steps[1]}</p>
+                            <div className="practiceResult">
+                              {c.metric && (
+                                <b aria-label={c.metric}>
+                                  {!reduced && c.metric.includes("%") ? (
+                                    <>
+                                      −<NumberTicker value={parseInt(c.metric.slice(1))} />%
+                                    </>
+                                  ) : (
+                                    c.metric
+                                  )}
+                                </b>
+                              )}
+                              <span>{unit}</span>
+                              <i>
+                                <ArrowUpRight size={20} />
+                              </i>
+                            </div>
+                          </a>
+                        );
+                      })}
+                  </div>
+                </section>
                 {!filter && !skill && (
                   <>
                     <Skills
@@ -566,13 +644,7 @@ export default function Portfolio({
                     />
                   </>
                 )}
-                <ProjectRail
-                  language={language}
-                  work={work}
-                  projects={visible.filter((p) => !featured.includes(p.id))}
-                  showTitle={!filter && !skill}
-                  key={JSON.stringify([filter, skill])}
-                />
+                {!filter && !skill && rail}
               </section>
               <section id="about">
                 <h2>
@@ -698,68 +770,6 @@ export default function Portfolio({
                       </div>
                     )}
                   </m.div>
-                </div>
-              </section>
-              <section id="case-studies">
-                <h2>
-                  {nav[2][1]}
-                  <span>.</span>
-                </h2>
-                <div className="cards">
-                  {cases.map((c) => {
-                    const [Icon, unit] = (
-                      {
-                        waste: [ChartNoAxesCombined, t("Tổng lãng phí", "Total waste", "总浪费")],
-                        training: [GraduationCap, t("Ngày đào tạo", "Training days", "培训天数")],
-                        tpm: [Settings2, t("Sự cố thiết bị", "Equipment failures", "设备故障")],
-                        events: [
-                          Tickets,
-                          t(
-                            "Tư vấn · Mời thầu · Điều phối",
-                            "Consulting · Tendering · Coordination",
-                            "咨询 · 招标 · 统筹",
-                          ),
-                        ],
-                      } as const
-                    )[c.id as "waste" | "training" | "tpm" | "events"];
-                    return (
-                      <a key={c.id} className={"tile practice " + c.id} href={work + c.id}>
-                        <div className="practiceTop">
-                          <span>
-                            <Icon size={21} />
-                          </span>
-                          <b className="practiceTag">
-                            {c.id === "events"
-                              ? t("Sự kiện", "Events", "活动")
-                              : t("Sản xuất", "Manufacturing", "生产")}
-                          </b>
-                          <time>{c.date}</time>
-                        </div>
-                        <h3>
-                          {c.id === "waste" ? "Kaizen · " : c.id === "tpm" ? "TPM · " : ""}
-                          {c.title}
-                        </h3>
-                        <p>{c.summary ?? c.steps[1]}</p>
-                        <div className="practiceResult">
-                          {c.metric && (
-                            <b aria-label={c.metric}>
-                              {!reduced && c.metric.includes("%") ? (
-                                <>
-                                  −<NumberTicker value={parseInt(c.metric.slice(1))} />%
-                                </>
-                              ) : (
-                                c.metric
-                              )}
-                            </b>
-                          )}
-                          <span>{unit}</span>
-                          <i>
-                            <ArrowUpRight size={20} />
-                          </i>
-                        </div>
-                      </a>
-                    );
-                  })}
                 </div>
               </section>
               {articles.length > 0 && (

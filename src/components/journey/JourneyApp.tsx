@@ -249,14 +249,15 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
       : currentMilestone >= 0
         ? items[currentMilestone]
         : null,
-    activeStageItems = active ? items.filter(({ stage }) => stage === active.stage) : [],
-    activeStageStop = isSupplementaryCheckpoint
-      ? isItClubCheckpoint
-        ? 2
-        : 3
-      : active
-        ? activeStageItems.findIndex(({ id }) => id === active.id) + 1
-        : 0;
+    activeStageItems = active
+      ? [
+          ...items.slice(0, 3),
+          IT_CLUB_MILESTONE[language],
+          MARCUS_VIDEO_MILESTONE[language],
+          ...items.slice(3),
+        ].filter(({ stage }) => stage === active.stage)
+      : [],
+    activeStageStop = active ? activeStageItems.findIndex(({ id }) => id === active.id) + 1 : 0;
   useEffect(() => {
     setPanelCollapsed(true);
     setDismissedPanelId(null);
@@ -413,20 +414,32 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
                 <div className="upgrade">
                   {t.unlocked} <b>{active.upgrade}</b>
                 </div>
-                {(
-                  active.projectLinks ?? [
-                    {
-                      label: ACTION_LABEL[language],
-                      url: ["video", "electronics", "store"].includes(active.id)
-                        ? `/${language}/work/${active.id}`
-                        : `/${language}#case-studies`,
-                    },
-                  ]
+                {(active.id === "future"
+                  ? [
+                      {
+                        label: tr("Phòng thủ dân sự", "Civil defence", "民防系统"),
+                        url: `/${language}/work/response`,
+                      },
+                    ]
+                  : (active.projectLinks ?? [
+                      {
+                        label: ACTION_LABEL[language],
+                        url: ["video", "electronics", "store"].includes(active.id)
+                          ? `/${language}/work/${active.id}`
+                          : `/${language}#case-studies`,
+                      },
+                    ])
                 ).map((link) => (
                   <a
                     key={link.url}
                     className="milestone-cta"
                     href={link.url}
+                    onClick={() => {
+                      if (currentMilestone < 0 || !link.url.startsWith("/")) return;
+                      const url = new URL(location.href);
+                      url.searchParams.set("stop", milestones[currentMilestone].id);
+                      history.replaceState(history.state, "", url);
+                    }}
                     target={link.url.startsWith("http") ? "_blank" : undefined}
                     rel={link.url.startsWith("http") ? "noreferrer" : undefined}
                   >

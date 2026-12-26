@@ -9,22 +9,22 @@ export const stageOrder: JourneyStage[] = [
 
 const stageLabels: Record<Language, Record<JourneyStage, string>> = {
   vi: {
-    foundation: "Nền tảng sản xuất",
-    transformation: "Chuyển mình tại FPT",
-    present: "Năng lực hiện tại",
-    destination: "Đích đến nghề nghiệp",
+    foundation: "Nhà máy",
+    transformation: "Chuyển ngành",
+    present: "Xây sản phẩm",
+    destination: "Tương lai",
   },
   en: {
-    foundation: "Manufacturing foundation",
-    transformation: "FPT transformation",
-    present: "Present capabilities",
-    destination: "Career destination",
+    foundation: "The Factory",
+    transformation: "The Turning Point",
+    present: "The Builder",
+    destination: "The Future",
   },
   zh: {
-    foundation: "制造业基础",
-    transformation: "FPT转型历程",
-    present: "当前能力",
-    destination: "职业目标",
+    foundation: "工厂",
+    transformation: "职业转型",
+    present: "产品开发",
+    destination: "未来",
   },
 };
 

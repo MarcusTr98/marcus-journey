@@ -611,3 +611,151 @@ html:has(.imageViewer[open]) {
     display: none;
   }
 }
+
+.folio .hero {
+  grid-template-rows: auto;
+  align-items: stretch;
+  gap: 4vw;
+}
+.folio .hero .intro {
+  grid-row: auto;
+  padding: 14px 0;
+  background: none;
+}
+.folio .origin,
+.folio .proof {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.folio .hero .intro h1 {
+  margin: 14px 0 4px;
+}
+.folio .hero .intro p {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.5;
+  margin: 16px 0 24px;
+  color: var(--txt);
+}
+.folio .proof {
+  border-top: 1px solid var(--edge);
+  margin-top: 26px;
+  padding-top: 16px;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--txt);
+}
+.proof span {
+  color: var(--hot);
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.proof small {
+  display: block;
+}
+.proof svg {
+  margin-left: auto;
+}
+.proof:hover {
+  color: var(--hot);
+}
+.folio #case-studies {
+  margin-top: 72px;
+  scroll-margin-top: 100px;
+}
+.folio #case-studies > small {
+  color: var(--hot);
+}
+.folio .showGrid {
+  grid-auto-rows: auto;
+}
+.tasks.showcase {
+  grid-column: 1/-1;
+}
+.taskDemo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 24px 20px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #211f33;
+  color: white;
+  font-size: 14px;
+}
+.folio .taskDemo small {
+  color: #d2caff;
+  display: block;
+  margin-bottom: 4px;
+}
+.steps {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+.steps i {
+  width: 34px;
+  height: 4px;
+  border-radius: 3px;
+  background: #625d79;
+}
+.steps i[data-done="true"] {
+  background: #ff9358;
+}
+.folio .taskDemo button.cta {
+  background: #ff9358;
+  color: #211f33;
+  min-width: 165px;
+  justify-content: center;
+}
+@media (min-width: 980px) {
+  .folio .showGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .folio .showcase.tasks .productLink {
+    flex-direction: row;
+    align-items: center;
+  }
+  .tasks .productArt {
+    width: 54%;
+  }
+  .folio .tasks .productCopy h3 {
+    font-size: 34px;
+  }
+  .tasks .taskDemo {
+    margin-top: 22px;
+  }
+  .folio #case-studies .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .folio .hero .intro {
+    padding: 0 4px;
+  }
+  .folio .hero .ride {
+    aspect-ratio: 1.58;
+  }
+  .folio .proof {
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 10px;
+  }
+  .folio .proof small {
+    font-size: 10px;
+  }
+  .taskDemo {
+    margin: 0 16px 18px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .steps i {
+    flex: 1;
+  }
+}

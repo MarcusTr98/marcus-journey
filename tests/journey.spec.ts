@@ -6,7 +6,7 @@ test("Vietnamese landing, commercial links and timeline", async ({ page }) => {
   await expect(page.locator("#projects .project")).toHaveCount(8);
   await page.getByRole("button", { name: "Thương mại" }).click();
   await expect(page.locator("#projects .project")).toHaveCount(3);
-  await expect(page.locator("#case-studies a")).toHaveCount(4);
+  await expect(page.locator("#case-studies a")).toHaveCount(3);
   await expect(page.locator(".pathway")).toContainText("Toyota Boshoku");
   await expect(page.locator(".pathway")).toContainText("Zero Defect");
   expect(
@@ -235,13 +235,10 @@ test("3D direct link skips earlier milestones", async ({ page }) => {
 
 test("experience categories and event details", async ({ page }) => {
   await page.goto("/vi");
-  await expect(page.locator(".practiceTag")).toHaveText([
-    "Sản xuất",
-    "Sản xuất",
-    "Sản xuất",
-    "Sự kiện",
-  ]);
-  const card = page.locator(".practice.events");
+  await expect(page.locator(".practiceTag")).toHaveText(["Sản xuất", "Sản xuất", "Sản xuất"]);
+  await page.locator(".chapters button").nth(1).click();
+  await page.getByRole("button", { name: "Trang 2" }).click();
+  const card = page.locator('.pathway a[href$="/work/events"]');
   await expect(card).not.toContainText(/vhunter/i);
   await card.click();
   await expect(page.locator(".detail")).toContainText("VHunter Event");
@@ -272,7 +269,7 @@ test("featured products, image zoom and static journey", async ({ page }) => {
   await page.goto("/vi");
   await expect(page.locator(".showcase .productLink")).toHaveCount(4);
   await expect(page.locator(".showcase .productActions a")).toHaveCount(4);
-  await expect(page.locator(".productLink").first()).toHaveAttribute("href", "/vi/work/response");
+  await expect(page.locator(".productLink").first()).toHaveAttribute("href", "/vi/work/tasks");
   await page.locator(".shotZoom").first().click();
   await expect(page.getByRole("dialog").locator("img")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -424,4 +421,14 @@ test("academic projects scroll one card at a time", async ({ page }) => {
       (nodes) => new Set(nodes.map((n) => n.getBoundingClientRect().top)).size,
     ),
   ).toBe(1);
+});
+test("LAN simulation and training evidence", async ({ page }) => {
+  await page.goto("/vi");
+  const demo = page.locator(".taskDemo");
+  for (const label of ["Chờ xác nhận", "Đang kiểm tra", "Chờ duyệt", "Đã duyệt", "Chưa giao"]) {
+    await demo.getByRole("button").click();
+    await expect(demo.getByRole("status")).toContainText(label);
+  }
+  await page.locator(".proof").click();
+  await expect(page).toHaveURL(/work\/training$/);
 });

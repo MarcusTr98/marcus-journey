@@ -47,11 +47,15 @@ export function spotlight(e: PointerEvent<HTMLElement>) {
 export function useActiveSection() {
   const [active, set] = useState("");
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("main>section[id]"));
+    const sections = Array.from(document.querySelectorAll("main>section[id], #case-studies"));
     const update = () => {
       const nearEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 5;
       const current = sections
-        .filter((s) => s.getBoundingClientRect().top <= innerHeight * 0.35)
+        .filter(
+          (s) =>
+            s.getBoundingClientRect().top <= innerHeight * 0.35 &&
+            (s.id !== "case-studies" || s.getBoundingClientRect().bottom > innerHeight * 0.35),
+        )
         .pop();
       set((nearEnd ? sections.at(-1) : current)?.id || "");
     };
@@ -89,7 +93,7 @@ export function useAppear() {
       }),
     );
     document
-      .querySelectorAll(".skillGrid>div,main>section[id],.detail section")
+      .querySelectorAll(".skillGrid>div,main>section[id], #case-studies,.detail section")
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [reduced]);

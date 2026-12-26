@@ -18,10 +18,10 @@ const STABLE_CAMERA_OFFSET = new THREE.Vector3(8.4, 7.4, 10.8);
 const STABLE_FOCUS_OFFSET = new THREE.Vector3(0, 0.9, -0.6);
 const MAX_PROGRESS_PER_SECOND = 0.052;
 const STAGE_SKY = {
-  foundation: new THREE.Color("#527fa3"),
-  transformation: new THREE.Color("#426e91"),
-  present: new THREE.Color("#3d8066"),
-  destination: new THREE.Color("#075fa6"),
+  foundation: new THREE.Color("#ffad83"),
+  transformation: new THREE.Color("#887da8"),
+  present: new THREE.Color("#49869b"),
+  destination: new THREE.Color("#ffcc91"),
 };
 
 export default function MarcusJourneyScene() {
@@ -162,10 +162,11 @@ export default function MarcusJourneyScene() {
   });
   return (
     <>
-      <color attach="background" args={["#527fa3"]} />
+      <color attach="background" args={["#ffad83"]} />
+      <fog attach="fog" args={["#f5a68c", 16, 48]} />
       <ambientLight intensity={0.72} />
-      <directionalLight position={[8, 14, 6]} color="#fff1c9" intensity={3.15} />
-      <hemisphereLight args={["#d9efff", "#667c54", 0.68]} />
+      <directionalLight position={[8, 14, 6]} color="#ffd0ac" intensity={3.15} />
+      <hemisphereLight args={["#d9efff", "#774563", 0.68]} />
       <Stars radius={70} depth={38} count={600} factor={2.1} fade speed={0} />
       <Sparkles
         position={[0, 8, -108]}

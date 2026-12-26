@@ -98,7 +98,7 @@ export default function Road() {
   return (
     <group>
       <mesh geometry={geometry} receiveShadow>
-        <meshStandardMaterial color="#667883" roughness={0.88} side={THREE.DoubleSide} />
+        <meshStandardMaterial color="#302c46" roughness={0.88} side={THREE.DoubleSide} />
       </mesh>
       <instancedMesh ref={stripes} args={[undefined, undefined, markings.length]}>
         <boxGeometry args={[0.07, 0.025, 0.75]} />
@@ -124,7 +124,7 @@ export default function Road() {
       ))}
       <mesh position={[0, -0.12, -108]} receiveShadow>
         <boxGeometry args={[36, 0.24, 255]} />
-        <meshStandardMaterial color="#87ae78" roughness={0.98} />
+        <meshStandardMaterial color="#695573" roughness={0.98} />
       </mesh>
     </group>
   );

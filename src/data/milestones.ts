@@ -218,7 +218,7 @@ export const milestones = chronologicalOrder.map((id, index) => ({
   position: [lane[index], 0, distance[index]] as [number, number, number],
   stage: (id === "toyota"
     ? "foundation"
-    : id === "teaching"
+    : ["electronics", "solutions", "store", "graduation", "teaching"].includes(id)
       ? "present"
       : id === "future"
         ? "destination"

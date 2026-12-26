@@ -128,7 +128,7 @@ export default function Car({
 }: ThreeElements["group"] & { groupRef: RefObject<THREE.Group | null> }) {
   const currentMilestone = useJourneyStore((state) => state.currentMilestone),
     stage = Math.min(milestones.length, Math.max(1, currentMilestone + 2)),
-    body = stage < 2 ? "#d99454" : stage < 7 ? "#ff7a3d" : "#ff5c4d";
+    body = stage < 2 ? "#ff6738" : stage < 7 ? "#ff7a3d" : "#ff5c4d";
   return (
     <group ref={groupRef} {...props}>
       <VehicleUpgradeEffect>
@@ -153,7 +153,7 @@ export default function Car({
           castShadow
         >
           <meshStandardMaterial
-            color={stage < 2 ? "#e8dcc8" : "#d9f1f4"}
+            color={stage < 2 ? "#f68a53" : "#d9f1f4"}
             roughness={0.15}
             metalness={0.5}
           />
