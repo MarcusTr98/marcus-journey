@@ -33,16 +33,16 @@
   gap: 0;
 }
 .productArt.store {
-  --wash: #ffcaca;
+  --wash: #ffe2e2;
 }
 .productArt.electronics {
-  --wash: #ffdfa9;
+  --wash: #ffedcf;
 }
 .productArt.video {
-  --wash: #c5d7eb;
+  --wash: #dfe9f5;
 }
 .productArt.quiz {
-  --wash: #ffbf98;
+  --wash: #ffdcc7;
 }
 .productArt {
   position: relative;
@@ -484,4 +484,28 @@ html:has(.imageViewer[open]) {
 .galleryCaption span:first-child {
   font-weight: 600;
   color: var(--txt);
+}
+
+.storeFeatures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.storeFeatures > div {
+  padding: 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--cool) 6%, var(--surface));
+  border: 1px solid var(--edge);
+}
+.storeFeatures dt {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cool);
+}
+.storeFeatures dd {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--sub);
 }

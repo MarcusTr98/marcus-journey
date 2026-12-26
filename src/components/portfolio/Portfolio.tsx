@@ -314,7 +314,17 @@ export default function Portfolio({
                                 : "Independent Full-Stack Developer"}
                         </span>
                       </p>
-                      <p>{project.intro}</p>
+                      <p>{project.description ?? project.intro}</p>
+                      {project.features && (
+                        <dl className="storeFeatures">
+                          {project.features.map(({ name, text }) => (
+                            <div key={name}>
+                              <dt>{name}</dt>
+                              <dd>{text}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
                       {project.id === "response" && (
                         <p className="note">
                           {t(
@@ -357,7 +367,6 @@ export default function Portfolio({
                                 <Preview
                                   id={project.id}
                                   language={language}
-                                  interactive
                                   blocked={search || cv}
                                 />
                               </div>

@@ -52,6 +52,27 @@ const personSchema = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" suppressHydrationWarning>
+      <head>
+        {/* Only reloads reset the viewport. Keep normal deep links and back navigation intact. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+          if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+            const url = new URL(location.href);
+            url.hash = "";
+            if (url.pathname.endsWith("/journey")) url.searchParams.delete("stop");
+            history.replaceState(history.state, "", url);
+            const previous = history.scrollRestoration;
+            history.scrollRestoration = "manual";
+            addEventListener("pageshow", () => requestAnimationFrame(() => {
+              scrollTo({top: 0, left: 0, behavior: "instant"});
+              history.scrollRestoration = previous;
+            }), {once:true});
+          }
+        `,
+          }}
+        />
+      </head>
       <body>
         <ThemeProvider
           attribute="data-theme"

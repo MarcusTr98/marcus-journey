@@ -189,10 +189,37 @@ export function portfolio(language: Language) {
       ],
       milestone: "store",
       intro: t(
-        "Đồ án tốt nghiệp Marcus Store dùng đồ điện tử để minh họa. Mục tiêu là để chủ cửa hàng tự cấu hình danh mục, nhập sản phẩm và mở bán ở nhiều ngành hàng mà không cần sửa mã nguồn.",
-        "Graduation project presented with an electronics catalog. The goal is to let merchants configure categories and add their own products across retail sectors without changing the code.",
-        "毕业答辩以电子产品为例。目标是让不同行业的商家自行配置分类、录入商品即可开店，无需修改代码。",
+        "Đồ án tốt nghiệp tiêu biểu tại FPT Polytechnic Hải Phòng. Nền tảng thương mại điện tử đa ngành cho phép chủ cửa hàng tự thiết lập danh mục và sản phẩm.",
+        "Featured graduation project at FPT Polytechnic Hai Phong. A multi-category e-commerce platform where merchants configure their own catalogs and products.",
+        "FPT Polytechnic 海防校区优秀毕业设计。面向多个行业的电商平台，商家可自行配置分类和商品。",
       ),
+      description: t(
+        "Marcus Store được xây dựng với mục tiêu giúp chủ cửa hàng tự mở bán bằng cách thiết lập danh mục và nhập dữ liệu sản phẩm, không cần sửa mã nguồn. Đồ điện tử là ngành hàng nhóm chọn để trình diễn khi bảo vệ đồ án tại FPT Polytechnic Hải Phòng.",
+        "Marcus Store aims to let merchants launch a store in any retail sector by configuring categories and adding products without changing code. Our team used electronics for the graduation presentation at FPT Polytechnic Hai Phong.",
+        "Marcus Store 旨在让不同行业的商家只需设置分类、录入商品即可开店，无需修改代码。团队在 FPT Polytechnic 海防校区毕业答辩时以电子产品为例进行了演示。",
+      ),
+      features: [
+        {
+          name: t(
+            "Marcus AI · Tư vấn bán hàng",
+            "Marcus AI · Shopping assistant",
+            "Marcus AI · 智能导购",
+          ),
+          text: t(
+            "Khách có thể nói rõ nhu cầu và ngân sách ngay trong khung chat. Marcus AI đối chiếu với danh mục của cửa hàng, gợi ý sản phẩm phù hợp và giải thích vì sao nên chọn từng phương án.",
+            "Shoppers describe their needs and budget in chat. Marcus AI recommends products from the store’s catalog and explains how each option fits.",
+            "顾客在聊天中说明需求和预算，Marcus AI 根据店铺商品目录推荐合适的产品，并解释每个选项的推荐理由。",
+          ),
+        },
+        {
+          name: "AI Business Analytics",
+          text: t(
+            "Chủ cửa hàng chọn kỳ báo cáo để xem doanh thu, đơn hàng và xu hướng từng sản phẩm. AI chỉ ra những thay đổi đáng chú ý, dẫn số liệu và đề xuất việc cần làm, như kiểm tra tồn kho khi một mặt hàng bán nhanh hơn dự kiến.",
+            "Store owners select a reporting period to review sales, orders and product trends. AI highlights changes, cites the figures behind them and suggests actions such as checking stock when sales accelerate.",
+            "店主可选择报告周期，查看营收、订单和商品趋势。AI 标出关键变化，列出数据依据并提出行动建议，例如在销量加速时核查库存。",
+          ),
+        },
+      ],
     },
     {
       id: "electronics",

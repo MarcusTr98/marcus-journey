@@ -381,3 +381,21 @@ test("side-by-side production comparisons", async ({ page }) => {
     }
   }
 });
+
+test("reload starts at the top without breaking direct section links", async ({ page }) => {
+  await page.goto("/vi#projects");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+  await page.reload();
+  await expect(page).toHaveURL(/\/vi$/);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator('a.project[href$="/store"]')).toContainText(
+    "Đồ án tốt nghiệp tiêu biểu tại FPT Polytechnic Hải Phòng",
+  );
+  await page.goto("/vi/work/store");
+  await expect(page.locator(".storeFeatures")).toContainText("Tư vấn bán hàng");
+  await expect(page.locator(".storeFeatures")).toContainText("AI Business Analytics");
+  await page.evaluate(() => window.scrollTo({ top: 800, behavior: "instant" }));
+  await page.reload();
+  await expect(page.locator(".productHead")).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+});
