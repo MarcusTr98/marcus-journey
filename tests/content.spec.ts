@@ -38,3 +38,14 @@ test("commercial privacy, simulation disclosures and linked work", () => {
     );
   }
 });
+
+test("published reports use local diagrams and contain no embedded records or scripts", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const id of ["training", "waste", "tpm"])
+    for (const lang of ["en", "vi"]) {
+      const html = await readFile("src/reports/" + id + "." + lang + ".html", "utf8");
+      expect(html).not.toMatch(
+        /<(?:script|iframe|object|embed|img)\b|\b(?:src|href)=["'](?!#)|data:|mailto:|@\w+\.|\b(?:Toyota|Boshoku)\b|\b0\d{9}\b/i,
+      );
+    }
+});

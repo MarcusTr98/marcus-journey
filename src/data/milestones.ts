@@ -134,7 +134,7 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
     period: "05/2026 — 09/2026",
     role: "Team Leader · Solution Architect",
     summary:
-      "Originated the product direction and led a five-person team while personally delivering roughly 60% of the work—from solution architecture and core engineering to an evolving AI-powered commerce experience.",
+      "I led a team of five, chose the architecture and built most of the product. I reviewed code, integrated modules and signed off on functionality.",
     highlights: [
       "Product vision, technical leadership and end-to-end architecture",
       "Grounded Gemini sales advisor, streaming responses and AI business intelligence",

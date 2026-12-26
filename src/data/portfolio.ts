@@ -18,8 +18,8 @@ export const downloads = [
 export function portfolio(language: Language) {
   const t = translator(language);
   const simulation = t(
-    "Công việc và kết quả chính là thực tế. Để bảo mật thông tin doanh nghiệp, các bảng và biểu đồ sử dụng dữ liệu minh họa thay cho dữ liệu vận hành gốc.",
-    "The work and headline results are real. Tables and charts use illustrative data to protect confidential business records.",
+    "Kết quả thực tế được ghi ở đầu bài. Để bảo mật thông tin doanh nghiệp, các chỉ số phụ, sơ đồ và dữ liệu chi tiết bên dưới dùng số liệu minh họa. Công thức và hồ sơ vận hành gốc không được công bố.",
+    "The headline result is real. Secondary measures, diagrams and detailed figures are illustrative to protect confidential records and internal formulas.",
     "工作经历和主要成果属实。为保护企业机密，图表使用模拟数据，不披露原始运营记录。",
   );
   const school = t("Trong thời gian học FPT", "During studies at FPT", "在 FPT 就读期间");
@@ -116,15 +116,15 @@ export function portfolio(language: Language) {
         "Zod",
       ],
       intro: t(
-        "Bản đồ số giúp Ban Chỉ huy Quân sự phường nắm tình hình người dân trên địa bàn và điều động lực lượng cứu hộ khi xảy ra thiên tai, thảm họa.",
-        "A digital map helps the ward military command track residents’ safety and coordinate rescue during disasters.",
-        "数字地图帮助街道军事指挥部在灾害期间掌握居民情况并调度救援。",
+        "Bản đồ số để đội điều phối theo dõi yêu cầu hỗ trợ, phân công cứu hộ và tìm điểm sơ tán khi xảy ra thiên tai.",
+        "A map for coordinating rescue requests, assigning teams and finding evacuation sites during disasters.",
+        "帮助调度员在灾害期间跟踪求助信息、分配救援任务并查找疏散点。",
       ),
       steps: [
         t(
-          "Dự án được đặt phát triển tháng 12/2026. Khi nhiều khu dân cư cùng báo tin, ban chỉ huy cần biết nơi nào còn người chờ hỗ trợ, đội nào đã nhận nhiệm vụ và điểm sơ tán nào còn khả năng tiếp nhận.",
-          "Commissioned in December 2026.",
-          "2026 年 12 月受托开发。",
+          "Bản trình diễn dùng dữ liệu thử. Khi nhiều khu dân cư cùng báo tin, ban chỉ huy cần biết nơi nào còn người chờ hỗ trợ, đội nào đã nhận nhiệm vụ và điểm sơ tán nào còn khả năng tiếp nhận.",
+          "The demo uses test data. Coordinators need to distinguish pending requests from assigned cases across multiple neighborhoods.",
+          "演示版使用测试数据。调度员需要区分不同片区的待处理请求与已分配任务。",
         ),
         t(
           "Người dân gửi yêu cầu, tổ phụ trách tiếp nhận và cập nhật tiến độ. Người điều phối theo dõi các cụm yêu cầu trên bản đồ Leaflet để phân biệt khu vực đang xử lý với nơi còn chờ hỗ trợ.",
@@ -307,9 +307,9 @@ export function portfolio(language: Language) {
       metric: "−50%",
       steps: [
         t(
-          "Sự cố tái diễn làm gián đoạn dây chuyền từ 20 đến 50 phút mỗi máy mỗi ngày.",
-          "Recurring failures cost 20–50 minutes per machine per day.",
-          "反复故障导致每台设备每天停机 20 至 50 分钟。",
+          "Sự cố tái diễn làm gián đoạn dây chuyền và kéo dài thời gian dừng máy.",
+          "Recurring equipment failures interrupted production.",
+          "设备反复故障导致生产中断。",
         ),
         t(
           "Phân loại lỗi, kiểm tra điểm vệ sinh bị bỏ sót và chuẩn hóa bàn giao ca bằng checklist.",
