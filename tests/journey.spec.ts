@@ -145,8 +145,13 @@ test("production reports switch theme without resetting diagrams or progress", a
       await frame.locator("#step").click();
       await expect(frame.locator("#board .done")).toHaveCount(1);
     } else {
-      await expect(frame.locator(".process")).toHaveCount(2);
-      await expect(frame.locator("svg.activity")).toBeVisible();
+      const diagrams = frame.locator("svg.activity");
+      await expect(diagrams).toHaveCount(2);
+      await expect(diagrams.first()).toBeVisible();
+      await expect(diagrams.last()).toBeVisible();
+      await expect(diagrams.first().locator("path[marker-end]")).toHaveCount(
+        id === "training" ? 6 : 5,
+      );
       await expect(frame.locator("svg.activity .guard")).toHaveCount(2);
     }
     await page.getByRole("button", { name: "Tối", exact: true }).click();

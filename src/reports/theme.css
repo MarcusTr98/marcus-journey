@@ -68,38 +68,6 @@ svg {
   max-width: 100%;
   fill: var(--tx);
 }
-.process {
-  display: grid;
-  gap: 24px;
-  padding: 0;
-  list-style: none;
-  margin: 16px 0;
-  text-align: center;
-  font-size: 14px;
-}
-.process li {
-  position: relative;
-  padding: 10px;
-  border: 1px solid var(--bd);
-  border-radius: 10px;
-  background: var(--panel);
-}
-.process li + li:before {
-  position: absolute;
-  top: -24px;
-  left: 50%;
-  transform: translateX(-50%);
-  content: "↓";
-  color: var(--mu);
-}
-.process .start {
-  background: var(--okbg);
-  border-color: var(--ok-edge);
-}
-.process .risk {
-  background: var(--badbg);
-  color: var(--bad);
-}
 svg.activity {
   display: block;
   width: 100%;
