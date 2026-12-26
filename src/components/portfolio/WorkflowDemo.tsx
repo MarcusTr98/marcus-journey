@@ -1,0 +1,91 @@
+import { useState } from "react";
+import { translator } from "@/data/portfolio";
+import type { Language } from "@/types";
+export function WorkflowDemo({
+  language,
+  id,
+}: {
+  language: Language;
+  id: "tasks" | "sentry" | "response";
+}) {
+  const t = translator(language);
+  const [step, setStep] = useState(0);
+  const reset = t("Thử lại", "Replay", "重试");
+  const states =
+    id === "response"
+      ? [
+          [
+            t("Chờ tiếp nhận", "Awaiting intake", "等待受理"),
+            t("Tiếp nhận tin", "Accept report", "接报"),
+          ],
+          [
+            t("Đã tiếp nhận", "Report accepted", "已受理"),
+            t("Điều đội 01", "Dispatch team 01", "派遣一队"),
+          ],
+          [
+            t("Đội 01 đang đến", "Team 01 en route", "一队在路上"),
+            t("Xác nhận đã đến", "Confirm arrival", "确认抵达"),
+          ],
+          [t("Đội 01 đã đến", "Team 01 on site", "一队已抵达"), reset],
+        ]
+      : id === "sentry"
+        ? [
+            [
+              t("Đang theo dõi", "Monitoring", "监控中"),
+              t("Cắm USB mẫu", "Insert test USB", "插入测试 USB"),
+            ],
+            [
+              t("Phát hiện thiết bị lạ", "Unknown device detected", "发现未知设备"),
+              t("Xem cảnh báo", "View alert", "查看警报"),
+            ],
+            [
+              t("Đã yêu cầu khóa màn hình", "Screen lock requested", "已请求锁屏"),
+              t("Xem nhật ký", "View log", "查看日志"),
+            ],
+            [t("USB 01 · Đã ghi nhật ký", "USB 01 · Logged", "USB 01 · 已记录"), reset],
+          ]
+        : [
+            [t("Chưa giao", "Unassigned", "待分配"), t("Giao cho An", "Assign to An", "分配给安")],
+            [
+              t("An · Chờ xác nhận", "An · Pending acceptance", "安 · 待确认"),
+              t("Nhận việc", "Accept", "接单"),
+            ],
+            [
+              t("An · Đang kiểm tra", "An · Checking", "安 · 检查中"),
+              t("Báo hoàn thành", "Submit report", "提交完成报告"),
+            ],
+            [
+              t("An · Chờ duyệt", "An · Awaiting review", "安 · 待审核"),
+              t("Duyệt", "Approve", "批准"),
+            ],
+            [t("Đã duyệt ✓", "Approved ✓", "已批准 ✓"), t("Thử lại", "Replay", "重试")],
+          ];
+  return (
+    <div className="taskDemo">
+      <div>
+        <small>
+          {t("Mô phỏng", "Simulation", "模拟")} ·{" "}
+          {id === "response" ? "SOS" : id === "tasks" ? "LAN" : "USB"} / 01
+        </small>
+        <b>
+          {id === "response"
+            ? t("Yêu cầu hỗ trợ tại khu A", "Assistance request in zone A", "A 区求助")
+            : id === "sentry"
+              ? t("Máy tính ngoại tuyến", "Offline PC", "离线电脑")
+              : t("Kiểm tra máy đầu ca", "Check equipment at shift start", "班前设备检查")}
+        </b>
+      </div>
+      <div role="status">
+        {states[step][0]}
+        <div className="steps" aria-hidden>
+          {states.slice(1).map((_, i) => (
+            <i key={i} data-done={i < step} />
+          ))}
+        </div>
+      </div>
+      <button className="cta" onClick={() => setStep((step + 1) % states.length)}>
+        {states[step][1]} →
+      </button>
+    </div>
+  );
+}

@@ -6,7 +6,7 @@ test("Vietnamese landing, commercial links and timeline", async ({ page }) => {
   await expect(page.locator("#projects .project")).toHaveCount(8);
   await page.getByRole("button", { name: "Thương mại" }).click();
   await expect(page.locator("#projects .project")).toHaveCount(3);
-  await expect(page.locator("#case-studies a")).toHaveCount(3);
+  await expect(page.locator("#case-studies a")).toHaveCount(4);
   await expect(page.locator(".pathway")).toContainText("Toyota Boshoku");
   await expect(page.locator(".pathway")).toContainText("Zero Defect");
   expect(
@@ -235,7 +235,12 @@ test("3D direct link skips earlier milestones", async ({ page }) => {
 
 test("experience categories and event details", async ({ page }) => {
   await page.goto("/vi");
-  await expect(page.locator(".practiceTag")).toHaveText(["Sản xuất", "Sản xuất", "Sản xuất"]);
+  await expect(page.locator(".practiceTag")).toHaveText([
+    "Sản xuất",
+    "Sản xuất",
+    "Sản xuất",
+    "Sự kiện",
+  ]);
   await page.locator(".chapters button").nth(1).click();
   await page.getByRole("button", { name: "Trang 2" }).click();
   const card = page.locator('.pathway a[href$="/work/events"]');
@@ -269,7 +274,7 @@ test("featured products, image zoom and static journey", async ({ page }) => {
   await page.goto("/vi");
   await expect(page.locator(".showcase .productLink")).toHaveCount(4);
   await expect(page.locator(".showcase .productActions a")).toHaveCount(4);
-  await expect(page.locator(".productLink").first()).toHaveAttribute("href", "/vi/work/tasks");
+  await expect(page.locator(".productLink").first()).toHaveAttribute("href", "/vi/work/response");
   await page.locator(".shotZoom").first().click();
   await expect(page.getByRole("dialog").locator("img")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -422,13 +427,51 @@ test("academic projects scroll one card at a time", async ({ page }) => {
     ),
   ).toBe(1);
 });
-test("LAN simulation and training evidence", async ({ page }) => {
+test("LAN simulation and featured civil defence", async ({ page }) => {
   await page.goto("/vi");
+  await expect(page.locator(".hero")).not.toContainText(/Bảy năm|15 → 7/);
+  await page.locator(".tasks .productLink").click();
   const demo = page.locator(".taskDemo");
   for (const label of ["Chờ xác nhận", "Đang kiểm tra", "Chờ duyệt", "Đã duyệt", "Chưa giao"]) {
     await demo.getByRole("button").click();
     await expect(demo.getByRole("status")).toContainText(label);
   }
-  await page.locator(".proof").click();
-  await expect(page).toHaveURL(/work\/training$/);
+});
+test("civil defence gallery, event card and FPT rail", async ({ page, isMobile }) => {
+  await page.goto("/vi");
+  await expect(page.locator(".response .shotStrip button")).toHaveCount(4);
+  await page.locator(".response .shotStrip button").last().click();
+  await expect(page.locator(".response .productArt img")).toHaveAttribute(
+    "src",
+    "/products/response/3.webp",
+  );
+  await expect(page.locator(".practice.events")).toHaveAttribute("href", "/vi/work/events");
+  await expect(page.locator(".railHeading")).toContainText("FPT Polytechnic");
+  expect(
+    await page
+      .locator(".projectRail .cards")
+      .evaluate(
+        (el) =>
+          [...el.children].filter(
+            (c) => c.getBoundingClientRect().right <= el.getBoundingClientRect().right + 1,
+          ).length,
+      ),
+  ).toBe(isMobile ? 1 : 3);
+  await page.locator(".response .productLink").click();
+  await expect(page.locator(".galleryNav img")).toHaveCount(4);
+  await page.locator(".galleryNav button").last().click();
+  await expect(page.locator(".galleryCaption")).toContainText("Cổng thông tin");
+});
+test("interactive rescue and USB simulations", async ({ page }) => {
+  for (const [id, labels] of [
+    ["response", ["Đã tiếp nhận", "Đội 01 đang đến", "Đội 01 đã đến", "Chờ tiếp nhận"]],
+    ["sentry", ["Phát hiện thiết bị lạ", "Đã yêu cầu khóa màn hình", "USB 01", "Đang theo dõi"]],
+  ] as const) {
+    await page.goto("/vi/work/" + id);
+    const demo = page.locator(".taskDemo");
+    for (const label of labels) {
+      await demo.getByRole("button").click();
+      await expect(demo.getByRole("status")).toContainText(label);
+    }
+  }
 });

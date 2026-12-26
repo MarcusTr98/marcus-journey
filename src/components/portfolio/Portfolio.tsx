@@ -8,12 +8,14 @@ import ProjectRail from "./ProjectRail";
 import Skills from "./Skills";
 import ProductionSkills from "./ProductionSkills";
 import TechLogo from "./TechLogo";
+import { WorkflowDemo } from "./WorkflowDemo";
 import { Showcase, featured, Zoom, action } from "./Showcase";
 import { useEffect, useRef, useState } from "react";
 import {
   ChartNoAxesCombined,
   GraduationCap,
   Settings2,
+  Tickets,
   ArrowUpRight,
   ArrowDownToLine,
   Copy,
@@ -108,7 +110,7 @@ export default function Portfolio({
   const nav = [
     ["projects", t("Dự án phần mềm", "Software projects", "软件项目")],
     ["about", t("Hành trình", "Experience", "经历")],
-    ["case-studies", t("Cải tiến & vận hành", "Kaizen & operations", "改善与运营")],
+    ["case-studies", t("Sản xuất & sự kiện", "Manufacturing & events", "生产与活动")],
     ["contact", copy[language].contact],
   ];
   const project = projects.find((p) => p.id === slug);
@@ -249,26 +251,8 @@ export default function Portfolio({
           {item ? (
             <article className="detail">
               <BlurFade blur="3px" duration={0.35}>
-                <a
-                  href={
-                    home +
-                    (project
-                      ? "#projects"
-                      : article
-                        ? "#blog"
-                        : study?.id === "events"
-                          ? "#about"
-                          : "#case-studies")
-                  }
-                >
-                  <ArrowLeft size={18} />{" "}
-                  {project
-                    ? nav[0][1]
-                    : article
-                      ? "Blog"
-                      : study?.id === "events"
-                        ? nav[1][1]
-                        : nav[2][1]}
+                <a href={home + (project ? "#projects" : article ? "#blog" : "#case-studies")}>
+                  <ArrowLeft size={18} /> {project ? nav[0][1] : article ? "Blog" : nav[2][1]}
                 </a>
                 <div className="tile">
                   <div className="productHead">
@@ -341,7 +325,7 @@ export default function Portfolio({
                           )}
                         </p>
                       )}
-                      {repository(project.id) && (
+                      {(repository(project.id) || project.id === "response") && (
                         <Gallery
                           key={project.id}
                           id={project.id}
@@ -349,7 +333,7 @@ export default function Portfolio({
                           language={language}
                         />
                       )}
-                      {featured.includes(project.id) && (
+                      {featured.includes(project.id) && project.id !== "response" && (
                         <figure className="detailImage">
                           <Image
                             src={`/products/${project.id}.webp`}
@@ -366,16 +350,17 @@ export default function Portfolio({
                           />
                         </figure>
                       )}
+                      {(project.id === "tasks" ||
+                        project.id === "sentry" ||
+                        project.id === "response") && (
+                        <WorkflowDemo id={project.id} language={language} />
+                      )}
                       {project.id !== "mastery" && (
                         <>
-                          {(!repository(project.id) || project.id === "quiz") && (
+                          {project.id === "quiz" && (
                             <div className="projectLab">
                               <div className="demoSlot">
-                                <Preview
-                                  id={project.id}
-                                  language={language}
-                                  blocked={search || cv}
-                                />
+                                <Preview language={language} />
                               </div>
                             </div>
                           )}
@@ -479,19 +464,13 @@ export default function Portfolio({
                 <div className="intro">
                   <BlurFade blur="3px">
                     <small className="origin">
-                      <MapPin size={14} /> Hải Phòng, VN · 2016 — 2026
+                      <Image src="/images/marcus.jpg" width={52} height={52} alt="" />
+                      <MapPin size={14} /> Hải Phòng, VN
                     </small>
                     <h1>
                       Marcus Tran<span>.</span>
                     </h1>
                     <strong>Full-Stack Developer</strong>
-                    <p>
-                      {t(
-                        "Bảy năm ở nhà máy dạy tôi cách tìm điểm nghẽn. Giờ tôi viết phần mềm để gỡ chúng.",
-                        "Seven years on the factory floor taught me to spot bottlenecks. Now I build software to remove them.",
-                        "七年的工厂经历让我学会发现流程瓶颈。如今，我用软件解决这些问题。",
-                      )}
-                    </p>
                     <div className="flex flex-wrap gap-3">
                       <a
                         className="cta"
@@ -507,20 +486,6 @@ export default function Portfolio({
                         {copy[language].cv}
                       </button>
                     </div>
-                    <a className="proof" href={work + "training"}>
-                      <span>15 → 7</span>
-                      <div>
-                        Toyota Boshoku
-                        <small>
-                          {t(
-                            "Ngày đào tạo theo vị trí",
-                            "Days of role-based training",
-                            "岗位培训天数",
-                          )}
-                        </small>
-                      </div>
-                      <ArrowUpRight size={20} />
-                    </a>
                   </BlurFade>
                 </div>
                 <a
@@ -572,64 +537,58 @@ export default function Portfolio({
                 <Showcase language={language} projects={visible} />
                 {(filter || skill) && rail}
                 <section id="case-studies">
-                  <small>Toyota Boshoku · 2016 — 2023</small>
                   <h2>
                     {nav[2][1]}
                     <span>.</span>
                   </h2>
                   <div className="cards">
-                    {cases
-                      .filter((c) => c.id !== "events")
-                      .map((c) => {
-                        const [Icon, unit] = (
-                          {
-                            waste: [
-                              ChartNoAxesCombined,
-                              t("Tổng lãng phí", "Total waste", "总浪费"),
-                            ],
-                            training: [
-                              GraduationCap,
-                              t("Ngày đào tạo", "Training days", "培训天数"),
-                            ],
-                            tpm: [Settings2, t("Sự cố thiết bị", "Equipment failures", "设备故障")],
-                          } as const
-                        )[c.id as "waste" | "training" | "tpm"];
-                        return (
-                          <a key={c.id} className={"tile practice " + c.id} href={work + c.id}>
-                            <div className="practiceTop">
-                              <span>
-                                <Icon size={21} />
-                              </span>
-                              <b className="practiceTag">
-                                {t("Sản xuất", "Manufacturing", "生产")}
+                    {cases.map((c) => {
+                      const [Icon, unit] = (
+                        {
+                          waste: [ChartNoAxesCombined, t("Tổng lãng phí", "Total waste", "总浪费")],
+                          training: [GraduationCap, t("Ngày đào tạo", "Training days", "培训天数")],
+                          events: [Tickets, t("Tổ chức sự kiện", "Event management", "活动策划")],
+                          tpm: [Settings2, t("Sự cố thiết bị", "Equipment failures", "设备故障")],
+                        } as const
+                      )[c.id as "waste" | "training" | "tpm" | "events"];
+                      return (
+                        <a key={c.id} className={"tile practice " + c.id} href={work + c.id}>
+                          <div className="practiceTop">
+                            <span>
+                              <Icon size={21} />
+                            </span>
+                            <b className="practiceTag">
+                              {c.id === "events"
+                                ? t("Sự kiện", "Events", "活动")
+                                : t("Sản xuất", "Manufacturing", "生产")}
+                            </b>
+                            <time>{c.date}</time>
+                          </div>
+                          <h3>
+                            {c.id === "waste" ? "Kaizen · " : c.id === "tpm" ? "TPM · " : ""}
+                            {c.title}
+                          </h3>
+                          <p>{c.summary ?? c.steps[1]}</p>
+                          <div className="practiceResult">
+                            {c.metric && (
+                              <b aria-label={c.metric}>
+                                {!reduced && c.metric.includes("%") ? (
+                                  <>
+                                    −<NumberTicker value={parseInt(c.metric.slice(1))} />%
+                                  </>
+                                ) : (
+                                  c.metric
+                                )}
                               </b>
-                              <time>{c.date}</time>
-                            </div>
-                            <h3>
-                              {c.id === "waste" ? "Kaizen · " : c.id === "tpm" ? "TPM · " : ""}
-                              {c.title}
-                            </h3>
-                            <p>{c.summary ?? c.steps[1]}</p>
-                            <div className="practiceResult">
-                              {c.metric && (
-                                <b aria-label={c.metric}>
-                                  {!reduced && c.metric.includes("%") ? (
-                                    <>
-                                      −<NumberTicker value={parseInt(c.metric.slice(1))} />%
-                                    </>
-                                  ) : (
-                                    c.metric
-                                  )}
-                                </b>
-                              )}
-                              <span>{unit}</span>
-                              <i>
-                                <ArrowUpRight size={20} />
-                              </i>
-                            </div>
-                          </a>
-                        );
-                      })}
+                            )}
+                            <span>{unit}</span>
+                            <i>
+                              <ArrowUpRight size={20} />
+                            </i>
+                          </div>
+                        </a>
+                      );
+                    })}
                   </div>
                 </section>
                 {!filter && !skill && (
@@ -832,6 +791,10 @@ export default function Portfolio({
               </div>
             </div>
           </section>
+          <footer className="signature">
+            <small>© 2026 Marcus Tran</small>
+            <a href="#top">{t("Lên đầu trang", "Back to top", "返回顶部")} ↑</a>
+          </footer>
         </main>
         {copied > 0 && <CopyNotice count={copied} message={t("Đã sao chép", "Copied", "已复制")} />}
         {cv && <CvCenter language={language} onClose={() => setCv(false)} />}

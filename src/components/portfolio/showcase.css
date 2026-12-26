@@ -15,7 +15,7 @@
     border-color 0.22s,
     box-shadow 0.22s;
 }
-.showcase.tasks {
+.showcase.response {
   --wash: #e2ddff;
 }
 .showcase.sentry {
@@ -622,8 +622,7 @@ html:has(.imageViewer[open]) {
   padding: 14px 0;
   background: none;
 }
-.folio .origin,
-.folio .proof {
+.folio .origin {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -631,35 +630,15 @@ html:has(.imageViewer[open]) {
 .folio .hero .intro h1 {
   margin: 14px 0 4px;
 }
-.folio .hero .intro p {
-  font-size: clamp(17px, 1.5vw, 21px);
-  line-height: 1.5;
-  margin: 16px 0 24px;
-  color: var(--txt);
-}
-.folio .proof {
-  border-top: 1px solid var(--edge);
-  margin-top: 26px;
-  padding-top: 16px;
-  gap: 18px;
-  font-size: 14px;
-  font-weight: 650;
-  color: var(--txt);
-}
-.proof span {
-  color: var(--hot);
-  font-size: clamp(26px, 3vw, 40px);
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-}
-.proof small {
+.folio .hero .intro strong {
   display: block;
+  margin-bottom: 28px;
 }
-.proof svg {
-  margin-left: auto;
+.folio .hero .intro {
+  align-self: center;
 }
-.proof:hover {
-  color: var(--hot);
+.folio .hero .ride {
+  min-height: 295px;
 }
 .folio #case-studies {
   margin-top: 72px;
@@ -671,7 +650,7 @@ html:has(.imageViewer[open]) {
 .folio .showGrid {
   grid-auto-rows: auto;
 }
-.tasks.showcase {
+.response.showcase {
   grid-column: 1/-1;
 }
 .taskDemo {
@@ -718,21 +697,15 @@ html:has(.imageViewer[open]) {
   .folio .showGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .folio .showcase.tasks .productLink {
+  .folio .showcase.response .productLink {
     flex-direction: row;
     align-items: center;
   }
-  .tasks .productArt {
+  .response .productArt {
     width: 54%;
   }
-  .folio .tasks .productCopy h3 {
+  .folio .response .productCopy h3 {
     font-size: 34px;
-  }
-  .tasks .taskDemo {
-    margin-top: 22px;
-  }
-  .folio #case-studies .cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 760px) {
@@ -742,14 +715,6 @@ html:has(.imageViewer[open]) {
   .folio .hero .ride {
     aspect-ratio: 1.58;
   }
-  .folio .proof {
-    gap: 10px;
-    margin-top: 18px;
-    padding-top: 10px;
-  }
-  .folio .proof small {
-    font-size: 10px;
-  }
   .taskDemo {
     margin: 0 16px 18px;
     flex-direction: column;
@@ -757,5 +722,159 @@ html:has(.imageViewer[open]) {
   }
   .steps i {
     flex: 1;
+  }
+}
+
+.railBody,
+.folio #projects .projectRail .cards {
+  position: relative;
+}
+.folio .railActions button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow: 0 4px 16px #0002;
+}
+.railActions button:first-of-type {
+  left: -18px;
+}
+.railActions button:last-of-type {
+  right: -18px;
+}
+.folio .railActions button:enabled:hover {
+  background: var(--txt);
+  color: var(--surface);
+}
+@media (min-width: 980px) {
+  .folio #projects .projectRail .cards {
+    grid-auto-columns: calc((100% - 44px) / 3);
+  }
+}
+@media (max-width: 760px) {
+  .folio .hero .ride {
+    min-height: 0;
+  }
+  .railActions button:first-of-type {
+    left: -10px;
+  }
+  .railActions button:last-of-type {
+    right: -10px;
+  }
+}
+.folio .response .productArt {
+  aspect-ratio: 1.6;
+}
+.folio .response .productArt img {
+  inset: 0 !important;
+  width: 100% !important;
+  object-fit: contain;
+  border-radius: 0;
+}
+.shotStrip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px 24px;
+}
+.folio .shotStrip button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 7px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 550;
+}
+.shotStrip img {
+  height: auto;
+  width: 32%;
+  border-radius: 5px;
+}
+.folio .shotStrip button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--hot);
+  color: var(--hot);
+  background: color-mix(in srgb, var(--hot) 6%, var(--surface));
+}
+@media (max-width: 760px) {
+  .shotStrip {
+    padding: 4px 14px 16px;
+    gap: 5px;
+  }
+  .folio .shotStrip button {
+    flex-direction: column;
+    text-align: center;
+    font-size: 11px;
+    gap: 5px;
+    padding: 4px;
+  }
+  .shotStrip img {
+    width: 100%;
+  }
+}
+.origin img {
+  border-radius: 50%;
+  margin-right: 6px;
+  object-fit: cover;
+}
+.signature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--edge);
+  margin-top: 32px;
+  padding: 20px 0;
+  font-size: 13px;
+}
+.signature a {
+  color: var(--txt);
+}
+[data-theme="dark"] .folio .hero {
+  background: radial-gradient(ellipse at 70% 40%, #ff703314, transparent 62%);
+}
+.folio .response .productCopy h3 {
+  line-height: 1.18;
+}
+.comparisonBar {
+  margin: 10px 0 14px;
+  background: var(--edge);
+  border-radius: 4px;
+}
+.comparisonBar i {
+  display: block;
+  height: 7px;
+  border-radius: inherit;
+  background: var(--sub);
+}
+.contrast > div + div .comparisonBar i {
+  background: var(--ok);
+}
+.folio .taskDemo {
+  margin: 22px 0;
+}
+.taskDemo .steps i {
+  max-width: 48px;
+}
+@media (max-width: 760px) {
+  .folio .railActions button {
+    top: 24vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .folio .sectionHead .filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .folio .sectionHead .filters button {
+    min-height: 40px;
+    padding: 4px;
   }
 }

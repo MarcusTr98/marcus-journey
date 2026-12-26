@@ -102,7 +102,7 @@ export function portfolio(language: Language) {
     },
     {
       id: "response",
-      title: t("Phòng thủ dân sự", "Civil defence", "民防系统"),
+      title: t("Hệ thống Phòng thủ dân sự", "Civil defence system", "民防系统"),
       url: "https://ptds-hongbang.onrender.com",
       date: "12/2026",
       group: commercial,

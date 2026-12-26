@@ -71,11 +71,24 @@ export function Flow({ p, language }: { p: Project; language: Language }) {
       ["Xem điểm", "Score", "成绩"],
     ],
   };
-  const roles = [
-    t("Đầu vào", "Input", "输入"),
-    t("Xử lý", "Processing", "处理"),
-    t("Đích đến", "Destination", "目标"),
-  ];
+  const roles =
+    p.id === "response"
+      ? mode === 0
+        ? [
+            t("Chọn vị trí", "Pick location", "选择位置"),
+            t("Nhận yêu cầu", "Receive request", "接收求助"),
+            t("Lưu tin báo", "Save report", "保存报告"),
+          ]
+        : [
+            t("Đọc trạng thái", "Read status", "读取状态"),
+            t("Phát cập nhật", "Publish update", "发布更新"),
+            t("Đồng bộ bản đồ", "Sync map", "同步地图"),
+          ]
+      : [
+          t("Đầu vào", "Input", "输入"),
+          t("Xử lý", "Processing", "处理"),
+          t("Đích đến", "Destination", "目标"),
+        ];
   useEffect(() => {
     if (!running) return;
     const timer = setTimeout(() => {

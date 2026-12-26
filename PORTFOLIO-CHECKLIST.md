@@ -1,44 +1,39 @@
-# Marcus Journey — Checklist nâng cấp portfolio
+# Marcus Journey — Theo dõi nâng cấp portfolio
 
-Nhánh `feature/portfolio-2`. Dấu tích ghi nhận phần đã triển khai. Các mục cần xác nhận dữ liệu hoặc thử nghiệm với người xem vẫn để mở.
+Nhánh `feature/portfolio-2`. Bản xem trước chạy cục bộ. Chưa phát hành.
 
-## P0 · Làm rõ điểm khác biệt ngay màn hình đầu
+## Trang chủ
 
-- [x] Giữ tên Marcus Tran và chức danh Full-Stack Developer. Thử câu mở đầu “Bảy năm ở nhà máy dạy tôi cách tìm điểm nghẽn. Giờ tôi viết phần mềm để gỡ chúng.”
-- [x] Thử đưa một kết quả tại Toyota Boshoku lên gần câu mở đầu. Ưu tiên “Đào tạo theo vị trí · từ 15 xuống 7 ngày” và dẫn đến báo cáo Training.
-- [ ] Xác nhận phạm vi, vai trò cá nhân và số liệu được phép công bố. Ghi rõ đây là kết quả cải tiến sản xuất để tránh nhầm với hiệu quả của phần mềm.
-- [x] Giữ hai nút Xem sản phẩm và Tải CV. Giữ lối vào 3D riêng, không bắt người xem đi qua 3D.
-- [x] Trên mobile, gộp địa điểm vào phần giới thiệu và bỏ ô đồng hồ riêng để dành chỗ cho kết quả.
-- [x] Đổi “Kinh nghiệm ngoài lập trình” thành “Cải tiến & vận hành”. Nếu phần này vẫn chứa hoạt động sự kiện, chuyển hoạt động đó sang Hành trình.
-- [x] Đồng bộ nội dung Việt, Anh, Trung, bao gồm menu mobile và liên kết điều hướng.
+- [x] Giữ tên, ảnh đại diện, vị trí, chức danh, nút xem sản phẩm và tải CV. Bỏ đoạn giới thiệu về nhà máy và liên kết 15 → 7 khỏi đầu trang.
+- [x] Đặt Hệ thống Phòng thủ dân sự ở vị trí đầu tiên, rộng toàn hàng. Cho phép chọn ảnh và phóng to.
+- [x] Chụp bốn màn hình từ bản demo công khai dùng dữ liệu mẫu gồm bản đồ, cổng thông tin, báo tình trạng và điểm sơ tán. Không gửi yêu cầu cứu hộ.
+- [x] Giữ ba thẻ Giao Việc Nhanh, USB Sentry và GitHub Mastery ở hàng tiếp theo trên desktop.
+- [x] Khôi phục thẻ sự kiện trong nhóm Sản xuất & sự kiện và giữ liên kết ở Hành trình.
+- [x] Đổi tên mục học tập tại FPT Polytechnic. Hiển thị 3 thẻ trên desktop, 2 trên tablet, 1 trên điện thoại, chuyển từng thẻ bằng hai nút ở mép hoặc vuốt.
+- [x] Thêm liên kết về đầu trang và hỗ trợ các nhãn mới bằng tiếng Việt, Anh, Trung.
+- [ ] Bổ sung ảnh thực tế công việc sự kiện và sản phẩm khi Marcus cung cấp ảnh được phép công khai.
 
-**Nghiệm thu** — Cho 3 người chưa biết Marcus xem màn hình đầu trong 5 giây rồi ẩn trang. Hỏi Marcus làm nghề gì và có gì khác biệt. Mục tiêu là ít nhất 2 người nhớ cả phần mềm lẫn kinh nghiệm nhà máy. Kiểm tra ở 390 × 850 và 1440 × 850.
+## Chi tiết dự án
 
-## P1 · Để sản phẩm chứng minh cách Marcus giải quyết vấn đề
+- [x] Thêm thư viện ảnh có phóng to, điều hướng bàn phím và vuốt cho Phòng thủ dân sự.
+- [x] Mô phỏng tiếp nhận tin và điều đội, giao việc qua LAN, cảnh báo USB. Dữ liệu chỉ thay đổi trong trình duyệt.
+- [x] Mô tả từng bước của hai luồng kiến trúc bản đồ và cập nhật SSE.
+- [x] Thêm thanh so sánh trước và sau trong ba báo cáo sản xuất. Giữ chú thích về số liệu minh họa.
+- [ ] Xác nhận lý do và đánh đổi khi chuyển Java/Spring Boot sang Go/Wails.
+- [ ] Xác nhận phạm vi đóng góp, số liệu được công bố, tình trạng triển khai và kết quả sử dụng thực tế. Không suy diễn từ phiên bản demo.
 
-- [x] Thử đặt Giao Việc Nhanh ở vị trí đầu, chiếm trọn một hàng. Giữ Phòng thủ dân sự ngay sau để người xem dễ mở demo web.
-- [x] Mở bài bằng tình huống thật — giao việc rải rác trong Zalo, máy tính chỉ có mạng LAN, người quản lý khó biết ai đã nhận việc.
-- [x] Tạo bản mô phỏng ngắn với dữ liệu mẫu. Cho người xem giao việc, xác nhận, báo hoàn thành, duyệt và đặt lại. Hiển thị trạng thái thay đổi sau mỗi bước.
-- [ ] Bổ sung lý do chuyển từ Java/Spring Boot sang Go/Wails sau khi Marcus xác nhận. Nêu một đánh đổi kỹ thuật cụ thể.
-- [ ] Ghi rõ trên từng thẻ đâu là demo, bản thử nghiệm Windows hay sản phẩm đã triển khai. Tách trạng thái bản công khai khỏi nhãn dự án thương mại.
-- [x] Đưa ba case Toyota lên sau nhóm sản phẩm nổi bật, trước danh sách kỹ năng và dự án học tập. Hiển thị đúng đơn vị và phạm vi cho từng kết quả.
-- [x] Giữ chú thích phân biệt kết quả thực tế và dữ liệu minh họa ngay đầu báo cáo. Không đưa hồ sơ nội bộ vào demo.
+## Hành trình 3D
 
-**Nghiệm thu** — Từ trang chủ, người xem hiểu ngay vì sao ứng dụng cần chạy trong LAN, thử được một vòng giao việc mà không cài phần mềm và mở được báo cáo gốc của từng kết quả.
+- [x] Chia bốn chương, đổi ánh sáng và sương mù, thêm các dãy nhà theo khu vực, chuyển góc máy theo khúc cua và quay bánh xe theo quãng đường.
+- [x] Duy trì liên kết đến dự án, mốc quay lại, trải nghiệm giảm chuyển động và bản đọc không WebGL.
+- [ ] Hoàn thiện hoạt cảnh dây chuyền, ngã rẽ vào trường và các cảnh chuyển tiếp giữa bốn chương.
+- [ ] Kiểm tra độ mượt, thao tác chạm và tải tài nguyên trên điện thoại cấu hình thấp thật.
 
-## P2 · Làm hành trình 3D đáng nhớ hơn
+## Kiểm tra trước khi phát hành
 
-- [x] Dựng thử một cảnh nhà máy với ánh sáng hoàng hôn, xe và bảng màu ăn khớp hình minh họa trang chủ. Duyệt cảnh này trước khi dựng các chương còn lại.
-- [x] Chia hành trình thành bốn chương — Nhà máy, Chuyển ngành, Xây sản phẩm, Tương lai. Gắn mỗi chương với một quyết định hoặc sản phẩm cụ thể.
-- [x] Cho phép đi từ cột mốc đến dự án liên quan và quay lại đúng vị trí. Giữ lối thoát về portfolio luôn dễ tìm.
-- [ ] Kiểm tra thao tác chạm, bàn phím, chế độ giảm chuyển động và phiên bản không WebGL.
-
-**Nghiệm thu** — Người xem nhận ra cùng chiếc xe và bối cảnh khi chuyển từ trang chủ vào 3D. Khi tắt WebGL vẫn đọc được các mốc và mở được dự án.
-
-## Trước khi phát hành từng đợt
-
-- [ ] So sánh ảnh trước và sau trên desktop, mobile, giao diện sáng và tối. Kiểm tra tràn chữ ở cả ba ngôn ngữ.
-- [ ] Thử tải CV Anh và Trung, liên hệ, lọc dự án, mở demo, mở báo cáo và dùng nút quay lại.
-- [x] Cập nhật test cho thứ tự dự án, nhãn điều hướng và tương tác mới. Chạy `npm run check` rồi `E2E_PRODUCTION=1 npm run test:e2e`.
-- [ ] Đo trang chủ trước và sau trong cùng điều kiện. Kiểm tra thời gian hiển thị nội dung chính, dịch chuyển bố cục và việc tải tài nguyên 3D khi chưa mở hành trình.
-- [ ] Ghi lại kết quả, lỗi còn tồn tại và ảnh đối chiếu trước khi duyệt phát hành.
+- [x] Bổ sung kiểm thử thứ tự sản phẩm, thư viện ảnh, thẻ sự kiện, số thẻ FPT và các mô phỏng.
+- [x] Đo thử trang chủ desktop trước và sau thay đổi nội dung ở 1440 × 900 trên Chromium cục bộ. LCP 176 ms ở cả hai lần, CLS lần lượt 0,00106 và 0,00097. Mỗi bản đo một lần, chưa phản ánh tốc độ ngoài mạng.
+- [ ] Duyệt hình ảnh, nội dung và bản phát hành.
+- [x] Kiểm tra 30 tổ hợp gồm 3 ngôn ngữ, 2 giao diện và 5 độ rộng từ 320 đến 1440 px. Không phát hiện tràn ngang.
+- [x] Chạy 46 ca trình duyệt thành công, sau tối ưu ảnh chạy lại 10 ca liên quan. Kiểm tra định dạng, kiểu, lint, 3 ca nội dung và build thành công.
+- [x] Lighthouse mobile trên localhost sau tối ưu đạt 100 cho hiệu năng, khả năng tiếp cận, thực hành tốt và SEO. LCP 1,9 giây, CLS 0,001, TBT 20 ms. Đây là một lần đo giả lập.

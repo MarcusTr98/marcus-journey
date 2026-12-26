@@ -1,30 +1,49 @@
 "use client";
-import type { ThreeElements } from "@react-three/fiber";
-import type { RefObject } from "react";
-import type * as THREE from "three";
+import { useFrame, type ThreeElements } from "@react-three/fiber";
+import { useRef, type RefObject } from "react";
+import * as THREE from "three";
 import { RoundedBox } from "@react-three/drei";
 import { useJourneyStore } from "@/stores/journeyStore";
 import { milestones } from "@/data/milestones";
 import VehicleUpgradeEffect from "./VehicleUpgradeEffect";
 function Wheel({ x, z, upgraded }: { x: number; z: number; upgraded: boolean }) {
+  const wheel = useRef<THREE.Group>(null);
+  const previous = useRef(new THREE.Vector3());
+  const position = useRef(new THREE.Vector3());
+  const radius = upgraded ? 0.34 : 0.27;
+  useFrame(() => {
+    const node = wheel.current;
+    if (!node) return;
+    node.getWorldPosition(position.current);
+    const distance = position.current.distanceTo(previous.current);
+    if (distance < 2)
+      node.rotateX((Math.sign(previous.current.z - position.current.z) * distance) / radius);
+    previous.current.copy(position.current);
+  });
   return (
-    <group position={[x, 0.38, z]} rotation={[0, 0, Math.PI / 2]}>
-      <mesh castShadow>
-        <cylinderGeometry args={[upgraded ? 0.34 : 0.27, upgraded ? 0.34 : 0.27, 0.24, 16]} />
-        <meshStandardMaterial color="#0a0d0f" roughness={0.88} />
-      </mesh>
-      <mesh position={[0, 0.125, 0]}>
-        <cylinderGeometry args={[upgraded ? 0.2 : 0.15, upgraded ? 0.2 : 0.15, 0.018, 12]} />
-        <meshStandardMaterial
-          color={upgraded ? "#c8d2d1" : "#596367"}
-          metalness={0.85}
-          roughness={0.2}
-        />
-      </mesh>
-      <mesh position={[0, 0.14, 0]}>
-        <cylinderGeometry args={[0.065, 0.065, 0.025, 10]} />
-        <meshStandardMaterial color="#F46300" emissive="#F46300" emissiveIntensity={0.35} />
-      </mesh>
+    <group ref={wheel} position={[x, 0.38, z]}>
+      <group rotation={[0, 0, (-Math.sign(x) * Math.PI) / 2]}>
+        <mesh position={[0, 0.14, 0]}>
+          <boxGeometry args={[radius, 0.02, 0.04]} />
+          <meshStandardMaterial color="#50536a" />
+        </mesh>
+        <mesh castShadow>
+          <cylinderGeometry args={[upgraded ? 0.34 : 0.27, upgraded ? 0.34 : 0.27, 0.24, 16]} />
+          <meshStandardMaterial color="#0a0d0f" roughness={0.88} />
+        </mesh>
+        <mesh position={[0, 0.125, 0]}>
+          <cylinderGeometry args={[upgraded ? 0.2 : 0.15, upgraded ? 0.2 : 0.15, 0.018, 12]} />
+          <meshStandardMaterial
+            color={upgraded ? "#c8d2d1" : "#596367"}
+            metalness={0.85}
+            roughness={0.2}
+          />
+        </mesh>
+        <mesh position={[0, 0.14, 0]}>
+          <cylinderGeometry args={[0.065, 0.065, 0.025, 10]} />
+          <meshStandardMaterial color="#F46300" emissive="#F46300" emissiveIntensity={0.35} />
+        </mesh>
+      </group>
     </group>
   );
 }

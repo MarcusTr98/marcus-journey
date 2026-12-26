@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Sparkles, Stars } from "@react-three/drei";
 import { useRef } from "react";
 import * as THREE from "three";
+import Skyline from "./Skyline";
 import Car from "./Car";
 import Road, {
   milestoneCurveProgress,
@@ -47,6 +48,7 @@ export default function MarcusJourneyScene() {
     const stage = milestones[Math.max(0, journeyState.currentMilestone)]?.stage ?? "foundation";
     if (scene.background instanceof THREE.Color) {
       scene.background.lerp(STAGE_SKY[stage], 1 - Math.exp(-delta * 0.7));
+      scene.fog?.color.copy(scene.background);
     }
     if (journeyState.requestedMilestone !== null) {
       const requestedIndex = journeyState.requestedMilestone;
@@ -136,6 +138,8 @@ export default function MarcusJourneyScene() {
     );
     car.current.rotation.y += angleDelta * (1 - Math.exp(-delta * 7));
     const target = scratch.current[2].copy(point).add(STABLE_CAMERA_OFFSET);
+    target.x += tangent.x * 1.25;
+    target.y -= Math.abs(tangent.x) * 0.8;
     const stableFocus = scratch.current[3].copy(point).add(STABLE_FOCUS_OFFSET);
     if (camera instanceof THREE.PerspectiveCamera) {
       const portrait = THREE.MathUtils.clamp((1 - camera.aspect) * 2, 0, 1);
@@ -177,6 +181,7 @@ export default function MarcusJourneyScene() {
         color="#ffffff"
         opacity={0.58}
       />
+      <Skyline />
       <Road />
       <WorldEnvironment />
       <Car groupRef={car} />

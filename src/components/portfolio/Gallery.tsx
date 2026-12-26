@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { translator } from "@/data/portfolio";
 import type { Language } from "@/types";
-import { Zoom } from "./Showcase";
+import { Zoom, responseShots } from "./Showcase";
 
 const repos: Record<string, string> = {
   store: "DATN-MarcusStore",
@@ -28,6 +28,7 @@ export function Gallery({
     home = t("Trang chủ", "Home", "首页"),
     detail = t("Chi tiết sản phẩm", "Product details", "商品详情");
   const labels: Record<string, string[]> = {
+    response: responseShots(language),
     store: [
       home,
       t("Tư vấn sản phẩm với Marcus AI", "Marcus AI shopping assistant", "Marcus AI 智能导购"),

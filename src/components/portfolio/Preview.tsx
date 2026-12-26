@@ -1,19 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  Check,
-  Pause,
-  Play,
-  ShieldCheck,
-  Usb,
-  MapPin,
-  ArrowRight,
-  Trophy,
-  Timer,
-} from "lucide-react";
+import { useState } from "react";
+import { Trophy, Timer } from "lucide-react";
 import { translator } from "@/data/portfolio";
 import type { Language } from "@/types";
-type PreviewProps = { id: string; language: Language; blocked: boolean };
-function QuizCover({ language }: PreviewProps) {
+export default function QuizCover({ language }: { language: Language }) {
   const t = translator(language);
   const [start, begin] = useState(0);
   const [score, finish] = useState<number | null>(null);
@@ -71,100 +60,6 @@ function QuizCover({ language }: PreviewProps) {
           </button>
         </>
       )}
-    </div>
-  );
-}
-export default function Preview(props: PreviewProps) {
-  return props.id === "quiz" ? <QuizCover {...props} /> : <Scene {...props} />;
-}
-function Scene({ id, language, blocked }: PreviewProps) {
-  const t = translator(language);
-  const [step, set] = useState(0),
-    [paused, pause] = useState(false);
-
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (paused || blocked) return;
-    const media = matchMedia("(prefers-reduced-motion:reduce), (update: slow)");
-    let visible = false,
-      timer: number | undefined;
-    const update = () => {
-      clearInterval(timer);
-      if (visible && !document.hidden && !media.matches)
-        timer = window.setInterval(() => set((n) => (n + 1) % 3), 3200);
-    };
-    const observer = new IntersectionObserver(
-      ([e]) => {
-        visible = e.intersectionRatio >= 0.35;
-        update();
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(ref.current!);
-    media.addEventListener("change", update);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      observer.disconnect();
-
-      clearInterval(timer);
-      media.removeEventListener("change", update);
-      document.removeEventListener("visibilitychange", update);
-    };
-  }, [paused, blocked]);
-  const next = () => {
-    pause(true);
-    set((step + 1) % 3);
-  };
-  const labels: Record<string, string[]> = {
-    tasks: [
-      t("Đã giao", "Assigned", "已分配"),
-      t("Đang làm", "In progress", "进行中"),
-      t("Hoàn tất", "Done", "完成"),
-    ],
-    sentry: [
-      t("Đang theo dõi", "Monitoring", "监控中"),
-      t("Phát hiện USB", "USB detected", "发现 USB"),
-      t("Đã ghi nhật ký", "Logged", "已记录"),
-    ],
-    response: [
-      t("Tiếp nhận", "Report", "接报"),
-      t("Điều đội", "Dispatch", "调度"),
-      t("Đã đến", "Arrived", "到达"),
-    ],
-  };
-  return (
-    <div ref={ref} className={"demo demo-" + id}>
-      <div>
-        <span>● {t("Mô phỏng", "Demo", "演示")}</span>
-        <button
-          aria-label={paused ? t("Phát", "Play", "播放") : t("Tạm dừng", "Pause", "暂停")}
-          onClick={() => {
-            pause(!paused);
-          }}
-        >
-          {paused ? <Play size={14} /> : <Pause size={14} />}
-        </button>
-      </div>
-      <button className="scene" onClick={next} title={t("Bước tiếp", "Next step", "下一步")}>
-        {id === "tasks" ? (
-          <span className="board">
-            {[0, 1, 2].map((i) => (
-              <i key={i} />
-            ))}
-            <b style={{ left: step * 33.33 + "%" }}>{step === 2 ? <Check size={15} /> : "#07"}</b>
-          </span>
-        ) : id === "response" ? (
-          <span className="mapDemo">
-            <i style={{ width: (step + 1) * 26 + "%" }} />
-            <MapPin size={20} />
-          </span>
-        ) : (
-          <span className="secure">{step === 1 ? <Usb /> : <ShieldCheck />}</span>
-        )}
-        <strong key={step}>
-          {labels[id][step]} <ArrowRight size={13} />
-        </strong>
-      </button>
     </div>
   );
 }
