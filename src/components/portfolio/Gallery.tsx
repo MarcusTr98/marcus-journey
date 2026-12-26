@@ -32,6 +32,7 @@ export function Gallery({
       home,
       t("Tư vấn sản phẩm với Marcus AI", "Marcus AI shopping assistant", "Marcus AI 智能导购"),
       t("Tổng quan quản trị", "Admin dashboard", "管理面板"),
+      t("AI Business Analytics", "AI Business Analytics", "AI 经营分析"),
       t("Tìm kiếm và bộ lọc", "Search and filters", "搜索与筛选"),
       detail,
       t("Tạo tài khoản", "Registration", "注册"),

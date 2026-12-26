@@ -331,7 +331,7 @@ test("official repositories and project screenshots", async ({ page }) => {
     await expect(link).toHaveAttribute("href", "https://github.com/MarcusTr98/" + repo);
     await expect(link).toHaveAttribute("target", "_blank");
     const gallery = page.locator(".gallery");
-    await expect(gallery.locator(".galleryNav img")).toHaveCount(id === "store" ? 6 : 4);
+    await expect(gallery.locator(".galleryNav img")).toHaveCount(id === "store" ? 7 : 4);
     await gallery.getByRole("button", { name: "Ảnh sau" }).click();
     await expect(gallery.locator("figure img")).toHaveAttribute(
       "src",
@@ -341,6 +341,9 @@ test("official repositories and project screenshots", async ({ page }) => {
       await expect(gallery.locator(".galleryCaption")).toContainText("Marcus AI");
       await gallery.getByRole("button", { name: "Tổng quan quản trị" }).click();
       await expect(gallery.locator("figure img")).toHaveAttribute("src", "/products/store/2.webp");
+      await gallery.getByRole("button", { name: "AI Business Analytics" }).click();
+      await expect(gallery.locator("figure img")).toHaveAttribute("src", "/products/store/3.webp");
+      await page.keyboard.press("ArrowLeft");
       await page.keyboard.press("ArrowLeft");
     }
     await page.keyboard.press("ArrowLeft");
