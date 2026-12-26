@@ -32,7 +32,7 @@ export default async function LocalizedJourney({ params }: JourneyPageProps) {
   if (!isLanguage(locale)) notFound();
   return (
     <main>
-      <JourneyApp initialLanguage={locale} journeyMode />
+      <JourneyApp initialLanguage={locale} />
     </main>
   );
 }

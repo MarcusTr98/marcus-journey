@@ -219,7 +219,6 @@ body:has(.folio) {
   border-color: var(--hot);
 }
 .folio .ride {
-  background: #221936 url(/images/sunset.svg) center 60% / cover;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -453,7 +452,6 @@ body:has(.folio) {
   .folio .ride {
     min-height: 0;
     aspect-ratio: 1.58;
-    background-position: center 68%;
     padding: 16px;
   }
   .folio .ride small {
@@ -1210,13 +1208,9 @@ body:has(.folio) {
     transform: scale(0.97);
   }
   .folio .ride {
-    transition:
-      background-position 0.35s,
-      transform 0.25s;
+    transition: transform 0.25s;
   }
-  .folio .ride:hover {
-    background-position: center 55%;
-  }
+
   .folio :is(.related, .channels) a:hover svg,
   .folio .cta:hover svg,
   .folio .project:hover .lucide-arrow-up-right {

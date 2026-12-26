@@ -14,7 +14,6 @@ export function useJourneyNavigation() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const started = useJourneyStore((state) => state.started);
   const start = useJourneyStore((state) => state.start);
-  const resetJourney = useJourneyStore((state) => state.resetJourney);
   const requestMilestone = useJourneyStore((state) => state.requestMilestone);
   const setProgress = useJourneyStore((state) => state.setProgress);
   const navigationPinned = useJourneyStore((state) => state.navigationPinned);
@@ -63,18 +62,6 @@ export function useJourneyNavigation() {
     };
   }, [navigationPinned, setNavigationPinned]);
 
-  const begin = () => {
-    resetJourney();
-    setNavigationPinned(false);
-    start();
-    requestAnimationFrame(() =>
-      scrollTo({
-        top: getJourneyStartPosition(),
-        behavior: reducedMotion ? "auto" : "smooth",
-      }),
-    );
-  };
-
   const goToMilestone = (index: number) => {
     if (!started) start();
     const track = document.getElementById("journey-track");
@@ -90,5 +77,5 @@ export function useJourneyNavigation() {
     });
   };
 
-  return { begin, goToMilestone };
+  return { goToMilestone };
 }

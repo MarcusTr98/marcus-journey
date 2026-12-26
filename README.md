@@ -23,12 +23,13 @@ npm run test:e2e
 
 Import the GitHub repository in Vercel and deploy with the default Next.js configuration. No environment variables or custom build command are required for the static portfolio.
 
-## MVP architecture
+## Architecture
 
 - `src/components/world`: Three.js/R3F scene, road, car and landmarks
 - `src/components/journey`: journey experience and scroll UI
-- `src/components/portfolio`: semantic 2D Quick Profile fallback
-- `src/data`: typed local content fallback
+- `src/components/portfolio`: portfolio, project details and production report viewer
+- `src/data`: typed portfolio content and report loader
+- `src/reports`: local production reports, shared theme and diagrams
 - `src/stores`: Zustand journey state
 - `src/lib`: shared helpers
 

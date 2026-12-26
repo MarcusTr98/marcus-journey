@@ -37,7 +37,7 @@ import { profile } from "@/data/profile";
 import { allExperience, copy } from "@/data/i18n";
 import type { Language } from "@/types";
 import dynamic from "next/dynamic";
-import { useTheme } from "next-themes";
+import Report from "./Report";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { BlurFade } from "@/components/ui/blur-fade";
@@ -812,52 +812,4 @@ export default function Portfolio({
       </div>
     </Effects>
   );
-}
-
-function Report({ html, title }: { html: string; title: string }) {
-  const ref = useRef<HTMLIFrameElement>(null);
-  const { resolvedTheme } = useTheme();
-  useEffect(() => {
-    const root = ref.current?.contentDocument?.documentElement;
-    if (root) root.dataset.theme = resolvedTheme || "light";
-  }, [resolvedTheme]);
-
-  useEffect(() => {
-    const frame = ref.current!;
-    let observer: ResizeObserver | undefined;
-    let charts: IntersectionObserver | undefined;
-    function resize() {
-      const main = frame.contentDocument?.querySelector("main");
-      if (!main) return;
-      main.ownerDocument.documentElement.dataset.theme =
-        document.documentElement.dataset.theme || "light";
-      observer?.disconnect();
-      observer = new ResizeObserver(() => {
-        frame.style.height = Math.ceil(main.getBoundingClientRect().height + 30) + "px";
-      });
-      observer.observe(main);
-      charts?.disconnect();
-      charts = new IntersectionObserver((entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            charts?.unobserve(entry.target);
-          }
-        }),
-      );
-      main
-        .querySelectorAll(".compare-fill,.result-chart-fill,#result-title ~ .tbl")
-        .forEach((el) => charts!.observe(el));
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-        main.querySelectorAll("svg").forEach((el) => el.pauseAnimations());
-    }
-    frame.addEventListener("load", resize);
-    resize();
-    return () => {
-      observer?.disconnect();
-      charts?.disconnect();
-      frame.removeEventListener("load", resize);
-    };
-  }, [html]);
-  return <iframe ref={ref} className="kaizenReport" title={title} srcDoc={html} />;
 }

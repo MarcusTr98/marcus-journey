@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { milestones } from "@/data/milestones";
 import { copy, getMilestones } from "@/data/i18n";
@@ -144,23 +144,14 @@ const MARCUS_VIDEO_MILESTONE: Record<Language, Milestone> = {
     stage: "transformation",
   },
 };
-export default function JourneyApp({
-  initialLanguage,
-  children,
-  journeyMode = false,
-}: {
-  initialLanguage: Language;
-  children?: ReactNode;
-  journeyMode?: boolean;
-}) {
+export default function JourneyApp({ initialLanguage }: { initialLanguage: Language }) {
   const [quick, setQuick] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
   const [albumOpen, setAlbumOpen] = useState(false);
-  // Keep the scene ready behind the page so the 3D invitation can start immediately.
-  const [threeDEnabled, setThreeDEnabled] = useState(journeyMode);
+  const [threeDEnabled, setThreeDEnabled] = useState(true);
   const [panelCollapsed, setPanelCollapsed] = useState(true);
   const [dismissedPanelId, setDismissedPanelId] = useState<string | null>(null);
-  const [showJourneyGuide, setShowJourneyGuide] = useState(journeyMode);
+  const [showJourneyGuide, setShowJourneyGuide] = useState(true);
   const [canUseThreeD, setCanUseThreeD] = useState(true);
   const [learningCurveProgress, setLearningCurveProgress] = useState<{
     minor: number;
@@ -202,16 +193,13 @@ export default function JourneyApp({
   useEffect(() => {
     const journey = useJourneyStore.getState();
     journey.resetJourney();
-    if (journeyMode) {
-      journey.start();
-      const id = new URLSearchParams(location.search).get("stop");
-      const index = milestones.findIndex((m) => m.id === id);
-      if (index >= 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-        journey.requestMilestone(index);
-    }
-  }, [journeyMode]);
+    journey.start();
+    const id = new URLSearchParams(location.search).get("stop");
+    const index = milestones.findIndex((m) => m.id === id);
+    if (index >= 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      journey.requestMilestone(index);
+  }, []);
   useEffect(() => {
-    if (!journeyMode) return;
     if (useJourneyStore.getState().requestedMilestone !== null) {
       setShowJourneyGuide(false);
       return;
@@ -232,7 +220,7 @@ export default function JourneyApp({
       removeEventListener("touchmove", hideGuide);
       removeEventListener("scroll", hideOnScroll);
     };
-  }, [journeyMode]);
+  }, []);
   useEffect(() => {
     void Promise.resolve(useJourneyStore.persist.rehydrate()).then(() => {
       setLanguage(initialLanguage);
@@ -248,7 +236,7 @@ export default function JourneyApp({
     learningCurveProgress !== null &&
     Math.abs(vehicleProgress - learningCurveProgress.video) < 0.004;
   const isSupplementaryCheckpoint = isItClubCheckpoint || isMarcusVideoCheckpoint;
-  const journeyActive = journeyMode && started;
+
   const t = copy[language],
     items = getMilestones(language),
     active = isSupplementaryCheckpoint
@@ -280,89 +268,45 @@ export default function JourneyApp({
       </>
     );
   return (
-    <div className={`journey-shell ${journeyActive ? "is-started" : ""}`}>
+    <div className={`journey-shell ${started ? "is-started" : ""}`}>
       <a className="exitDrive" href={`/${language}#about`}>
         ← {t.returnToPortfolio}
       </a>
-      {!journeyMode && (
-        <>
-          <section id="garage" className="garage">
-            <div className="garage-lines" />
-            <div className="hero-copy">
-              <span className="kicker">{t.tagline}</span>
-              <h1>
-                MARCUS
-                <br className="hero-name-break" />
-                <i>TRAN</i>
-              </h1>
-              <p className="hero-subtitle">{t.subtitle}</p>
-              <div className="hero-actions">
-                <a className="main-cta" href="#case-studies">
-                  {t.caseStudies} <ArrowIcon direction="right" />
-                </a>
-                <a className="download-cta" href={`/${language}/journey`}>
-                  {t.experience3d} <ArrowIcon direction="right" />
-                </a>
-              </div>
+      <div id="journey-start" className="journey-start-anchor" aria-hidden="true" />
+      <section className="journey-screen-intro" aria-label={t.journeyInviteTitle}>
+        {showJourneyGuide && (
+          <>
+            <div className="journey-screen-copy">
+              <span className="kicker">{t.journeyInviteLabel}</span>
+              <h1 id="journey-screen-title">{t.journeyInviteTitle}</h1>
+              <p>{t.journeyControlHint}</p>
             </div>
-          </section>
-          {children}
-        </>
-      )}
-      {journeyMode ? (
-        <>
-          <div id="journey-start" className="journey-start-anchor" aria-hidden="true" />
-          <section className="journey-screen-intro" aria-label={t.journeyInviteTitle}>
-            {showJourneyGuide && (
-              <>
-                <div className="journey-screen-copy">
-                  <span className="kicker">{t.journeyInviteLabel}</span>
-                  <h1 id="journey-screen-title">{t.journeyInviteTitle}</h1>
-                  <p>{t.journeyControlHint}</p>
-                </div>
-                <div className="journey-motion-hint">
-                  <span>{t.scroll}</span>
-                  {canUseThreeD ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowJourneyGuide(false);
-                        scrollBy({
-                          top: Math.round(innerHeight * 0.55),
-                          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-                            ? "auto"
-                            : "smooth",
-                        });
-                      }}
-                    >
-                      {t.driveForward} <ArrowIcon direction="down" />
-                    </button>
-                  ) : (
-                    <span className="journey-unavailable">{t.experience3dUnavailable}</span>
-                  )}
-                </div>
-              </>
-            )}
-          </section>
-          {threeDEnabled && <Experience />}
-        </>
-      ) : (
-        <section className="journey-invite journey-home-teaser">
-          <div className="journey-invite-copy">
-            <span className="kicker">{t.journeyInviteLabel}</span>
-            <h2>
-              {t.journeyInviteTitle.split("\n").map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </h2>
-            <p>{t.journeyInviteBody}</p>
-          </div>
-          <a className="journey-start-button" href={`/${language}/journey`}>
-            {t.experience3d} <ArrowIcon />
-          </a>
-        </section>
-      )}
-      {journeyActive && vehicleProgress < 0.985 && (
+            <div className="journey-motion-hint">
+              <span>{t.scroll}</span>
+              {canUseThreeD ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowJourneyGuide(false);
+                    scrollBy({
+                      top: Math.round(innerHeight * 0.55),
+                      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                        ? "auto"
+                        : "smooth",
+                    });
+                  }}
+                >
+                  {t.driveForward} <ArrowIcon direction="down" />
+                </button>
+              ) : (
+                <span className="journey-unavailable">{t.experience3dUnavailable}</span>
+              )}
+            </div>
+          </>
+        )}
+      </section>
+      {threeDEnabled && <Experience />}
+      {started && vehicleProgress < 0.985 && (
         <>
           <JourneyAlbum
             language={language}
@@ -503,8 +447,8 @@ export default function JourneyApp({
           )}
         </>
       )}
-      {journeyActive && <div id="journey-track" className="scroll-space" aria-hidden="true" />}
-      {journeyActive && (
+      {started && <div id="journey-track" className="scroll-space" aria-hidden="true" />}
+      {started && (
         <section
           id="projects"
           className={`final-cta ${vehicleProgress < 0.985 ? "is-waiting" : ""}`}

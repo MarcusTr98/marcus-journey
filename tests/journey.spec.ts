@@ -128,17 +128,39 @@ test("swipe, dark CV contrast, and copy confirmation", async ({ page, context })
   await expect(page.getByText("Đã sao chép")).toBeVisible();
 });
 
-test("readable Kaizen panels in dark mode", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("marcus-appearance", "dark"));
+test("production reports switch theme without resetting diagrams or progress", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const id of ["training", "waste", "tpm"]) {
-    await page.goto("/vi/work/" + id, { waitUntil: "domcontentloaded" });
+    await page.goto("/vi/work/" + id);
     const frame = page.frameLocator(".kaizenReport");
+    const surface = frame.locator(".box").first();
+    await expect(surface).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    if (id === "waste") {
+      await frame.locator("#step").click();
+      await expect(frame.locator("#board .done")).toHaveCount(1);
+    } else await expect(frame.locator(".process")).toHaveCount(2);
+    await page.getByRole("button", { name: "Tối", exact: true }).click();
     await expect(frame.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(frame.locator("main h2").first()).toBeVisible();
-    if (id === "training") {
-      await expect(frame.locator(".c h3").first()).toHaveCSS("color", "rgb(177, 206, 255)");
-      await expect(frame.locator(".c").first()).toHaveCSS("background-color", "rgb(29, 29, 35)");
-    }
+    await expect(surface).toHaveCSS("background-color", "rgb(29, 29, 35)");
+    await expect(frame.locator(".c,.card").first()).toHaveCSS(
+      "background-color",
+      "rgb(29, 29, 35)",
+    );
+    await expect(frame.locator(".c h3,.card h3").first()).toHaveCSS("color", "rgb(177, 206, 255)");
+    await expect(frame.locator(".k,.kpi").first()).toHaveCSS("background-color", "rgb(29, 29, 35)");
+    expect(
+      await frame
+        .locator("main *")
+        .evaluateAll((nodes) =>
+          nodes
+            .filter((el) => getComputedStyle(el).backgroundColor === "rgb(255, 255, 255)")
+            .map((el) => el.tagName),
+        ),
+    ).toEqual([]);
+    await page.getByRole("button", { name: "Sáng", exact: true }).click();
+    await expect(surface).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    if (id === "waste") await expect(frame.locator("#board .done")).toHaveCount(1);
   }
 });
 test("project previews, workflow, keyboard and search", async ({ page }) => {
