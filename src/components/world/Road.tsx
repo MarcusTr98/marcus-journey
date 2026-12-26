@@ -1,6 +1,6 @@
 "use client";
 import * as THREE from "three";
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { MINOR_LEARNING_POSITION, PATH_POINTS, VIDEO_LEARNING_POSITION } from "@/data/journeyPath";
 import { milestones } from "@/data/milestones";
 export const routePoints = PATH_POINTS.map((point) => new THREE.Vector3(...point));
@@ -71,6 +71,17 @@ export default function Road() {
       }),
     [],
   );
+  const stripes = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const mesh = stripes.current;
+    if (!mesh) return;
+    const matrix = new THREE.Matrix4();
+    markings.forEach(({ rotation, p }, i) =>
+      mesh.setMatrixAt(i, matrix.makeRotationY(rotation).setPosition(p.x, 0.055, p.z)),
+    );
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+  }, [markings]);
   const checkpointMarkers = useMemo(
     () =>
       milestoneCurveProgress.map((progress, index) => {
@@ -89,12 +100,10 @@ export default function Road() {
       <mesh geometry={geometry} receiveShadow>
         <meshStandardMaterial color="#667883" roughness={0.88} side={THREE.DoubleSide} />
       </mesh>
-      {markings.map((m, i) => (
-        <mesh key={i} position={[m.p.x, 0.055, m.p.z]} rotation={[0, m.rotation, 0]}>
-          <boxGeometry args={[0.07, 0.025, 0.75]} />
-          <meshStandardMaterial color="#fff3c4" emissive="#F46300" emissiveIntensity={0.18} />
-        </mesh>
-      ))}
+      <instancedMesh ref={stripes} args={[undefined, undefined, markings.length]}>
+        <boxGeometry args={[0.07, 0.025, 0.75]} />
+        <meshStandardMaterial color="#fff3c4" emissive="#F46300" emissiveIntensity={0.18} />
+      </instancedMesh>
       {checkpointMarkers.map((marker, index) => (
         <group
           key={milestones[index].id}

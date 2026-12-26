@@ -32,7 +32,14 @@ export default function MarcusJourneyScene() {
   const videoLearningTriggered = useRef(false);
   const { camera, scene, invalidate } = useThree();
   const scratch = useRef(Array.from({ length: 4 }, () => new THREE.Vector3()));
-  useFrame((_, delta) => {
+  const slowFrames = useRef(0);
+  useFrame(({ viewport, setDpr }, delta) => {
+    // Ignore idle periods on the demand-driven canvas.
+    if (delta > 0.045 && delta < 0.65) slowFrames.current++;
+    else slowFrames.current = 0;
+    if (slowFrames.current === 10 && viewport.dpr > 0.8) {
+      setDpr(0.8);
+    }
     if (!car.current) return;
     delta = Math.min(delta, 0.08);
     const journeyState = useJourneyStore.getState();
@@ -131,7 +138,15 @@ export default function MarcusJourneyScene() {
     const target = scratch.current[2].copy(point).add(STABLE_CAMERA_OFFSET);
     const stableFocus = scratch.current[3].copy(point).add(STABLE_FOCUS_OFFSET);
     if (camera instanceof THREE.PerspectiveCamera) {
-      camera.fov = THREE.MathUtils.damp(camera.fov, 41, 2.4, delta);
+      const portrait = THREE.MathUtils.clamp((1 - camera.aspect) * 2, 0, 1);
+      camera.fov = THREE.MathUtils.damp(camera.fov, 41 + portrait * 14, 3.5, delta);
+      // Frame both the car and the landmark in a narrow viewport.
+      if (portrait && journeyState.currentMilestone >= 0) {
+        const i = journeyState.currentMilestone;
+        const weight =
+          1 - THREE.MathUtils.smoothstep(Math.abs(p - milestoneCurveProgress[i]), 0.002, 0.036);
+        stableFocus.x += (i % 2 ? 1 : -1) * portrait * weight * 1.95;
+      }
       camera.updateProjectionMatrix();
     }
     camera.position.lerp(target, 1 - Math.exp(-delta * 2.1));

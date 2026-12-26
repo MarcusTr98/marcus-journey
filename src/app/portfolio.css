@@ -372,7 +372,7 @@ body:has(.folio) {
   border-radius: 8px;
   font-size: 14px;
 }
-.folio #contact svg {
+.folio #contact .channels svg {
   width: 18px;
 }
 .folio .detail {
