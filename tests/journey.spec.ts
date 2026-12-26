@@ -180,7 +180,7 @@ test("production reports switch theme without resetting diagrams or progress", a
 });
 test("project previews, keyboard and search", async ({ page }) => {
   await page.goto("/vi");
-  await expect(page.locator(".demo")).toHaveCount(4);
+  await expect(page.locator(".projectCover")).toHaveCount(4);
   await expect(page.locator("#projects a.project")).toHaveCount(8);
   await expect(page.locator("#projects .project :is(button,a)")).toHaveCount(0);
   await page.locator(".tasks .productLink").click();
@@ -191,7 +191,7 @@ test("project previews, keyboard and search", async ({ page }) => {
   await expect(page.locator(".compare")).toHaveCount(0);
   await expect(page.locator(".nodes")).toContainText("SQLite");
   await page.goto("/vi");
-  await expect(page.locator(".demo")).toHaveCount(4);
+  await expect(page.locator(".projectCover")).toHaveCount(4);
   await page.keyboard.press("Control+k");
   await panel.getByRole("textbox").fill("giang day cong nghe");
   await page.keyboard.press("Enter");
@@ -202,7 +202,7 @@ test("project previews, keyboard and search", async ({ page }) => {
 test("seven project architectures", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/en");
-  await page.locator("#projects .demo-quiz li").first().click();
+  await page.locator("#projects a[href$='/work/quiz'] .projectCover").first().click();
   await expect(page).toHaveURL(/work\/quiz$/);
   await page.locator(".race").click();
   await page.locator(".demo-quiz").getByText("COUNT(*)", { exact: true }).click();
@@ -317,4 +317,58 @@ test("graduation category and compact architecture on small screens", async ({ p
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBeTruthy();
+});
+
+test("official repositories and project screenshots", async ({ page }) => {
+  for (const [id, repo] of Object.entries({
+    store: "DATN-MarcusStore",
+    electronics: "Marcus-electronics",
+    video: "Marcus-video",
+    quiz: "Quiz-clb-sql",
+  })) {
+    await page.goto("/vi/work/" + id);
+    const link = page.locator(".repoLink");
+    await expect(link).toHaveAttribute("href", "https://github.com/MarcusTr98/" + repo);
+    await expect(link).toHaveAttribute("target", "_blank");
+    const gallery = page.locator(".gallery");
+    await expect(gallery.locator(".galleryNav img")).toHaveCount(id === "store" ? 5 : 4);
+    await gallery.getByRole("button", { name: "Ảnh sau" }).click();
+    await expect(gallery.locator("figure img")).toHaveAttribute(
+      "src",
+      "/products/" + id + "/1.webp",
+    );
+    await page.keyboard.press("ArrowLeft");
+    await expect(gallery.locator("figure img")).toHaveAttribute(
+      "src",
+      "/products/" + id + "/0.webp",
+    );
+    await gallery.locator(".shotZoom").click();
+    await expect(page.locator(".imageViewer img")).toBeVisible();
+    await page.keyboard.press("Escape");
+  }
+});
+test("side-by-side production comparisons", async ({ page }) => {
+  for (const id of ["training", "tpm", "waste"]) {
+    await page.goto("/vi/work/" + id);
+    const frame = page.frameLocator(".kaizenReport");
+    await expect(frame.locator(".pairZoom").first()).toBeAttached();
+    for (const pairs of [
+      page.locator(".contrast"),
+      frame.locator(".grid2,.idea-visuals,.bars,.compare-pair,.result-chart-pair"),
+    ]) {
+      const aligned = await pairs.evaluateAll(
+        (list) =>
+          list.length > 0 &&
+          list.every((pair) => {
+            const [a, b] = Array.from(pair.children, (child) => child.getBoundingClientRect());
+            return (
+              Math.abs(a.top - b.top) < 2 &&
+              a.right <= b.left + 1 &&
+              pair.scrollWidth <= pair.clientWidth + 1
+            );
+          }),
+      );
+      expect(aligned, id).toBe(true);
+    }
+  }
 });

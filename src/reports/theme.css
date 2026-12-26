@@ -104,3 +104,80 @@ svg.activity {
     animation-play-state: paused;
   }
 }
+
+main
+  :is(
+    .grid2,
+    .bars,
+    .idea-visuals,
+    .compare-pair,
+    .result-chart-pair,
+    .result-chart-legend,
+    .chart-legend
+  ) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 16px);
+}
+main :is(.grid2, .bars, .idea-visuals, .compare-pair, .result-chart-pair) > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  min-width: 0;
+  row-gap: 6px;
+}
+main :is(.grid2, .idea-visuals) > div {
+  grid-row: span 3;
+}
+main .grid2 svg {
+  width: 100%;
+  height: auto;
+  align-self: center;
+}
+main .grid2 svg.activity {
+  margin: 4px auto;
+}
+main .bar-label {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+main .bar-label span:last-child {
+  white-space: nowrap;
+}
+.pairZoom {
+  display: none;
+}
+@media (max-width: 700px) {
+  main .grid2 > .box,
+  main .idea-visuals > .idea-visual {
+    padding: 6px;
+    border-radius: 9px;
+  }
+  main .grid2 > .box > :is(h3, b),
+  main .idea-visuals .idea-visual b {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+    align-self: start;
+  }
+  main .grid2 > .box p {
+    font-size: 12px;
+    margin: 4px 0;
+  }
+  .pairZoom {
+    display: block;
+    margin: 10px 0 8px auto;
+    background: var(--panel);
+    border: 1px solid var(--bd);
+    color: var(--ac);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font: 600 13px system-ui;
+    cursor: pointer;
+  }
+  main .pairZoom[aria-pressed="true"] + div {
+    overflow-x: auto;
+    grid-template-columns: repeat(2, 310px);
+    padding-bottom: 10px;
+  }
+}

@@ -531,9 +531,6 @@ td.d {
   }
 }
 @media (max-width: 620px) {
-  .idea-visuals {
-    grid-template-columns: 1fr;
-  }
   .idea-card {
     padding: 16px;
   }
@@ -544,11 +541,7 @@ td.d {
     padding: 12px;
   }
 }
-@media (max-width: 480px) {
-  .compare-pair {
-    grid-template-columns: 1fr;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .idea-card {
     transition: none;

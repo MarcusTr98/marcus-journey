@@ -87,8 +87,30 @@ function observeReport(frame: HTMLIFrameElement, main: HTMLElement) {
     main
       .querySelectorAll(".compare-fill,.result-chart-fill,.fill")
       .forEach((el) => charts.observe(el));
+  const doc = main.ownerDocument,
+    vi = doc.documentElement.lang === "vi";
+  const controls = Array.from(main.querySelectorAll(".grid2,.idea-visuals"), (pair) => {
+    const button = doc.createElement("button");
+    button.className = "pairZoom";
+    function update(expanded: boolean) {
+      button.setAttribute("aria-pressed", String(expanded));
+      button.textContent = expanded
+        ? vi
+          ? "− Thu nhỏ"
+          : "− Zoom out"
+        : vi
+          ? "+ Phóng to so sánh"
+          : "+ Zoom in";
+      pair.scrollLeft = 0;
+    }
+    update(false);
+    button.onclick = () => update(button.getAttribute("aria-pressed") !== "true");
+    pair.before(button);
+    return button;
+  });
   const cleanup = setupBoard(main, reduced);
   return () => {
+    controls.forEach((button) => button.remove());
     resize.disconnect();
     charts.disconnect();
     cleanup?.();

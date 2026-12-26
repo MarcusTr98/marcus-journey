@@ -279,7 +279,6 @@ input:focus-visible {
   outline-offset: 3px;
 }
 @media (max-width: 680px) {
-  .grid2,
   .analysis {
     grid-template-columns: 1fr;
   }
