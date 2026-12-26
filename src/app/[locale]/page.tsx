@@ -1,3 +1,4 @@
+import { socialImage, socialLocales } from "@/data/locales";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -15,16 +16,18 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   if (!isLanguage(locale)) return {};
   const content = localeMetadata[locale];
   return {
-    title: "Marcus Tran - Portfolio",
+    title: { absolute: content.title },
     description: content.description,
     alternates: {
       canonical: `/${locale}`,
       languages: { vi: "/vi", en: "/en", "zh-CN": "/zh" },
     },
     openGraph: {
-      title: "Marcus Tran - Portfolio",
+      title: content.title,
       description: content.description,
-      locale,
+      locale: socialLocales[locale],
+      images: [socialImage],
+      url: "/" + locale,
     },
   };
 }

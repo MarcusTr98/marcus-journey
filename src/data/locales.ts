@@ -20,3 +20,11 @@ export const localeMetadata = {
     description: "Marcus Tran 的流程数字化与在线教育软件项目。",
   },
 };
+
+export const socialImage = {
+  url: "/marcus-journey.png",
+  width: 1200,
+  height: 630,
+  alt: "Marcus Tran · Software Developer",
+};
+export const socialLocales = { vi: "vi_VN", en: "en_US", zh: "zh_CN" };

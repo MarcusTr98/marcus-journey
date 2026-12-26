@@ -1,3 +1,4 @@
+import { socialImage, socialLocales } from "@/data/locales";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JourneyApp from "@/components/journey/JourneyApp";
@@ -16,6 +17,13 @@ export async function generateMetadata({ params }: JourneyPageProps): Promise<Me
   return {
     title: locale === "vi" ? "Hành trình 3D" : locale === "zh" ? "3D职业历程" : "3D Journey",
     description: content.description,
+    openGraph: {
+      title: content.title + " · 3D Journey",
+      description: content.description,
+      images: [socialImage],
+      locale: socialLocales[locale],
+      url: "/" + locale + "/journey",
+    },
     alternates: {
       canonical: `/${locale}/journey`,
       languages: {

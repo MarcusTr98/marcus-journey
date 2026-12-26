@@ -36,7 +36,7 @@ export default function Navigation({
   const home = "/" + language;
   useEffect(() => {
     setReady(true);
-    document.documentElement.lang = language;
+    document.documentElement.lang = language === "zh" ? "zh-CN" : language;
   }, [language]);
   const choices = [
     ["light", Sun, t("Sáng", "Light", "浅色")],

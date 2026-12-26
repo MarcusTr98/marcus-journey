@@ -5,7 +5,7 @@ import type { Language } from "@/types";
 import { portfolio } from "@/data/portfolio";
 import { career } from "@/data/career";
 import { profile } from "@/data/profile";
-import { copy } from "@/data/i18n";
+import { copy } from "@/data/copy";
 import { Flow, Compare, type Project } from "./Flow";
 import TechLogo from "./TechLogo";
 

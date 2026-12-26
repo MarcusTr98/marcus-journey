@@ -18,13 +18,15 @@ export default function Dock({
     active = useActiveSection();
   useEffect(() => {
     let last = scrollY;
+    ref.current?.classList.toggle("away", scrollY < 100);
     function sync() {
       if (Math.abs(scrollY - last) < 9) return;
       ref.current?.classList.toggle(
         "away",
-        scrollY > last &&
-          scrollY > 90 &&
-          scrollY + innerHeight < document.documentElement.scrollHeight - 20,
+        scrollY < 100 ||
+          (scrollY > last &&
+            scrollY > 90 &&
+            scrollY + innerHeight < document.documentElement.scrollHeight - 20),
       );
       last = scrollY;
     }
@@ -32,7 +34,7 @@ export default function Dock({
     return () => removeEventListener("scroll", sync);
   }, []);
   return (
-    <div className="dock" ref={ref}>
+    <div className="dock away" ref={ref}>
       <a href={home + "#top"} aria-label={label}>
         <Home />
       </a>

@@ -3,7 +3,7 @@ import { articles } from "@/data/articles";
 
 import ProductionSkills from "./ProductionSkills";
 import TechLogo from "./TechLogo";
-import Image from "next/image";
+import { Showcase, featured, Zoom, action } from "./Showcase";
 import { useEffect, useRef, useState } from "react";
 import {
   Server,
@@ -35,10 +35,11 @@ import {
 import { career } from "@/data/career";
 import { portfolio } from "@/data/portfolio";
 import { profile } from "@/data/profile";
-import { allExperience, copy } from "@/data/i18n";
+import { copy } from "@/data/copy";
+import type { Milestone } from "@/types";
 import type { Language } from "@/types";
 import dynamic from "next/dynamic";
-import Report from "./Report";
+
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { BlurFade } from "@/components/ui/blur-fade";
@@ -47,6 +48,7 @@ import Navigation from "./Navigation";
 import { Hint, Indicator, Effects, spotlight, useAppear } from "./Effects";
 import { Drive, Road, follow, reset } from "./Drive";
 import Dock from "./Dock";
+const Report = dynamic(() => import("./Report"));
 const Preview = dynamic(() => import("./Preview"), { ssr: false });
 const Explore = dynamic(() => import("./Explore"), { ssr: false });
 const Commands = dynamic(() => import("./Explore").then((m) => m.Commands), { ssr: false });
@@ -98,13 +100,17 @@ export default function Portfolio({
   language,
   slug,
   report,
+  engineering,
+  original,
 }: {
   language: Language;
   slug?: string;
   report?: string;
+  engineering?: string;
+  original?: Pick<Milestone, "role" | "summary" | "highlights">;
 }) {
   const { t, projects, cases, groups, simulation, ongoing } = portfolio(language);
-  const experience = allExperience(language);
+
   useAppear();
   const reduced = useReducedMotion();
   const [loaded, setLoaded] = useState(false);
@@ -138,7 +144,6 @@ export default function Portfolio({
       title: article.content[language].title,
       steps: undefined,
     });
-  const original = experience.find((m) => m.id === project?.milestone);
   const steps = item?.steps;
   const timeline = career(language);
   const chapters = [
@@ -173,6 +178,16 @@ export default function Portfolio({
   const visible = projects.filter((p) =>
     skill ? matches(p, skill) : !filter || p.group === filter,
   );
+  function filterProjects(group = "", tech = "") {
+    setSkill(tech);
+    setFilter(group);
+    const url = new URL(location.href);
+    url.searchParams.delete("skill");
+    url.searchParams.delete("group");
+    if (tech) url.searchParams.set("skill", tech);
+    if (group) url.searchParams.set("group", group);
+    history.replaceState(history.state, "", url);
+  }
   function select(i: number, j = 0) {
     setDirection(i > chapter ? 1 : -1);
     setChapter(i);
@@ -180,6 +195,10 @@ export default function Portfolio({
   }
   useEffect(() => {
     const params = new URLSearchParams(location.search);
+    const savedSkill = params.get("skill"),
+      savedGroup = params.get("group");
+    if (savedSkill && projects.some((p) => matches(p, savedSkill))) setSkill(savedSkill);
+    else if (savedGroup && groups.includes(savedGroup)) setFilter(savedGroup);
     const i = Number(params.get("chapter")),
       j = Number(params.get("page"));
     if (
@@ -194,7 +213,7 @@ export default function Portfolio({
     function key(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        if (!document.querySelector('[role="dialog"]')) {
+        if (!document.querySelector('[role="dialog"],dialog[open]')) {
           show("");
           find((x) => !x);
         }
@@ -260,9 +279,7 @@ export default function Portfolio({
                     <ProjectIcon id={item.id} />
                     {project?.url && (
                       <a className="cta" href={project.url} target="_blank" rel="noreferrer">
-                        {project.id === "mastery"
-                          ? t("Học trực tuyến", "Start learning", "在线学习")
-                          : t("Mở trang sản phẩm", "Open product site", "打开产品主页")}
+                        {action(project.id, language)}
                         <ArrowUpRight />
                       </a>
                     )}
@@ -286,7 +303,26 @@ export default function Portfolio({
                   ))}
                   {project && (
                     <>
+                      <p className="roleLine">
+                        Marcus Tran ·{" "}
+                        <span>
+                          {project.id === "store"
+                            ? "Team Lead & Full-Stack Developer"
+                            : project.id === "sentry" || project.id === "tasks"
+                              ? "Independent Desktop Developer"
+                              : "Independent Full-Stack Developer"}
+                        </span>
+                      </p>
                       <p>{project.intro}</p>
+                      {project.id === "response" && (
+                        <p className="note">
+                          {t(
+                            "Bản demo chạy trên Render, lần mở đầu có thể chậm. Chỉ dùng dữ liệu thử.",
+                            "The Render demo may take a moment to start. Use test data only.",
+                            "演示版首次启动可能较慢，请仅使用测试数据。",
+                          )}
+                        </p>
+                      )}
                       <div className="projectLab">
                         <div className="demoSlot">
                           <Preview
@@ -315,7 +351,11 @@ export default function Portfolio({
                       </div>
                     </>
                   )}
-                  {study?.metric && <p className="note">{simulation}</p>}
+                  {study?.metric && (
+                    <p className="note">
+                      <strong>{study.metric}</strong> · {simulation}
+                    </p>
+                  )}
                   {study?.metric && (
                     <Compare language={language} steps={study.steps} metric={study.metric} />
                   )}
@@ -354,6 +394,12 @@ export default function Portfolio({
                         <p>{s}</p>
                       </section>
                     ))}
+                  {project && engineering && (
+                    <section>
+                      <h2>{t("Thách thức kỹ thuật", "Engineering challenge", "技术难点")}</h2>
+                      <p>{engineering}</p>
+                    </section>
+                  )}
                   {project?.url && (
                     <>
                       {project.id !== "response" && (
@@ -391,24 +437,19 @@ export default function Portfolio({
                       )}
                     </p>
                     <div className="flex flex-wrap gap-3">
-                      <button
+                      <a
                         className="cta"
+                        href="#projects"
                         onPointerMove={follow}
                         onPointerLeave={reset}
-                        onClick={() => setCv(true)}
                       >
+                        {t("Xem sản phẩm", "View products", "查看产品")}
+                        <ArrowRight size={18} />
+                      </a>
+                      <button className="cta secondary" onClick={() => setCv(true)}>
                         <ArrowDownToLine size={18} />
                         {copy[language].cv}
                       </button>
-                      <a
-                        onPointerMove={follow}
-                        onPointerLeave={reset}
-                        className="cta secondary"
-                        href="#contact"
-                      >
-                        {copy[language].contact}
-                        <ArrowUpRight size={18} />
-                      </a>
                     </div>
                   </BlurFade>
                 </div>
@@ -420,7 +461,12 @@ export default function Portfolio({
                 >
                   <Drive />
                   <small>
-                    <Route size={18} /> {copy[language].journeyNav}
+                    <Route size={18} />{" "}
+                    {t(
+                      "Lái xe qua 10 năm của tôi",
+                      "Drive through my decade",
+                      "驾车穿越我的十年历程",
+                    )}
                   </small>
                   <ArrowUpRight />
                 </a>
@@ -432,65 +478,17 @@ export default function Portfolio({
                   <Clock />
                 </div>
               </section>
-              <section
-                className="skillGrid"
-                aria-label={t("Kỹ năng lập trình", "Programming skills", "编程技能")}
-              >
-                {(
-                  [
-                    ["Backend", Server, ["Java", "Spring Boot", "Go", "Node.js"]],
-                    ["Frontend", BrowserIcon, ["Vue 3", "React", "TypeScript", "Tailwind CSS"]],
-                    ["Desktop", Laptop, ["C#", ".NET", "WPF", "Wails"]],
-                    ["Database", Database, ["PostgreSQL", "SQL Server", "SQLite"]],
-                  ] as const
-                ).map(([group, Icon, skills]) => (
-                  <div className="tile" key={group}>
-                    <h3>
-                      <Icon size={14} />
-                      {group}
-                    </h3>
-                    <ul>
-                      {skills.map((skill) => {
-                        const count = projects.filter((p) => matches(p, skill)).length;
-                        const label =
-                          skill +
-                          " · " +
-                          count +
-                          " " +
-                          t("dự án", count === 1 ? "project" : "projects", "个项目");
-                        return (
-                          <li key={skill}>
-                            <Hint label={label}>
-                              <button
-                                aria-label={label}
-                                aria-disabled={!count}
-                                onClick={() => {
-                                  if (!count) return;
-                                  setFilter("");
-                                  setSkill(skill);
-                                  document.getElementById("projects")?.scrollIntoView();
-                                }}
-                              >
-                                <TechLogo name={skill} />
-                                {skill}
-                              </button>
-                            </Hint>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </section>
               <section id="projects">
                 <div className="sectionHead">
                   <h2>
-                    {nav[0][1]}
+                    {filter || skill
+                      ? nav[0][1]
+                      : t("Sản phẩm nổi bật", "Featured products", "精选产品")}
                     <span>.</span>
                   </h2>
                   <div className="filters">
                     {skill && (
-                      <button aria-pressed="true" onClick={() => setSkill("")}>
+                      <button aria-pressed="true" onClick={() => filterProjects()}>
                         {skill} ×
                       </button>
                     )}
@@ -499,8 +497,7 @@ export default function Portfolio({
                         key={g}
                         aria-pressed={!skill && filter === g}
                         onClick={() => {
-                          setFilter(g);
-                          setSkill("");
+                          filterProjects(g);
                         }}
                       >
                         {!skill && filter === g && <Indicator id="filter" />}
@@ -509,47 +506,111 @@ export default function Portfolio({
                     ))}
                   </div>
                 </div>
+                <Showcase language={language} projects={visible} />
+                {!filter && !skill && (
+                  <>
+                    <section
+                      className="skillGrid"
+                      aria-label={t("Kỹ năng lập trình", "Programming skills", "编程技能")}
+                    >
+                      {(
+                        [
+                          ["Backend", Server, ["Java", "Spring Boot", "Go", "Node.js"]],
+                          [
+                            "Frontend",
+                            BrowserIcon,
+                            ["Vue 3", "React", "TypeScript", "Tailwind CSS"],
+                          ],
+                          ["Desktop", Laptop, ["C#", ".NET", "WPF", "Wails"]],
+                          ["Database", Database, ["PostgreSQL", "SQL Server", "SQLite"]],
+                        ] as const
+                      ).map(([group, Icon, skills]) => (
+                        <div className="tile" key={group}>
+                          <h3>
+                            <Icon size={14} />
+                            {group}
+                          </h3>
+                          <ul>
+                            {skills.map((skill) => {
+                              const count = projects.filter((p) => matches(p, skill)).length;
+                              const label =
+                                skill +
+                                " · " +
+                                count +
+                                " " +
+                                t("dự án", count === 1 ? "project" : "projects", "个项目");
+                              return (
+                                <li key={skill}>
+                                  <Hint label={label}>
+                                    <button
+                                      aria-label={label}
+                                      aria-disabled={!count}
+                                      onClick={() => {
+                                        if (!count) return;
+                                        filterProjects("", skill);
+                                        document.getElementById("projects")?.scrollIntoView();
+                                      }}
+                                    >
+                                      <TechLogo name={skill} />
+                                      {skill}
+                                    </button>
+                                  </Hint>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ))}
+                    </section>
+                    <h2 className="moreWork">
+                      {t("Các dự án khác", "More projects", "其他项目")}
+                      <span>.</span>
+                    </h2>
+                  </>
+                )}
                 <div className="cards">
                   <AnimatePresence initial={false} mode="popLayout">
-                    {visible.map((p) => (
-                      <m.a
-                        href={work + p.id}
-                        aria-label={p.title}
-                        layout="position"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: reduced ? 0 : 0.24 }}
-                        key={p.id}
-                        className="tile project magic"
-                        onPointerMove={spotlight}
-                      >
-                        <div className="flex items-center justify-between">
-                          <ProjectIcon id={p.id} />
-                          <ArrowUpRight />
-                        </div>
-                        <div className="demoSlot">
-                          <Preview
-                            language={language}
-                            id={p.id}
-                            blocked={!!quick || search || cv}
-                          />
-                        </div>
-                        <small>
-                          {p.group} · {p.date}
-                        </small>
-                        <h3>{p.title}</h3>
-                        <p>{p.intro}</p>
-                        <div className="tags">
-                          {p.stack.slice(0, 4).map((s) => (
-                            <span key={s}>
-                              <TechLogo name={s} />
-                              {s}
-                            </span>
-                          ))}
-                        </div>
-                      </m.a>
-                    ))}
+                    {visible
+                      .filter((p) => !featured.includes(p.id))
+                      .map((p) => (
+                        <m.a
+                          href={work + p.id}
+
+                          layout="position"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: reduced ? 0 : 0.24 }}
+                          key={p.id}
+                          className="tile project magic"
+                          onPointerMove={spotlight}
+                        >
+                          <div className="flex items-center justify-between">
+                            <ProjectIcon id={p.id} />
+                            <ArrowUpRight />
+                          </div>
+                          <div className="demoSlot">
+                            <Preview
+                              language={language}
+                              id={p.id}
+                              blocked={!!quick || search || cv}
+                            />
+                          </div>
+                          <small>
+                            {p.group} · {p.date}
+                          </small>
+                          <h3>{p.title}</h3>
+                          <p>{p.intro}</p>
+                          <div className="tags">
+                            {p.stack.slice(0, 4).map((s) => (
+                              <span key={s}>
+                                <TechLogo name={s} />
+                                {s}
+                              </span>
+                            ))}
+                          </div>
+                        </m.a>
+                      ))}
                   </AnimatePresence>
                 </div>
               </section>
@@ -757,13 +818,7 @@ export default function Portfolio({
           )}
           <section id="contact">
             <div className="business tile magic" onPointerMove={spotlight}>
-              <Image
-                src="/images/marcus.jpg"
-                width={921}
-                height={921}
-                unoptimized
-                alt="Marcus Tran"
-              />
+              <Zoom language={language} portrait src="/images/marcus.jpg" title="Marcus Tran" />
               <div className="reach">
                 <small>Marcus Tran · Software Developer</small>
                 <h2>

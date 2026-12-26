@@ -1,0 +1,278 @@
+.folio .showGrid,
+.folio #projects .cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.folio .showGrid:empty,
+.folio #projects .cards:empty {
+  display: none;
+}
+.folio .showcase {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  --wash: #ceefec;
+  transition:
+    border-color 0.22s,
+    box-shadow 0.22s;
+}
+.showcase.tasks {
+  --wash: #e2ddff;
+}
+.showcase.sentry {
+  --wash: #cee6ff;
+}
+.showcase.mastery {
+  --wash: #d7f0df;
+}
+.folio .showcase .productLink {
+  display: flex;
+  flex: 1;
+  padding: 0;
+  gap: 0;
+}
+.productArt {
+  position: relative;
+  aspect-ratio: 1.97;
+  overflow: hidden;
+  background: linear-gradient(125deg, color-mix(in srgb, var(--wash) 65%, white), var(--wash));
+}
+[data-theme="dark"] .productArt {
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--wash) 40%, #121523),
+    color-mix(in srgb, var(--wash) 12%, #121523)
+  );
+}
+.folio .productArt img {
+  object-fit: cover;
+  object-position: top;
+  inset: 11% 6% auto !important;
+  width: 88% !important;
+  height: 100% !important;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 6px 30px #12244926;
+  transition: transform 0.38s ease;
+}
+.productCopy {
+  padding: 22px 26px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+.folio .productCopy small {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+.folio .productCopy h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(22px, 2vw, 29px);
+  gap: 6px;
+}
+.folio .productCopy p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.productActions {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 26px 24px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.folio .productActions a {
+  padding: 10px 16px;
+  font-size: 13px;
+  background: var(--txt);
+  color: var(--surface);
+  min-height: 44px;
+}
+.folio .productActions a:hover {
+  background: var(--hot);
+  color: var(--base);
+}
+.folio .shotZoom,
+.folio .imageViewer button,
+.portraitZoom > svg {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: var(--surface);
+  color: var(--txt);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 12px #1324421a;
+}
+.folio .portraitZoom {
+  position: relative;
+  display: block;
+  cursor: zoom-in;
+  max-width: 100%;
+  padding: 0;
+  justify-self: start;
+}
+.portraitZoom > svg {
+  padding: 10px;
+  top: auto;
+  bottom: 8px;
+  right: 8px;
+}
+.folio .imageViewer {
+  position: fixed;
+  margin: auto;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  max-width: 96vw;
+  max-height: 94dvh;
+  overflow: auto;
+}
+.imageViewer::backdrop {
+  background: #070b13df;
+}
+.folio .imageViewer img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: 93dvh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+html:has(.imageViewer[open]) {
+  overflow: hidden;
+}
+.folio .showcase:focus-within {
+  outline: 2px solid var(--cool);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .showcase:has(.productLink:hover) .productArt img {
+    transform: translateY(-5px) scale(1.022);
+  }
+  .folio .showcase:hover {
+    border-color: color-mix(in srgb, var(--cool) 40%, var(--edge));
+    box-shadow: 0 10px 32px #1224490e;
+  }
+}
+.folio #projects .skillGrid {
+  margin: 44px 0 36px;
+}
+.folio #projects h2.moreWork {
+  font-size: clamp(24px, 2.5vw, 32px);
+  margin: 34px 0 20px;
+}
+.folio .roleLine {
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--cool);
+}
+@media (max-width: 760px) {
+  .folio .showGrid,
+  .folio #projects .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .productCopy {
+    padding: 18px 18px 15px;
+  }
+  .productActions {
+    padding: 0 18px 20px;
+    font-size: 11px;
+  }
+  .folio .productActions a {
+    padding: 10px 12px;
+  }
+  .folio .ride small {
+    letter-spacing: 0;
+    max-width: 88%;
+  }
+  .folio .intro .cta {
+    padding-inline: 13px;
+    font-size: 13px;
+  }
+  .folio .portraitZoom > svg {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    bottom: 0;
+    right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .folio .productArt img,
+  .folio .showcase {
+    transition: none;
+  }
+}
+.folio .skillGrid button {
+  min-height: 30px;
+}
+.folio .roleLine span {
+  display: inline-block;
+}
+.folio .detail .note {
+  margin-block: 16px;
+  line-height: 1.6;
+}
+.folio .detail .roleLine {
+  margin: 12px 0 6px;
+}
+.folio .imageViewer > img {
+  filter: none;
+  border-radius: 12px;
+}
+.folio .portraitZoom img {
+  display: block;
+}
+@media (max-width: 760px) {
+  .folio .imageViewer > img {
+    border-radius: 12px;
+    width: auto;
+    max-width: 96vw;
+  }
+}
+.folio .business > .portraitZoom {
+  width: 100%;
+  background: transparent;
+  border: 0;
+}
+@media (max-width: 760px) {
+  .folio .business > .portraitZoom {
+    width: 124px;
+  }
+}
+@media (min-width: 761px) {
+  .folio .showGrid {
+    grid-auto-rows: 1fr;
+  }
+}
+.folio .productLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.folio .productActions a,
+.folio .shotZoom {
+  z-index: 1;
+}
+.folio .productActions a {
+  position: relative;
+}
