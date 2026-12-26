@@ -10,23 +10,80 @@ import {
   ShoppingBag,
   Monitor,
   ArrowRight,
-  Database,
+  Trophy,
+  Timer,
 } from "lucide-react";
 import { translator } from "@/data/portfolio";
 import type { Language } from "@/types";
-export default function Preview({
-  id,
-  language,
-  blocked,
-}: {
-  id: string;
-  language: Language;
-  blocked: boolean;
-}) {
+function QuizCover({ language }: { language: Language }) {
+  const t = translator(language);
+  const [start, begin] = useState(0);
+  const [score, finish] = useState<number | null>(null);
+  const board = [
+    { name: "An", ms: 2450 },
+    { name: "Minh", ms: 3820 },
+  ];
+  if (score !== null && score >= 0) board.push({ name: t("Bạn", "You", "你"), ms: score });
+  else board.push({ name: "Linh", ms: 5160 });
+  board.sort((a, b) => a.ms - b.ms);
+  return (
+    <div className="demo demo-quiz">
+      <header>
+        <Trophy size={15} />
+        {start
+          ? t("Trắc nghiệm SQL", "SQL quiz", "SQL 测验")
+          : t("Bảng thành tích", "Leaderboard", "排行榜")}
+        <span>{t("Mô phỏng", "Demo", "演示")}</span>
+      </header>
+      {start ? (
+        <section className="quizQuestion">
+          <b>{t("Hàm nào đếm số dòng?", "Which function counts rows?", "哪个函数统计行数？")}</b>
+          <span>
+            {["COUNT(*)", "MAX(id)"].map((value, i) => (
+              <button
+                key={value}
+                onClick={() => {
+                  finish(i ? -1 : Math.round(performance.now() - start));
+                  begin(0);
+                }}
+              >
+                {value}
+              </button>
+            ))}
+          </span>
+        </section>
+      ) : (
+        <>
+          <ol>
+            {board.map(({ name, ms }, i) => (
+              <li key={name}>
+                <b>{i + 1}</b>
+                {name}
+                <time>{(ms / 1000).toFixed(2)} s</time>
+              </li>
+            ))}
+          </ol>
+          <button className="race" onClick={() => begin(performance.now())}>
+            <Timer size={16} />
+            {score === null
+              ? t("Thi thử", "Try quiz", "试答")
+              : score < 0
+                ? t("Sai · Thử lại", "Retry", "答错了 · 重试")
+                : t("Đúng · Thi lại", "Correct · Retry", "正确 · 重试")}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+export default function Preview(props: { id: string; language: Language; blocked: boolean }) {
+  return props.id === "quiz" ? <QuizCover language={props.language} /> : <Scene {...props} />;
+}
+function Scene({ id, language, blocked }: { id: string; language: Language; blocked: boolean }) {
   const t = translator(language);
   const [step, set] = useState(0),
     [paused, pause] = useState(false);
-  const [answer, answerWith] = useState("");
+
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (paused || blocked) return;
@@ -84,7 +141,6 @@ export default function Preview({
     ],
     electronics: ["8 GB · 256 GB", "16 GB · 512 GB", "32 GB · 1 TB"],
     video: ["00:00", "00:15", "00:30"],
-    quiz: ["SELECT ___ FROM users", "COUNT(*)", "SELECT COUNT(*) FROM users"],
   };
   return (
     <div ref={ref} className={"demo demo-" + id}>
@@ -93,107 +149,72 @@ export default function Preview({
         <button
           aria-label={paused ? t("Phát", "Play", "播放") : t("Tạm dừng", "Pause", "暂停")}
           onClick={() => {
-            answerWith("");
             pause(!paused);
           }}
         >
           {paused ? <Play size={14} /> : <Pause size={14} />}
         </button>
       </div>
-      {id === "quiz" ? (
-        <div className="sqlDemo">
-          <strong>
-            {t("Đếm số dòng", "Count rows", "统计行数")} · SELECT {answer || "___"} FROM users
-          </strong>
-          <span>
-            {["COUNT(*)", "MAX(id)"].map((value) => (
-              <button
-                key={value}
-                aria-pressed={answer === value}
-                onClick={() => {
-                  pause(true);
-                  answerWith(value);
-                }}
-              >
-                {value}
-              </button>
+      <button className="scene" onClick={next} title={t("Bước tiếp", "Next step", "下一步")}>
+        {id === "tasks" ? (
+          <span className="board">
+            {[0, 1, 2].map((i) => (
+              <i key={i} />
             ))}
+            <b style={{ left: step * 33.33 + "%" }}>{step === 2 ? <Check size={15} /> : "#07"}</b>
           </span>
-          <span aria-live="polite">
-            {answer
-              ? answer === "COUNT(*)"
-                ? t("Chính xác", "Correct", "正确")
-                : t("Thử lại", "Try again", "再试一次")
-              : ["users", "users · 3", "users · 3 rows"][step]}
+        ) : id === "response" ? (
+          <span className="mapDemo">
+            <i style={{ width: (step + 1) * 26 + "%" }} />
+            <MapPin size={20} />
           </span>
-        </div>
-      ) : (
-        <button className="scene" onClick={next} title={t("Bước tiếp", "Next step", "下一步")}>
-          {id === "tasks" ? (
-            <span className="board">
-              {[0, 1, 2].map((i) => (
-                <i key={i} />
-              ))}
-              <b style={{ left: step * 33.33 + "%" }}>{step === 2 ? <Check size={15} /> : "#07"}</b>
-            </span>
-          ) : id === "response" ? (
-            <span className="mapDemo">
-              <i style={{ width: (step + 1) * 26 + "%" }} />
-              <MapPin size={20} />
-            </span>
-          ) : id === "sentry" ? (
-            <span className="secure">{step === 1 ? <Usb /> : <ShieldCheck />}</span>
-          ) : id === "mastery" ? (
-            <>
-              <GitBranch />
-              <svg width="126" height="40" aria-hidden>
-                <path
-                  d="M6 30H120M25 30Q38 30 44 10H80Q90 30 102 30"
-                  stroke="currentColor"
-                  fill="none"
-                  strokeWidth="2"
+        ) : id === "sentry" ? (
+          <span className="secure">{step === 1 ? <Usb /> : <ShieldCheck />}</span>
+        ) : id === "mastery" ? (
+          <>
+            <GitBranch />
+            <svg width="126" height="40" aria-hidden>
+              <path
+                d="M6 30H120M25 30Q38 30 44 10H80Q90 30 102 30"
+                stroke="currentColor"
+                fill="none"
+                strokeWidth="2"
+              />
+              {[6, 44, 80, 102].map((x, i) => (
+                <circle
+                  key={x}
+                  cx={x}
+                  cy={i === 1 || i === 2 ? 10 : 30}
+                  r="5"
+                  fill={step + 1 >= i ? "currentColor" : "var(--edge)"}
                 />
-                {[6, 44, 80, 102].map((x, i) => (
-                  <circle
-                    key={x}
-                    cx={x}
-                    cy={i === 1 || i === 2 ? 10 : 30}
-                    r="5"
-                    fill={step + 1 >= i ? "currentColor" : "var(--edge)"}
-                  />
-                ))}
-              </svg>
-            </>
-          ) : id === "store" ? (
-            <span className="bag">
-              <ShoppingBag />
-              {["?", "✦", "+1"][step]}
+              ))}
+            </svg>
+          </>
+        ) : id === "store" ? (
+          <span className="bag">
+            <ShoppingBag />
+            {["?", "✦", "+1"][step]}
+          </span>
+        ) : id === "electronics" ? (
+          <>
+            <Monitor size={38} />
+            <span className="ram">
+              {[1, 2, 3].map((i) => (
+                <i key={i} style={{ opacity: i <= step + 1 ? 1 : 0.2 }} />
+              ))}
             </span>
-          ) : id === "electronics" ? (
-            <>
-              <Monitor size={38} />
-              <span className="ram">
-                {[1, 2, 3].map((i) => (
-                  <i key={i} style={{ opacity: i <= step + 1 ? 1 : 0.2 }} />
-                ))}
-              </span>
-            </>
-          ) : id === "video" ? (
-            <span className="film" style={{ backgroundPosition: step * 50 + "% center" }}>
-              <Play size={21} />
-              <i style={{ width: step * 45 + 8 + "%" }} />
-            </span>
-          ) : (
-            <>
-              <Database />
-              {step === 2 ? <Check /> : "SQL"}
-            </>
-          )}
-          <strong key={step}>
-            {labels[id][step]} <ArrowRight size={13} />
-          </strong>
-        </button>
-      )}
+          </>
+        ) : (
+          <span className="film" style={{ backgroundPosition: step * 50 + "% center" }}>
+            <Play size={21} />
+            <i style={{ width: step * 45 + 8 + "%" }} />
+          </span>
+        )}
+        <strong key={step}>
+          {labels[id][step]} <ArrowRight size={13} />
+        </strong>
+      </button>
     </div>
   );
 }

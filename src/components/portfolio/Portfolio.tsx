@@ -6,6 +6,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   Server,
+  ChartNoAxesCombined,
+  GraduationCap,
+  Settings2,
+  Tickets,
   PanelsTopLeft as BrowserIcon,
   Database,
   Laptop,
@@ -669,29 +673,81 @@ export default function Portfolio({
                   <span>.</span>
                 </h2>
                 <div className="cards">
-                  {cases.map((c) => (
-                    <a key={c.id} className="tile project" href={work + c.id}>
-                      <small>{c.date}</small>
-                      <h3>{c.title}</h3>
-                      {c.metric ? (
-                        <p className="note">
-                          {simulation}{" "}
-                          <b aria-label={c.metric}>
-                            {!reduced && c.metric.includes("%") ? (
-                              <>
-                                −<NumberTicker value={parseInt(c.metric.slice(1))} />%
-                              </>
-                            ) : (
-                              c.metric
-                            )}
-                          </b>
+                  {cases.map((c) => {
+                    const [Icon, label, unit] = (
+                      {
+                        waste: [
+                          ChartNoAxesCombined,
+                          "Kaizen",
+                          t("Tổng lãng phí", "Total waste", "总浪费"),
+                        ],
+                        training: [
+                          GraduationCap,
+                          t("Đào tạo", "Training", "培训"),
+                          t("Ngày đào tạo", "Training days", "培训天数"),
+                        ],
+                        tpm: [
+                          Settings2,
+                          "TPM",
+                          t("Sự cố thiết bị", "Equipment failures", "设备故障"),
+                        ],
+                        events: [
+                          Tickets,
+                          t("Sự kiện", "Events", "活动"),
+                          t(
+                            "Khảo sát · Thiết kế · Vận hành",
+                            "Survey · Design · Delivery",
+                            "勘测 · 设计 · 执行",
+                          ),
+                        ],
+                      } as const
+                    )[c.id as "waste" | "training" | "tpm" | "events"];
+                    return (
+                      <a key={c.id} className={"tile practice " + c.id} href={work + c.id}>
+                        <div className="practiceTop">
+                          <span>
+                            <Icon size={21} />
+                          </span>
+                          {label}
+                          <time>{c.date}</time>
+                        </div>
+                        <h3>{c.title}</h3>
+                        <p>
+                          {c.id === "events"
+                            ? t(
+                                "Đo mặt bằng, thiết kế sơ đồ sân khấu và chỗ ngồi, lập báo giá và phối hợp triển khai tại hiện trường.",
+                                "Venue surveys, stage and seating plans, itemised quotes and on-site coordination.",
+                                "场地测量、舞台和座位布局、分项报价及现场协调。",
+                              )
+                            : c.steps[1]}
                         </p>
-                      ) : (
-                        <p>{c.steps[0]}</p>
-                      )}
-                      <ArrowRight />
-                    </a>
-                  ))}
+                        <div className="practiceResult">
+                          {c.metric && (
+                            <b aria-label={c.metric}>
+                              {!reduced && c.metric.includes("%") ? (
+                                <>
+                                  −<NumberTicker value={parseInt(c.metric.slice(1))} />%
+                                </>
+                              ) : (
+                                c.metric
+                              )}
+                            </b>
+                          )}
+                          <span>
+                            {unit}
+                            {c.metric && (
+                              <em title={simulation}>
+                                {t("Số liệu mô phỏng", "Simulated data", "模拟数据")}
+                              </em>
+                            )}
+                          </span>
+                          <i>
+                            <ArrowUpRight size={20} />
+                          </i>
+                        </div>
+                      </a>
+                    );
+                  })}
                 </div>
               </section>
               {articles.length > 0 && (

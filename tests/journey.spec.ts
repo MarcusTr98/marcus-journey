@@ -164,8 +164,10 @@ test("project previews, workflow, keyboard and search", async ({ page }) => {
 test("tablet sheet, orientation, sample privacy and all project flows", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/en");
+  await page.locator(".race").click();
   await page.locator(".demo-quiz").getByText("COUNT(*)", { exact: true }).click();
   await expect(page.locator(".demo-quiz")).toContainText("Correct");
+  await expect(page.locator(".demo-quiz ol")).toContainText("You");
   await page.locator(".quick").first().click();
   const sheet = page.locator("dialog");
   await sheet.getByText("Workflow", { exact: true }).click();
