@@ -26,14 +26,14 @@ export function Gallery({
 }) {
   const t = translator(language),
     home = t("Trang chủ", "Home", "首页"),
-    login = t("Đăng nhập", "Sign in", "登录"),
     detail = t("Chi tiết sản phẩm", "Product details", "商品详情");
   const labels: Record<string, string[]> = {
     store: [
       home,
+      t("Tư vấn sản phẩm với Marcus AI", "Marcus AI shopping assistant", "Marcus AI 智能导购"),
+      t("Tổng quan quản trị", "Admin dashboard", "管理面板"),
       t("Tìm kiếm và bộ lọc", "Search and filters", "搜索与筛选"),
       detail,
-      login,
       t("Tạo tài khoản", "Registration", "注册"),
     ],
     electronics: [
