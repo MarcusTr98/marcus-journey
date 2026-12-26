@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+
 import type { JourneyMode, Language } from "@/types";
 interface JourneyState {
   currentMilestone: number;
@@ -28,56 +28,46 @@ interface JourneyState {
   triggerMinorUpgrade: () => void;
   resetJourney: () => void;
 }
-export const useJourneyStore = create<JourneyState>()(
-  persist(
-    (set) => ({
-      currentMilestone: -1,
+export const useJourneyStore = create<JourneyState>()((set) => ({
+  currentMilestone: -1,
+  progress: 0,
+  vehicleProgress: 0,
+  unlockedUpgrades: [],
+  visitedMilestones: [],
+  language: "vi",
+  soundEnabled: false,
+  mode: "auto",
+  started: false,
+  sceneReady: false,
+  requestedMilestone: null,
+  navigationPinned: false,
+  minorUpgradePulse: 0,
+  setProgress: (progress) => set({ progress }),
+  setVehicleProgress: (vehicleProgress) => set({ vehicleProgress }),
+  setCurrentMilestone: (currentMilestone) =>
+    set((state) => ({
+      currentMilestone,
+      visitedMilestones: state.visitedMilestones.includes(currentMilestone)
+        ? state.visitedMilestones
+        : [...state.visitedMilestones, currentMilestone].sort((a, b) => a - b),
+    })),
+  setLanguage: (language) => set({ language }),
+  toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
+  setMode: (mode) => set({ mode }),
+  start: () => set({ started: true }),
+  setSceneReady: (sceneReady) => set({ sceneReady }),
+  requestMilestone: (requestedMilestone) => set({ requestedMilestone }),
+  setNavigationPinned: (navigationPinned) => set({ navigationPinned }),
+  triggerMinorUpgrade: () => set((state) => ({ minorUpgradePulse: state.minorUpgradePulse + 1 })),
+  resetJourney: () =>
+    set({
+      started: false,
       progress: 0,
       vehicleProgress: 0,
+      currentMilestone: -1,
       unlockedUpgrades: [],
-      visitedMilestones: [],
-      language: "vi",
-      soundEnabled: false,
-      mode: "auto",
-      started: false,
-      sceneReady: false,
       requestedMilestone: null,
       navigationPinned: false,
-      minorUpgradePulse: 0,
-      setProgress: (progress) => set({ progress }),
-      setVehicleProgress: (vehicleProgress) => set({ vehicleProgress }),
-      setCurrentMilestone: (currentMilestone) =>
-        set((state) => ({
-          currentMilestone,
-          visitedMilestones: state.visitedMilestones.includes(currentMilestone)
-            ? state.visitedMilestones
-            : [...state.visitedMilestones, currentMilestone].sort((a, b) => a - b),
-        })),
-      setLanguage: (language) => set({ language }),
-      toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
-      setMode: (mode) => set({ mode }),
-      start: () => set({ started: true }),
-      setSceneReady: (sceneReady) => set({ sceneReady }),
-      requestMilestone: (requestedMilestone) => set({ requestedMilestone }),
-      setNavigationPinned: (navigationPinned) => set({ navigationPinned }),
-      triggerMinorUpgrade: () =>
-        set((state) => ({ minorUpgradePulse: state.minorUpgradePulse + 1 })),
-      resetJourney: () =>
-        set({
-          started: false,
-          progress: 0,
-          vehicleProgress: 0,
-          currentMilestone: -1,
-          unlockedUpgrades: [],
-          requestedMilestone: null,
-          navigationPinned: false,
-          visitedMilestones: [],
-        }),
+      visitedMilestones: [],
     }),
-    {
-      name: "marcus-journey-preferences",
-      partialize: ({ language }) => ({ language }),
-      skipHydration: true,
-    },
-  ),
-);
+}));

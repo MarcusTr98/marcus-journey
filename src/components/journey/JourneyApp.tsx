@@ -1,8 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
+import { Share, Finale } from "./Ending";
+import { translator } from "@/data/portfolio";
 import dynamic from "next/dynamic";
 import { milestones } from "@/data/milestones";
-import { copy, getMilestones } from "@/data/i18n";
+import { allExperience, copy, getMilestones } from "@/data/i18n";
 import { useJourneyStore } from "@/stores/journeyStore";
 import QuickProfile from "@/components/portfolio/QuickProfile";
 import CvCenter from "@/components/portfolio/CvCenter";
@@ -148,21 +150,33 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
   const [quick, setQuick] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
   const [albumOpen, setAlbumOpen] = useState(false);
-  const [threeDEnabled, setThreeDEnabled] = useState(true);
+  const [threeDEnabled, setThreeDEnabled] = useState<boolean | null>(null);
   const [panelCollapsed, setPanelCollapsed] = useState(true);
   const [dismissedPanelId, setDismissedPanelId] = useState<string | null>(null);
   const [showJourneyGuide, setShowJourneyGuide] = useState(true);
-  const [canUseThreeD, setCanUseThreeD] = useState(true);
+
   const [learningCurveProgress, setLearningCurveProgress] = useState<{
     minor: number;
     video: number;
   } | null>(null);
   const { goToMilestone } = useJourneyNavigation();
-  const { vehicleProgress, currentMilestone, started, language, visitedMilestones, setLanguage } =
-    useJourneyStore();
+  const vehicleProgress = useJourneyStore((s) => s.vehicleProgress);
+  const currentMilestone = useJourneyStore((s) => s.currentMilestone);
+  const started = useJourneyStore((s) => s.started);
+  const language = initialLanguage;
+  const visitedMilestones = useJourneyStore((s) => s.visitedMilestones);
+  const setLanguage = useJourneyStore((s) => s.setLanguage);
   useEffect(() => {
     const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-    const syncCapability = () => setCanUseThreeD(!motionPreference.matches);
+    const syncCapability = () => {
+      if (motionPreference.matches) {
+        setThreeDEnabled(false);
+        return;
+      }
+      const gl = document.createElement("canvas").getContext("webgl2");
+      setThreeDEnabled(!!gl);
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    };
     syncCapability();
     motionPreference.addEventListener("change", syncCapability);
     return () => {
@@ -184,12 +198,6 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
       active = false;
     };
   }, [threeDEnabled]);
-  useEffect(() => {
-    if (!canUseThreeD) {
-      setThreeDEnabled(false);
-      setLearningCurveProgress(null);
-    }
-  }, [canUseThreeD]);
   useEffect(() => {
     const journey = useJourneyStore.getState();
     journey.resetJourney();
@@ -222,9 +230,7 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
     };
   }, []);
   useEffect(() => {
-    void Promise.resolve(useJourneyStore.persist.rehydrate()).then(() => {
-      setLanguage(initialLanguage);
-    });
+    setLanguage(initialLanguage);
     document.documentElement.lang = initialLanguage === "zh" ? "zh-CN" : initialLanguage;
   }, [initialLanguage, setLanguage]);
   const isItClubCheckpoint =
@@ -238,7 +244,7 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
   const isSupplementaryCheckpoint = isItClubCheckpoint || isMarcusVideoCheckpoint;
 
   const t = copy[language],
-    items = getMilestones(language),
+    items = useMemo(() => getMilestones(language), [language]),
     active = isSupplementaryCheckpoint
       ? isItClubCheckpoint
         ? IT_CLUB_MILESTONE[language]
@@ -258,6 +264,56 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
     setPanelCollapsed(true);
     setDismissedPanelId(null);
   }, [active?.id]);
+  const tr = translator(language);
+  useEffect(() => {
+    if (threeDEnabled !== false) return;
+    const stop = new URLSearchParams(location.search).get("stop");
+    if (stop) document.getElementById("stop-" + stop)?.scrollIntoView({ behavior: "instant" });
+  }, [threeDEnabled]);
+  if (threeDEnabled === false)
+    return (
+      <div className="journey-shell staticJourney">
+        <a className="exitDrive" href={"/" + language + "#about"}>
+          ← {t.returnToPortfolio}
+        </a>
+        <section>
+          <small>2016 — 2026 · Marcus Tran</small>
+          <h1>{tr("Hành trình của tôi", "My journey", "我的历程")}</h1>
+          {allExperience(language).map((m) => (
+            <article key={m.id} id={"stop-" + m.id}>
+              <small>{m.period}</small>
+              <h2>{m.title}</h2>
+              <strong>{m.role}</strong>
+              <p>{m.summary}</p>
+              <details>
+                <summary>{tr("Xem thêm", "Details", "更多")}</summary>
+                <ul>
+                  {m.highlights.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </details>
+              {m.projectLinks?.map((link) => (
+                <a key={link.url} href={link.url}>
+                  {link.label} ↗
+                </a>
+              ))}
+              {m.projectUrl && <a href={m.projectUrl}>{t.projects} ↗</a>}
+              {["video", "electronics", "store"].includes(m.id) && (
+                <a href={`/${language}/work/${m.id}`}>{t.projects} ↗</a>
+              )}
+              {m.id === "toyota" && <a href={`/${language}#case-studies`}>Kaizen · TPM ↗</a>}
+              {m.id === "future" && (
+                <a href={`/${language}/work/response`}>
+                  {tr("Phòng thủ dân sự", "Civil defence", "民防系统")} ↗
+                </a>
+              )}
+            </article>
+          ))}
+          <a href={"/" + language + "#contact"}>{t.contact} ↗</a> <Share language={language} />
+        </section>
+      </div>
+    );
   if (quick)
     return (
       <>
@@ -283,29 +339,25 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
             </div>
             <div className="journey-motion-hint">
               <span>{t.scroll}</span>
-              {canUseThreeD ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowJourneyGuide(false);
-                    scrollBy({
-                      top: Math.round(innerHeight * 0.55),
-                      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-                        ? "auto"
-                        : "smooth",
-                    });
-                  }}
-                >
-                  {t.driveForward} <ArrowIcon direction="down" />
-                </button>
-              ) : (
-                <span className="journey-unavailable">{t.experience3dUnavailable}</span>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowJourneyGuide(false);
+                  scrollBy({
+                    top: Math.round(innerHeight * 0.55),
+                    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                      ? "auto"
+                      : "smooth",
+                  });
+                }}
+              >
+                {t.driveForward} <ArrowIcon direction="down" />
+              </button>
             </div>
           </>
         )}
       </section>
-      {threeDEnabled && <Experience />}
+      {threeDEnabled && <Experience onUnavailable={() => setThreeDEnabled(false)} />}
       {started && vehicleProgress < 0.985 && (
         <>
           <JourneyAlbum
@@ -453,6 +505,7 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
           id="projects"
           className={`final-cta ${vehicleProgress < 0.985 ? "is-waiting" : ""}`}
         >
+          {vehicleProgress >= 0.985 && <Finale />}
           <span className="kicker">{t.destination}</span>
           <h2>
             {t.finalTitle.split("\n").map((x, i) => (
@@ -474,6 +527,7 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
             <button onClick={() => setCvOpen(true)}>
               {t.cv} <ArrowIcon />
             </button>
+            <Share language={language} />
             <button onClick={() => setQuick(true)}>
               {t.projects} <ArrowIcon />
             </button>
@@ -488,10 +542,12 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
             className="journey-back-top"
             onClick={() => {
               useJourneyStore.getState().resetJourney();
-              scrollTo({ top: 0, behavior: "smooth" });
+              useJourneyStore.getState().start();
+              setShowJourneyGuide(true);
+              scrollTo({ top: 0, behavior: "instant" });
             }}
           >
-            <ArrowIcon direction="up" /> {t.backToTop}
+            <ArrowIcon direction="up" /> {tr("Lái lại", "Drive again", "重新出发")}
           </button>
         </section>
       )}

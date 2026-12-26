@@ -31,10 +31,12 @@ export default function MarcusJourneyScene() {
   const minorLearningTriggered = useRef(false);
   const videoLearningTriggered = useRef(false);
   const { camera, scene, invalidate } = useThree();
-  const progress = useJourneyStore((s) => s.progress);
+  const scratch = useRef(Array.from({ length: 4 }, () => new THREE.Vector3()));
   useFrame((_, delta) => {
     if (!car.current) return;
+    delta = Math.min(delta, 0.08);
     const journeyState = useJourneyStore.getState();
+    const { progress } = journeyState;
     const stage = milestones[Math.max(0, journeyState.currentMilestone)]?.stage ?? "foundation";
     if (scene.background instanceof THREE.Color) {
       scene.background.lerp(STAGE_SKY[stage], 1 - Math.exp(-delta * 0.7));
@@ -117,8 +119,8 @@ export default function MarcusJourneyScene() {
     if (Math.abs(journeyState.vehicleProgress - p) > 0.00025) {
       journeyState.setVehicleProgress(p);
     }
-    const point = routeCurve.getPointAt(p);
-    const tangent = routeCurve.getTangentAt(p);
+    const point = routeCurve.getPointAt(p, scratch.current[0]);
+    const tangent = routeCurve.getTangentAt(p, scratch.current[1]);
     car.current.position.copy(point);
     const desiredRotation = Math.atan2(tangent.x, tangent.z);
     const angleDelta = Math.atan2(
@@ -126,8 +128,8 @@ export default function MarcusJourneyScene() {
       Math.cos(desiredRotation - car.current.rotation.y),
     );
     car.current.rotation.y += angleDelta * (1 - Math.exp(-delta * 7));
-    const target = point.clone().add(STABLE_CAMERA_OFFSET);
-    const stableFocus = point.clone().add(STABLE_FOCUS_OFFSET);
+    const target = scratch.current[2].copy(point).add(STABLE_CAMERA_OFFSET);
+    const stableFocus = scratch.current[3].copy(point).add(STABLE_FOCUS_OFFSET);
     if (camera instanceof THREE.PerspectiveCamera) {
       camera.fov = THREE.MathUtils.damp(camera.fov, 41, 2.4, delta);
       camera.updateProjectionMatrix();

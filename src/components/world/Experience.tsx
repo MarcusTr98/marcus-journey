@@ -27,7 +27,7 @@ function ScrollFramePump() {
   return null;
 }
 
-export default function Experience() {
+export default function Experience({ onUnavailable }: { onUnavailable: () => void }) {
   const setSceneReady = useJourneyStore((state) => state.setSceneReady);
   return (
     <div className="experience" aria-label="Interactive 3D career journey">
@@ -38,6 +38,7 @@ export default function Experience() {
           dpr={[1, 1.25]}
           gl={{ antialias: false, powerPreference: "low-power" }}
           onCreated={({ gl }) => {
+            gl.domElement.addEventListener("webglcontextlost", onUnavailable, { once: true });
             gl.toneMapping = THREE.NeutralToneMapping;
             gl.toneMappingExposure = 1;
             setSceneReady(true);

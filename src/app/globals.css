@@ -1303,3 +1303,121 @@ select:focus-visible {
 /* Tighten the contact panel around the identity and links. */
 
 /* Tighten the transition into the journey and make the portfolio headings scan clearly. */
+.journey-shell .exitDrive {
+  z-index: 90;
+  top: calc(12px + env(safe-area-inset-top));
+  box-shadow: 0 3px 16px #1231;
+}
+.staticJourney {
+  background: var(--base);
+  color: var(--txt);
+  font-family: "Inter Variable", sans-serif;
+  padding: 90px 5vw 120px;
+}
+.staticJourney section {
+  max-width: 770px;
+  margin: auto;
+}
+.staticJourney h1 {
+  font-size: clamp(36px, 6vw, 68px);
+  margin: 12px 0 42px;
+  letter-spacing: -0.04em;
+}
+.staticJourney article {
+  border-left: 2px solid var(--cool);
+  border-radius: 0 18px 18px 0;
+  background: var(--surface);
+  margin: 18px 0;
+  padding: clamp(18px, 4vw, 36px);
+  scroll-margin: 76px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.staticJourney h2 {
+  line-height: 1.22;
+  margin: 8px 0;
+  font-size: clamp(22px, 4vw, 30px);
+}
+.staticJourney small,
+.staticJourney summary,
+.staticJourney section a,
+.staticJourney button {
+  color: var(--cool);
+  cursor: pointer;
+  font-weight: 650;
+}
+.staticJourney p {
+  margin: 12px 0;
+}
+.staticJourney section a,
+.staticJourney button {
+  display: inline-block;
+  padding: 12px 14px 12px 0;
+  background: none;
+  border: 0;
+}
+.fireworks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fireworks i {
+  position: absolute;
+  top: 20%;
+  left: 70%;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  color: #ff914d;
+  box-shadow:
+    0 -60px,
+    30px -52px,
+    52px -30px,
+    60px 0,
+    52px 30px,
+    30px 52px,
+    0 60px,
+    -30px 52px,
+    -52px 30px,
+    -60px 0,
+    -52px -30px,
+    -30px -52px;
+  animation: burst 1.35s ease-out both;
+}
+.fireworks i:nth-child(2) {
+  top: 42%;
+  left: 85%;
+  color: #328fcc;
+  animation-delay: 0.45s;
+}
+.fireworks i:nth-child(3) {
+  top: 12%;
+  left: 22%;
+  color: #10af92;
+  animation-delay: 0.95s;
+}
+.fireworks i:nth-child(4) {
+  top: 25%;
+  left: 78%;
+  color: #e87143;
+  animation-delay: 1.45s;
+}
+@keyframes burst {
+  0% {
+    transform: translateY(30px) scale(0.02);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(15px) scale(1.7);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fireworks {
+    display: none;
+  }
+}

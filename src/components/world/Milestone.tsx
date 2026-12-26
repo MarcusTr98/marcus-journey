@@ -312,7 +312,7 @@ function LandmarkStructure({ kind }: { kind: LandmarkKind }) {
               center
               transform
               distanceFactor={4.5}
-              zIndexRange={[30, 20]}
+              zIndexRange={[8, 1]}
             >
               <div style={{ width: 132, textAlign: "center", pointerEvents: "none" }}>
                 <div
