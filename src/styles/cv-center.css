@@ -5,17 +5,6 @@
   background: transparent;
   color: #963a07;
 }
-.cv-modal {
-  position: fixed;
-  z-index: 80;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: rgba(2, 10, 14, 0.82);
-  backdrop-filter: blur(14px);
-  animation: cvFadeIn 220ms ease-out;
-}
 .cv-center {
   width: min(1050px, 100%);
   height: min(780px, calc(100vh - 48px));
@@ -104,12 +93,4 @@
   letter-spacing: 0.08em;
   text-decoration: none;
   box-shadow: 0 10px 30px rgba(16, 43, 53, 0.22);
-}
-@keyframes cvFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }

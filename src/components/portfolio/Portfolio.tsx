@@ -762,7 +762,13 @@ export default function Portfolio({
           )}
           <section id="contact">
             <div className="business tile magic" onPointerMove={spotlight}>
-              <Image src="/images/marcus.jpg" width={921} height={921} alt="Marcus Tran" />
+              <Image
+                src="/images/marcus.jpg"
+                width={921}
+                height={921}
+                sizes="(max-width: 760px) 124px, (max-width: 850px) 240px, (max-width: 1120px) 32vw, 360px"
+                alt="Marcus Tran"
+              />
               <div className="reach">
                 <small>Marcus Tran · Software Developer</small>
                 <h2>

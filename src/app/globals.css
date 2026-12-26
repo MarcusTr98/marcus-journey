@@ -21,9 +21,6 @@ body {
   color: var(--ink);
   font-family: var(--font-body), sans-serif;
 }
-body.modal-open {
-  overflow: hidden;
-}
 button,
 a,
 select {
@@ -56,7 +53,6 @@ select:focus-visible {
   display: block;
   will-change: transform;
 }
-.scene-loading,
 .fallback {
   position: fixed;
   inset: 0;
@@ -290,28 +286,6 @@ select:focus-visible {
     0 2px 3px rgba(8, 27, 38, 0.95),
     0 0 12px rgba(8, 27, 38, 0.72);
   pointer-events: none;
-}
-.minor-checkpoint-card {
-  display: grid;
-  gap: 6px;
-  width: 310px;
-  padding: 14px 16px;
-  border: 1px solid #8b5cf6;
-  border-radius: 6px;
-  background: rgba(15, 48, 65, 0.96);
-  color: #fff;
-  box-shadow: 0 14px 40px rgba(50, 35, 84, 0.34);
-  text-align: left;
-}
-.minor-checkpoint-card b {
-  color: #d9c8ff;
-  font: 800 13px var(--font-display);
-  letter-spacing: 0.04em;
-}
-.minor-checkpoint-card span {
-  color: #dce8eb;
-  font-size: 10px;
-  line-height: 1.55;
 }
 .graduation-message {
   min-width: 360px;
@@ -649,41 +623,6 @@ select:focus-visible {
 .profile-intro a {
   color: var(--orange);
 }
-.profile-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  border-top: 1px solid #aebbbc;
-}
-.profile-grid article {
-  padding: 38px 4vw 45px 0;
-  border-bottom: 1px solid #aebbbc;
-}
-.profile-grid article:nth-child(odd) {
-  border-right: 1px solid #aebbbc;
-}
-.profile-grid article:nth-child(even) {
-  padding-left: 4vw;
-}
-.profile-grid article > span {
-  font-size: 9px;
-  letter-spacing: 0.15em;
-  color: #627579;
-}
-.profile-grid h3 {
-  font: 650 25px var(--font-display);
-  margin: 18px 0 7px;
-}
-.profile-grid article > strong {
-  color: var(--blue);
-  font-size: 11px;
-  text-transform: uppercase;
-}
-.profile-grid p,
-.profile-grid li {
-  color: #52666a;
-  font-size: 13px;
-  line-height: 1.7;
-}
 .floating-return {
   position: fixed;
   z-index: 45;
@@ -743,15 +682,6 @@ select:focus-visible {
   }
   .scroll-space {
     height: 600vh;
-  }
-  .profile-grid {
-    grid-template-columns: 1fr;
-  }
-  .profile-grid article:nth-child(odd) {
-    border-right: 0;
-  }
-  .profile-grid article:nth-child(even) {
-    padding-left: 0;
   }
   .profile-intro {
     grid-template-columns: 1fr;
@@ -846,9 +776,6 @@ select:focus-visible {
   .profile-intro {
     padding: 45px 0;
   }
-  .cv-modal {
-    padding: 0;
-  }
   .cv-center {
     height: 100vh;
     padding: 18px;
@@ -924,9 +851,6 @@ select:focus-visible {
 /* Information cards use one consistent outline instead of a heavy accent edge. */
 .journey-screen-copy {
   border: 1px solid rgba(255, 255, 255, 0.72);
-}
-.memory-modal article {
-  border: 1px solid #d7e1dc;
 }
 @media (max-width: 540px) {
   .progress-ui {
@@ -1094,25 +1018,6 @@ select:focus-visible {
   background: #f2f8f4;
   color: #187547;
   font-weight: 750;
-}
-@keyframes journeyInviteWiggle {
-  0%,
-  82%,
-  100% {
-    transform: rotate(0) scale(1);
-  }
-  85% {
-    transform: rotate(-1.5deg) scale(1.015);
-  }
-  88% {
-    transform: rotate(1.5deg) scale(1.015);
-  }
-  91% {
-    transform: rotate(-1deg) scale(1.01);
-  }
-  94% {
-    transform: rotate(0.6deg) scale(1.005);
-  }
 }
 @media (max-width: 850px) {
   .journey-screen-intro {

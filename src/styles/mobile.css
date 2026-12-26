@@ -1,23 +1,5 @@
 /* Mobile layout overrides live here so they stay easy to review in one place. */
 @media (max-width: 760px) {
-  .topbar {
-    height: calc(104px + env(safe-area-inset-top));
-    padding-top: env(safe-area-inset-top);
-  }
-
-  .topbar nav {
-    align-items: center;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
-  }
-
-  .topbar nav a,
-  .topbar nav button,
-  .topbar .controls select {
-    min-height: 44px;
-  }
-
   .journey-screen-intro {
     min-height: 100svh;
     padding: calc(122px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
@@ -223,39 +205,9 @@
     bottom: calc(12px + env(safe-area-inset-bottom));
     min-height: 44px;
   }
-
-  .journey-home-teaser h2 > span {
-    white-space: normal;
-  }
-
-  .journey-home-teaser .journey-start-button {
-    min-height: 52px;
-  }
-
-  .profile-contact-links {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .profile-cv-links {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 390px) {
-  .topbar {
-    padding-inline: 10px;
-  }
-
-  .topbar .logo span {
-    font-size: 12px;
-  }
-
-  .topbar nav a,
-  .topbar nav button {
-    padding-inline: 8px;
-    font-size: 10px;
-  }
-
   .journey-screen-intro {
     padding-inline: 14px;
   }
@@ -268,11 +220,5 @@
   .milestone-dots {
     right: 68px;
     left: 76px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .topbar nav {
-    scroll-behavior: auto;
   }
 }

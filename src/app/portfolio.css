@@ -540,25 +540,7 @@ body:has(.folio) {
   background: #ff914f;
   font-size: 12px;
 }
-.folio .studyLinks {
-  margin-top: 20px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.folio .studyLinks a {
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
 @media (max-width: 760px) {
-  .folio .studyLinks {
-    grid-template-columns: 1fr;
-  }
-  .cv-modal {
-    padding: 10px;
-  }
   .cv-center {
     height: 90dvh;
     padding: 13px;

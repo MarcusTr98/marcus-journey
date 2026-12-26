@@ -1,37 +1,36 @@
 "use client";
 import * as THREE from "three";
 import { useMemo } from "react";
-import {
-  MINOR_LEARNING_POSITION,
-  PATH_POINTS,
-  TROPHY_POSITION,
-  VIDEO_LEARNING_POSITION,
-} from "@/data/journeyPath";
+import { MINOR_LEARNING_POSITION, PATH_POINTS, VIDEO_LEARNING_POSITION } from "@/data/journeyPath";
 import { milestones } from "@/data/milestones";
 export const routePoints = PATH_POINTS.map((point) => new THREE.Vector3(...point));
 export const routeCurve = new THREE.CatmullRomCurve3(routePoints, false, "catmullrom", 0.14);
 
-function findClosestCurveProgress(position: [number, number, number]) {
-  const target = new THREE.Vector3(...position);
-  let closestProgress = 0;
-  let closestDistance = Number.POSITIVE_INFINITY;
-  for (let sample = 0; sample <= 1600; sample += 1) {
+function sampleStops(positions: [number, number, number][]) {
+  const targets = positions.map((point) => new THREE.Vector3(...point));
+  const distances = targets.map(() => Infinity);
+  const stops = targets.map(() => 0);
+  const point = new THREE.Vector3();
+  for (let sample = 0; sample <= 1600; sample++) {
     const progress = sample / 1600;
-    const distance = routeCurve.getPointAt(progress).distanceToSquared(target);
-    if (distance < closestDistance) {
-      closestDistance = distance;
-      closestProgress = progress;
+    routeCurve.getPointAt(progress, point);
+    for (let i = 0; i < targets.length; i++) {
+      const distance = point.distanceToSquared(targets[i]);
+      if (distance < distances[i]) {
+        distances[i] = distance;
+        stops[i] = progress;
+      }
     }
   }
-  return closestProgress;
+  return stops;
 }
 
-export const milestoneCurveProgress = milestones.map((milestone) =>
-  findClosestCurveProgress(milestone.position),
-);
-export const trophyCurveProgress = findClosestCurveProgress(TROPHY_POSITION);
-export const minorLearningCurveProgress = findClosestCurveProgress(MINOR_LEARNING_POSITION);
-export const videoLearningCurveProgress = findClosestCurveProgress(VIDEO_LEARNING_POSITION);
+export const [minorLearningCurveProgress, videoLearningCurveProgress, ...milestoneCurveProgress] =
+  sampleStops([
+    MINOR_LEARNING_POSITION,
+    VIDEO_LEARNING_POSITION,
+    ...milestones.map((m) => m.position),
+  ]);
 export const graduationCurveProgress =
   milestoneCurveProgress[milestones.findIndex(({ id }) => id === "graduation")];
 

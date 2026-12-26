@@ -16,8 +16,10 @@ npm run typecheck
 npm run lint
 npm run build
 npm run test
-npm run test:e2e
+E2E_PRODUCTION=1 npm run test:e2e
 ```
+
+The production browser suite starts the latest build on port 3101. Run it after `npm run build`. For development, `npm run test:e2e` starts or reuses a server on port 3100.
 
 ## Deploy to Vercel
 
