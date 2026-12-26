@@ -1,3 +1,4 @@
+import { Check, RadioTower, Usb, ClipboardCheck, ArrowRight, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { translator } from "@/data/portfolio";
 import type { Language } from "@/types";
@@ -60,8 +61,10 @@ export function WorkflowDemo({
             ],
             [t("Đã duyệt ✓", "Approved ✓", "已批准 ✓"), t("Thử lại", "Replay", "重试")],
           ];
+  const Icon = id === "response" ? RadioTower : id === "tasks" ? ClipboardCheck : Usb;
   return (
-    <div className="taskDemo">
+    <div className="taskDemo" data-scenario={id}>
+      <Icon size={32} aria-hidden />
       <div>
         <small>
           {t("Mô phỏng", "Simulation", "模拟")} ·{" "}
@@ -75,16 +78,18 @@ export function WorkflowDemo({
               : t("Kiểm tra máy đầu ca", "Check equipment at shift start", "班前设备检查")}
         </b>
       </div>
-      <div role="status">
-        {states[step][0]}
-        <div className="steps" aria-hidden>
-          {states.slice(1).map((_, i) => (
-            <i key={i} data-done={i < step} />
-          ))}
-        </div>
-      </div>
+      <ol className="processTrack">
+        {states.map(([text], i) => (
+          <li key={i} aria-current={i === step ? "step" : undefined} data-done={i < step}>
+            <span>{i < step ? <Check size={16} /> : i + 1}</span>
+            {text}
+          </li>
+        ))}
+      </ol>
+      <div role="status">{states[step][0]}</div>
       <button className="cta" onClick={() => setStep((step + 1) % states.length)}>
-        {states[step][1]} →
+        {states[step][1]}
+        {step === states.length - 1 ? <RotateCcw size={16} /> : <ArrowRight size={16} />}
       </button>
     </div>
   );

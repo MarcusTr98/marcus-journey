@@ -3,28 +3,14 @@
 import { useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { routeCurve } from "./Road";
-import { milestones } from "@/data/milestones";
+import { nightWeight } from "./daylight";
+import { useJourneyStore } from "@/stores/journeyStore";
+import { routeCurve, LANDMARK_CENTERS } from "./Road";
 
 const FOLIAGE = ["#342c4b", "#493654", "#905675", "#28263e"];
 const FIREFLY_COLORS = ["#ffffff", "#005eb8", "#f46300", "#00a859", "#bd3e3e"];
 type Instance = { position: THREE.Vector3; scale: number; tone: number };
 const FLOWER_COLORS = ["#f46300", "#00a859", "#ffffff", "#005eb8", "#bd3e3e"];
-
-export const LANDMARK_CENTERS = milestones.map((milestone, index) => {
-  const previous = milestones[Math.max(0, index - 1)].position;
-  const next = milestones[Math.min(milestones.length - 1, index + 1)].position;
-  const tangentX = next[0] - previous[0];
-  const tangentZ = next[2] - previous[2];
-  const length = Math.hypot(tangentX, tangentZ) || 1;
-  const side = index % 2 === 0 ? -1 : 1;
-  const clearance = milestone.id === "store" ? 4.8 : 4.2;
-  return new THREE.Vector3(
-    milestone.position[0] + (-tangentZ / length) * clearance * side,
-    0,
-    milestone.position[2] + (tangentX / length) * clearance * side,
-  );
-});
 
 function outsideLandmarks(position: THREE.Vector3, radius: number) {
   return LANDMARK_CENTERS.every((center) => center.distanceToSquared(position) > radius * radius);
@@ -34,21 +20,22 @@ function useInstanceMatrices(
   ref: RefObject<THREE.InstancedMesh | null>,
   instances: Instance[],
   y: number,
-  scaleFactor = 1,
 ) {
   useLayoutEffect(() => {
     if (!ref.current) return;
     const matrix = new THREE.Matrix4();
     const position = new THREE.Vector3();
     const scale = new THREE.Vector3();
+    const rotation = new THREE.Quaternion();
     instances.forEach((item, index) => {
-      position.copy(item.position).add(new THREE.Vector3(0, y * item.scale, 0));
-      scale.setScalar(item.scale * scaleFactor);
-      matrix.compose(position, new THREE.Quaternion(), scale);
+      position.copy(item.position);
+      position.y += y * item.scale;
+      scale.setScalar(item.scale);
+      matrix.compose(position, rotation, scale);
       ref.current?.setMatrixAt(index, matrix);
     });
     ref.current.instanceMatrix.needsUpdate = true;
-  }, [instances, ref, scaleFactor, y]);
+  }, [instances, ref, y]);
 }
 
 function TreeCrowns({
@@ -118,41 +105,63 @@ function InstancedRocks({ rocks }: { rocks: Instance[] }) {
   );
 }
 
+// Share geometry across the whole route, including the grass around each stem.
 function RoadsideFlowers({ flowers }: { flowers: Instance[] }) {
+  const stems = useRef<THREE.InstancedMesh>(null);
+  const centers = useRef<THREE.InstancedMesh>(null);
+  const petals = useRef<THREE.InstancedMesh>(null);
+  const grass = useRef<THREE.InstancedMesh>(null);
+  useInstanceMatrices(stems, flowers, 0.16);
+  useInstanceMatrices(centers, flowers, 0.36);
+  useLayoutEffect(() => {
+    const blooms = petals.current,
+      blades = grass.current;
+    if (!blooms || !blades) return;
+    const part = new THREE.Object3D();
+    flowers.forEach(({ position, scale, tone }, i) => {
+      const color = new THREE.Color(FLOWER_COLORS[tone % FLOWER_COLORS.length]);
+      for (let j = 0; j < 5; j++) {
+        const angle = (j * Math.PI * 2) / 5 + i * 1.71;
+        const x = Math.cos(angle) * scale,
+          z = Math.sin(angle) * scale;
+        part.position.set(position.x + x * 0.09, position.y + 0.36 * scale, position.z + z * 0.09);
+        part.rotation.set(0, angle, 0);
+        part.scale.setScalar(scale);
+        part.updateMatrix();
+        blooms.setMatrixAt(i * 5 + j, part.matrix);
+        blooms.setColorAt(i * 5 + j, color);
+        const height = 0.1 + 0.035 * ((i + j) % 4);
+        part.position.set(position.x + x * 0.28, position.y + height * 0.42, position.z + z * 0.28);
+        part.rotation.set(0, -angle, -0.36);
+        part.scale.set(0.06 * scale, height, 0.035 * scale);
+        part.updateMatrix();
+        blades.setMatrixAt(i * 5 + j, part.matrix);
+      }
+    });
+    for (const mesh of [blooms, blades]) {
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.computeBoundingSphere();
+    }
+  }, [flowers]);
   return (
     <group>
-      {flowers.map((flower, index) => (
-        <group key={index} position={flower.position} scale={flower.scale}>
-          <mesh position={[0, 0.16, 0]} castShadow>
-            <cylinderGeometry args={[0.018, 0.025, 0.32, 6]} />
-            <meshStandardMaterial color="#25885a" />
-          </mesh>
-          <group position={[0, 0.36, 0]} rotation={[0, index * 1.71, 0]}>
-            {[0, 1, 2, 3, 4].map((petal) => (
-              <mesh
-                key={petal}
-                position={[
-                  Math.cos((petal / 5) * Math.PI * 2) * 0.09,
-                  0,
-                  Math.sin((petal / 5) * Math.PI * 2) * 0.09,
-                ]}
-                rotation={[0, -(petal / 5) * Math.PI * 2, 0.3]}
-              >
-                <sphereGeometry args={[0.065, 7, 5]} />
-                <meshStandardMaterial
-                  color={FLOWER_COLORS[index % FLOWER_COLORS.length]}
-                  emissive={FLOWER_COLORS[index % FLOWER_COLORS.length]}
-                  emissiveIntensity={0.12}
-                />
-              </mesh>
-            ))}
-            <mesh>
-              <sphereGeometry args={[0.055, 8, 6]} />
-              <meshStandardMaterial color="#ffb000" emissive="#ffb000" emissiveIntensity={0.28} />
-            </mesh>
-          </group>
-        </group>
-      ))}
+      <instancedMesh ref={stems} args={[undefined, undefined, flowers.length]}>
+        <cylinderGeometry args={[0.018, 0.025, 0.32, 5]} />
+        <meshStandardMaterial color="#25885a" />
+      </instancedMesh>
+      <instancedMesh ref={centers} args={[undefined, undefined, flowers.length]}>
+        <icosahedronGeometry args={[0.056, 0]} />
+        <meshBasicMaterial color="#ffba32" />
+      </instancedMesh>
+      <instancedMesh ref={petals} args={[undefined, undefined, flowers.length * 5]}>
+        <icosahedronGeometry args={[0.067, 0]} />
+        <meshStandardMaterial flatShading />
+      </instancedMesh>
+      <instancedMesh ref={grass} args={[undefined, undefined, flowers.length * 5]}>
+        <coneGeometry args={[1, 1, 4]} />
+        <meshStandardMaterial color="#4c925a" flatShading />
+      </instancedMesh>
     </group>
   );
 }
@@ -185,7 +194,9 @@ function RoadsideFireflies({ count }: { count: number }) {
   useFrame(({ clock }) => {
     const time = clock.getElapsedTime();
     if (points.current) points.current.position.y = Math.sin(time * 0.55) * 0.09;
-    if (material.current) material.current.opacity = 0.58 + Math.sin(time * 1.7) * 0.22;
+    const night = nightWeight(useJourneyStore.getState().vehicleProgress);
+    if (points.current) points.current.visible = night > 0.01;
+    if (material.current) material.current.opacity = night * (0.58 + Math.sin(time * 1.7) * 0.22);
   });
   return (
     <points ref={points} geometry={geometry}>
@@ -216,7 +227,7 @@ export default function Scenery() {
       const side = index % 2 === 0 ? -1 : 1;
       const position = point
         .clone()
-        .addScaledVector(normal, side * (7.7 + ((index * 7) % 7) * 0.72))
+        .addScaledVector(normal, side * (7.7 + ((index * 5) % 7) * 0.72))
         .addScaledVector(tangent, (((index * 13) % 9) - 4) * 0.18);
       return {
         position,
@@ -224,7 +235,9 @@ export default function Scenery() {
         tone: index,
       };
     })
-      .filter(({ position }) => outsideLandmarks(position, 4.25))
+      .filter(
+        ({ position }) => (position.z < -12 || position.x > 0) && outsideLandmarks(position, 4.25),
+      )
       .slice(0, treeCount);
   }, [treeCount]);
   const rocks = useMemo(() => {

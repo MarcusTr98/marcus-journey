@@ -1,4 +1,4 @@
-import type { Language } from "@/types";
+import type { Language, Milestone } from "@/types";
 import { portfolio } from "./portfolio";
 import { milestones, milestoneCatalog } from "./milestones";
 export { copy } from "./copy";
@@ -217,7 +217,7 @@ const zh: L[] = [
 const upgrades = {
   vi: [
     "Standard Work · QCC · Pareto · Q-Point · TPM · Safety Dojo",
-    "Java · Spring Boot · SQL · Kỹ nghệ phần mềm",
+    "Học lập trình phần mềm, website",
     "Lãnh đạo · Đàm phán · Vận hành sự kiện",
     "Java Web · Hibernate · WebSocket · Bảo mật ứng dụng",
     "Khảo sát khách hàng · Kiến trúc giải pháp · Triển khai LAN · Bảo mật đầu cuối",
@@ -230,7 +230,7 @@ const upgrades = {
   ],
   zh: [
     "标准作业 · QCC · 帕累托 · Q-Point · TPM · Safety Dojo",
-    "Java · Spring Boot · SQL · 软件工程",
+    "学习软件与网站开发",
     "领导力 · 谈判 · 活动运营",
     "Java Web · Hibernate · WebSocket · 应用安全",
     "客户调研 · 解决方案架构 · 局域网交付 · 终端安全",
@@ -270,7 +270,7 @@ const localizedTitles: Record<Exclude<Language, "en">, Record<string, string>> =
     video: "Dự án website Marcus Video",
     solutions: "Sản phẩm thực tế",
     electronics: "Dự án website Marcus Electronics",
-    store: "Đồ án tốt nghiệp · Marcus Store",
+    store: "Dự án tốt nghiệp · Marcus Store",
     graduation: "Tốt nghiệp FPT Polytechnic",
     teaching: "Đào tạo công nghệ\nPhát triển phần mềm",
     future: "Định hướng nghề nghiệp\nProcess Digitalization & EdTech",
@@ -296,7 +296,7 @@ const localizedShortTitles: Record<Exclude<Language, "en">, Record<string, strin
     solutions: "Sản phẩm thực tế",
     electronics: "Dự án số",
     workshop: "Cộng đồng",
-    store: "Đồ án tốt nghiệp",
+    store: "Dự án tốt nghiệp",
     graduation: "Tốt nghiệp",
     teaching: "Giảng dạy",
     future: "Định hướng",
@@ -316,7 +316,7 @@ const localizedShortTitles: Record<Exclude<Language, "en">, Record<string, strin
   },
 };
 
-export function getMilestones(language: Language, items = milestones) {
+export function getMilestones(language: Language, items: Milestone[] = milestones) {
   const { projects, cases, toyota, ongoing, t } = portfolio(language);
   const mastery = projects.find((p) => p.id === "mastery")!;
   const response = projects.find((p) => p.id === "response")!;
@@ -393,8 +393,4 @@ export function getMilestones(language: Language, items = milestones) {
     return m;
   });
 }
-export const allExperience = (language: Language) =>
-  getMilestones(
-    language,
-    milestoneCatalog.map((m) => ({ ...m, stage: "transformation" as const })),
-  );
+export const allExperience = (language: Language) => getMilestones(language, milestoneCatalog);

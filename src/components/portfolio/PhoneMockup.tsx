@@ -47,6 +47,12 @@ export function DevicePreview({
   if (!mobileProducts.has(id)) return children;
   const label = t("Điện thoại", "Mobile", "手机");
   const captions: Record<string, string[]> = {
+    store: [
+      "Marcus AI",
+      t("Chốt đơn", "Checkout", "结算"),
+      t("Bản đồ cửa hàng", "Store map", "门店地图"),
+      t("Tìm kiếm", "Search", "搜索"),
+    ],
     response: [
       t("Cổng thông tin", "Citizen portal", "居民门户"),
       t("Báo tình trạng", "Report status", "上报状态"),
@@ -69,7 +75,7 @@ export function DevicePreview({
     ],
   };
   const labels = captions[id] ?? [
-    id === "store" ? t("Tìm kiếm", "Search", "搜索") : t("Trang chủ", "Home", "首页"),
+    t("Trang chủ", "Home", "首页"),
     t("Đăng nhập", "Login", "登录"),
     t("Đăng ký", "Register", "注册"),
   ];
@@ -106,21 +112,32 @@ export function DevicePreview({
             if (Math.abs(dx) > 60) move(dx < 0 ? 1 : -1);
           }}
         >
-          <PhoneMockup id={id} index={index} alt={title + " · " + label + " · " + labels[index]} />
-          <div className="phoneControls">
-            <button
-              aria-label={t("Ảnh trước", "Previous image", "上一张")}
-              onClick={() => move(-1)}
-            >
-              <ChevronLeft />
-            </button>
-            <span aria-live="polite">
-              {index + 1}/{labels.length} · {labels[index]}
-            </span>
-            <button aria-label={t("Ảnh sau", "Next image", "下一张")} onClick={() => move(1)}>
-              <ChevronRight />
-            </button>
+          <div className="phonePair" aria-live="polite">
+            {labels.slice(0, 2).map((_, offset) => {
+              const i = (index + offset) % labels.length;
+              return (
+                <div key={i}>
+                  <PhoneMockup id={id} index={i} alt={title + " · " + label + " · " + labels[i]} />
+                  <span>
+                    {i + 1}/{labels.length} · {labels[i]}
+                  </span>
+                </div>
+              );
+            })}
           </div>
+          {labels.length > 2 && (
+            <div className="phoneControls">
+              <button
+                aria-label={t("Ảnh trước", "Previous image", "上一张")}
+                onClick={() => move(-1)}
+              >
+                <ChevronLeft />
+              </button>
+              <button aria-label={t("Ảnh sau", "Next image", "下一张")} onClick={() => move(1)}>
+                <ChevronRight />
+              </button>
+            </div>
+          )}
           <figcaption>
             {id === "mastery"
               ? title

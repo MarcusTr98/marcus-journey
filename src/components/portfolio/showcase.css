@@ -305,22 +305,6 @@ html:has(.imageViewer[open]) {
   object-fit: contain;
   height: auto;
 }
-.folio .detail .flow {
-  padding: clamp(12px, 3vw, 26px);
-  border-radius: 18px;
-  border: 1px solid var(--edge);
-}
-.folio .detail .nodes button {
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 110px;
-}
-.folio .detail .nodes button[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--hot) 6%, var(--surface));
-}
 @media (prefers-reduced-motion: no-preference) {
   .skillGrid {
     animation: skillPage 0.24s ease-out;
@@ -340,16 +324,6 @@ html:has(.imageViewer[open]) {
   .folio .detail .tile {
     padding: 18px;
   }
-  .folio .detail .nodes {
-    gap: 5%;
-  }
-  .folio .detail .nodes button {
-    font-size: 12px;
-    padding: 9px 3px;
-  }
-  .folio .detail .nodes button:after {
-    width: 19%;
-  }
   .folio .detail h1 {
     font-size: clamp(28px, 8vw, 38px);
     overflow-wrap: anywhere;
@@ -366,30 +340,6 @@ html:has(.imageViewer[open]) {
   }
   .folio .skillGrid h3 {
     min-height: 34px;
-  }
-}
-@media (max-width: 480px) {
-  .folio .detail .nodes {
-    flex-direction: column;
-    gap: 14px;
-  }
-  .folio .detail .nodes button {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    gap: 8px;
-    text-align: left;
-    min-height: 58px;
-    padding: 8px 12px;
-    font-size: 13px;
-  }
-  .folio .detail .nodes :is(img, svg, small) {
-    margin: 0 !important;
-  }
-  .folio .detail .nodes button:not(:last-child)::after {
-    top: 100%;
-    left: 50%;
-    width: 2px;
-    height: 16px;
   }
 }
 .galleryNav img {
@@ -470,13 +420,17 @@ html:has(.imageViewer[open]) {
   color: var(--sub);
 }
 
-.folio #projects .projectRail .cards {
+.folio :is(#projects, #case-studies) .projectRail .cards {
   display: grid;
   grid-template-columns: none;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - 22px) / 2);
   gap: 22px;
   overflow-x: auto;
+  /* Allow for fractional pixels when a snapped card meets the scrollport. */
+  padding: 3px;
+  margin: -3px;
+  scroll-padding-inline: 3px;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -556,7 +510,7 @@ html:has(.imageViewer[open]) {
   }
 }
 @media (max-width: 760px) {
-  .folio #projects .projectRail .cards {
+  .folio :is(#projects, #case-studies) .projectRail .cards {
     grid-auto-columns: 100%;
     gap: 14px;
   }
@@ -596,7 +550,11 @@ html:has(.imageViewer[open]) {
   margin-bottom: 28px;
 }
 .folio .hero .intro {
-  align-self: center;
+  container-type: inline-size;
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
 }
 .folio .hero .ride {
   min-height: 295px;
@@ -607,46 +565,6 @@ html:has(.imageViewer[open]) {
 }
 .folio #case-studies > small {
   color: var(--hot);
-}
-.taskDemo {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin: 0 24px 20px;
-  padding: 20px;
-  border-radius: 14px;
-  background: #211f33;
-  color: white;
-  font-size: 14px;
-}
-.folio .taskDemo small {
-  color: #d2caff;
-  display: block;
-  margin-bottom: 4px;
-}
-.steps {
-  display: flex;
-  gap: 4px;
-  margin-top: 8px;
-}
-.steps i {
-  width: 34px;
-  height: 4px;
-  border-radius: 3px;
-  background: #625d79;
-}
-.steps i[data-done="true"] {
-  background: #ff9358;
-}
-.folio .taskDemo button.cta {
-  background: #ff9358;
-  color: #211f33;
-  min-width: 165px;
-  justify-content: center;
 }
 @media (max-width: 760px) {
   .folio .hero .intro {
@@ -666,7 +584,7 @@ html:has(.imageViewer[open]) {
 }
 
 .railBody,
-.folio #projects .projectRail .cards {
+.folio :is(#projects, #case-studies) .projectRail .cards {
   position: relative;
 }
 .folio .railActions button {
@@ -689,7 +607,7 @@ html:has(.imageViewer[open]) {
   color: var(--surface);
 }
 @media (min-width: 980px) {
-  .folio #projects .projectRail .cards {
+  .folio :is(#projects, #case-studies) .projectRail .cards {
     grid-auto-columns: calc((100% - 44px) / 3);
   }
 }
@@ -973,13 +891,10 @@ html:has(.imageViewer[open]) {
 .folio .projectRail .showcase .productArt {
   flex-shrink: 0;
 }
-.folio #projects .projectRail .cards > .tile:is(:hover, :focus-within) {
-  border-color: #ff762d;
-  box-shadow:
-    inset 0 0 0 1px #ff762d,
-    0 0 15px #ff731744;
-  outline: 2px solid #ff853b;
-  outline-offset: -2px;
+.folio :is(#projects, #case-studies) .projectRail .cards > .tile:is(:hover, :focus-within) {
+  border-color: var(--cool);
+  transform: none;
+  box-shadow: none;
 }
 .folio .railPause {
   position: absolute;
@@ -998,7 +913,7 @@ html:has(.imageViewer[open]) {
 .folio .railPause:hover {
   color: var(--hot);
 }
-.folio #projects .projectRail .railBody {
+.folio :is(#projects, #case-studies) .projectRail .railBody {
   padding-top: 10px;
 }
 .folio .railBody .railPause {
@@ -1151,9 +1066,7 @@ html:has(.imageViewer[open]) {
   left: 13%;
   width: 64%;
 }
-.quiz .displayShell:after {
-  display: none;
-}
+
 .folio .quiz .compact {
   right: 14%;
   rotate: 8deg;
@@ -1180,18 +1093,813 @@ html:has(.imageViewer[open]) {
 .phoneStage[data-product="store"] {
   --studio: #e6a55b77;
 }
-.phoneControls {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+
+.phoneStage {
+  position: relative;
+  padding-inline: clamp(40px, 6vw, 64px);
+}
+.phonePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 4vw, 52px);
+  width: min(100%, 560px);
   font-size: 13px;
   text-align: center;
+}
+.phonePair .phoneFrame {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 15% / 7%;
+  margin-bottom: 20px;
+  border-width: clamp(3px, 0.6vw, 6px);
+}
+.phonePair .phoneFrame:before {
+  height: clamp(12px, 2vw, 21px);
+}
+.phonePair .phoneFrame:after {
+  top: 1%;
+  height: 1%;
+}
+.phoneControls {
+  position: absolute;
+  inset: 46% 1% auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
 }
 .folio .phoneControls button {
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: var(--surface);
-  width: 42px;
-  height: 42px;
+  width: clamp(32px, 7vw, 42px);
+  aspect-ratio: 1;
+  pointer-events: auto;
+  box-shadow: 0 4px 16px #12152822;
+}
+.folio .hero .intro {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(18px, 2.5vw, 38px);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      ellipse at 95% 0%,
+      color-mix(in srgb, var(--cool) 17%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(ellipse at 0% 100%, #ff82341c, transparent 65%), var(--surface);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.folio .hero .intro:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(var(--sub) 1px, transparent 1px) 0 0/16px 16px;
+  mask-image: linear-gradient(60deg, transparent 40%, black);
+  opacity: 0.23;
+  z-index: -1;
+}
+.folio .hero {
+  gap: clamp(14px, 2vw, 28px);
+}
+.heroRoute {
+  position: absolute;
+  right: 0;
+  top: 3%;
+  width: 47%;
+  color: color-mix(in srgb, var(--cool) 65%, transparent);
+  z-index: -1;
+}
+.routeMarker {
+  offset-path: path("M8 69H92C135 69 115 23 161 23H202C237 23 231 74 269 74H320");
+  filter: drop-shadow(0 0 5px #ff853b);
+}
+.folio .origin img {
+  outline: 2px solid var(--hot);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .routeMarker {
+    animation: traceJourney 5s ease-in-out infinite;
+  }
+  .folio .origin img {
+    animation: originPulse 3s ease-out infinite;
+  }
+}
+@keyframes traceJourney {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes originPulse {
+  from {
+    box-shadow: 0 0 0 5px #ff853b55;
+  }
+  to {
+    box-shadow: 0 0 0 17px #ff853b00;
+  }
+}
+@media (max-width: 1000px) {
+  .heroRoute {
+    width: 36%;
+  }
+}
+@media (max-width: 480px) {
+  .folio .hero .intro {
+    padding: 22px 12px;
+  }
+  .heroRoute {
+    width: calc(100% - 205px);
+    top: 23px;
+  }
+  .folio .origin {
+    padding-left: 6px;
+  }
+}
+.production .practice {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.production .practiceTop,
+.production .practiceResult {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.production .practiceTop time {
+  margin-left: auto;
+}
+.folio .taskDemo {
+  --ink: var(--cool);
+  padding: clamp(16px, 2vw, 26px);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--ink) 10%, var(--surface)),
+    var(--surface)
+  );
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, var(--edge));
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.folio .taskDemo[data-scenario="response"] {
+  --ink: var(--ok);
+}
+.folio .taskDemo[data-scenario="sentry"] {
+  --ink: var(--hot);
+}
+.taskDemo > svg,
+.folio .taskDemo small {
+  color: var(--ink);
+}
+.folio .taskDemo small {
+  display: block;
+  margin-bottom: 5px;
+}
+.folio .taskDemo [role="status"] {
+  font-weight: 650;
+  color: var(--ink);
+}
+.folio .taskDemo .cta {
+  margin-left: auto;
+}
+.folio .processTrack {
+  display: flex;
+  list-style: none;
+  flex: 1 0 100%;
+  padding: 0;
+  margin: 8px 0;
+  gap: 22px;
+  counter-reset: stage;
+}
+.folio .processTrack li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.processTrack li {
+  color: var(--sub);
+}
+.processTrack li:before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 32px;
+  width: calc(100% - 10px);
+  height: 2px;
+  background: var(--edge);
+}
+.processTrack li:last-child:before {
+  display: none;
+}
+.processTrack li span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  margin-bottom: 10px;
+}
+.processTrack li[data-done="true"]:before,
+.processTrack li:is([aria-current], [data-done="true"]) span {
+  background: var(--ink);
+  color: var(--surface);
+}
+.processTrack li[aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.processTrack li[aria-current] span {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink) 15%, transparent);
+}
+@media (max-width: 760px) {
+  .folio .taskDemo {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .folio .taskDemo > svg + div {
+    flex: 1;
+  }
+  .folio .processTrack {
+    flex-direction: column;
+  }
+  .folio .processTrack li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .processTrack li span {
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .processTrack li:before {
+    top: 100%;
+    left: 15px;
+    width: 2px;
+    height: 22px;
+  }
+}
+html:not([data-theme="dark"]) .folio .mast {
+  background: #ffffffec;
+}
+html:not([data-theme="dark"]) .folio :is(.hero .intro, .detail, .tile) {
+  box-shadow:
+    0 4px 12px #173e6708,
+    0 1px 2px #173e670d;
+}
+html:not([data-theme="dark"]) .folio .hero .intro {
+  background:
+    radial-gradient(ellipse at 90% 0%, #cde5ff, transparent 65%),
+    linear-gradient(140deg, #fff 52%, #fff1e6);
+}
+html:not([data-theme="dark"]) .folio .heroActions .cta:first-child {
+  background: #c3440a;
+  color: white;
+}
+html:not([data-theme="dark"]) .folio .projectRail .cards > .tile {
+  box-shadow: none;
+}
+.folio .architecture {
+  container-type: inline-size;
+  padding: clamp(12px, 2vw, 26px);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      color-mix(in srgb, var(--cool) 12%, transparent),
+      transparent 68%
+    ),
+    var(--base);
+}
+.folio .architecture h3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 32px;
+  padding: 12px 20px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  color: var(--surface);
+  background: var(--txt);
+  border-radius: 16px;
+  position: relative;
+}
+.architecture h3 svg,
+.architecture dt svg {
+  flex-shrink: 0;
+}
+.architecture h3:after,
+.architecture dl > div:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 16px;
+  width: 1px;
+  background: var(--sub);
+  opacity: 0.42;
+}
+.architecture dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  position: relative;
+}
+.architecture dl:before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: calc(25% - 5px);
+  right: calc(25% - 5px);
+  height: 15px;
+  border: 1px solid var(--sub);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  opacity: 0.42;
+}
+.architecture dl > div {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  padding: 18px 14px;
+  position: relative;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 3px 10px #0d253807;
+}
+.architecture dl > div:before {
+  top: -18px;
+  height: 18px;
+}
+.architecture dl > div:nth-child(-n + 2):before {
+  display: none;
+}
+.architecture dl > div:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.architecture dl > div:last-child:nth-child(odd):before {
+  left: 25%;
+  box-shadow: 50cqw 0 var(--sub);
+}
+.architecture dt,
+.architecture dd,
+.architecture dd span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.architecture dt {
+  font-size: 15px;
+  text-align: center;
+  font-weight: 700;
+  flex-direction: column;
+}
+.architecture dt svg {
+  padding: 10px;
+  box-sizing: content-box;
+  color: var(--cool);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border-radius: 14px;
+}
+.architecture dl > div:nth-child(3n + 2) dt svg {
+  color: var(--ok);
+}
+.architecture dl > div:nth-child(3n) dt svg {
+  color: var(--hot);
+}
+.architecture dd {
+  margin: 0;
+  flex-wrap: wrap;
+}
+.architecture dd span {
+  padding: 5px 9px;
+  background: var(--base);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.architecture dd :is(img, svg) {
+  width: 17px;
+  height: 17px;
+}
+@container (max-width:530px) {
+  .architecture dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .architecture dl:before {
+    display: none;
+  }
+  .folio .architecture h3 {
+    margin-bottom: 16px;
+  }
+  .architecture dl > div:nth-child(2):before {
+    display: block;
+  }
+  .architecture dl > div:last-child:nth-child(odd):before {
+    left: 50%;
+    box-shadow: none;
+  }
+  .architecture dl > div {
+    padding: 14px 8px;
+    gap: 10px;
+  }
+  .architecture dd span {
+    padding: 5px;
+    font-size: 12px;
+  }
+}
+.railHint,
+.railHint > div,
+.railHint .swipeHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.railHint {
+  margin-top: 15px;
+  min-height: 24px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sub);
+}
+.railHint > div {
+  gap: 4px;
+}
+.railHint i {
+  width: 22px;
+  height: 4px;
+  border-radius: 8px;
+  background: var(--edge);
+}
+.railHint i[data-visible="true"] {
+  background: var(--cool);
+}
+.railHint .swipeHint {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .railHint .swipeHint {
+    display: flex;
+  }
+  .railHint i {
+    width: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .railHint i {
+    transition: background 0.3s;
+  }
+  .railHint[data-animate="true"] svg {
+    animation: swipeCue 2.6s ease-in-out 2;
+  }
+  .railHint[data-end="true"] svg {
+    --swipe: 6px;
+  }
+  .railBody:has(.railHint[data-animate="true"]) .railActions button:enabled svg {
+    animation: scrollCue 2.6s ease-in-out 2;
+  }
+  .railActions button:first-child {
+    --shift: -4px;
+  }
+  @keyframes swipeCue {
+    25%,
+    65% {
+      transform: none;
+    }
+    45% {
+      transform: translateX(var(--swipe, -6px)) rotate(-14deg);
+    }
+  }
+  @keyframes scrollCue {
+    25%,
+    65% {
+      transform: none;
+    }
+    45% {
+      transform: translateX(var(--shift, 4px));
+    }
+  }
+}
+@container (max-width:410px) {
+  .folio:lang(en) .heroActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folio:lang(en) .heroActions .cta {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+  .folio:lang(en) .heroActions .cta:first-child {
+    grid-column: 1/-1;
+  }
+}
+
+.mobileStop {
+  display: none;
+}
+@media (max-width: 760px) {
+  .folio .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 4px 18px #0d25380c;
+  }
+  .folio .hero .intro {
+    width: 100%;
+    box-sizing: border-box;
+    padding: clamp(18px, 4.6vw, 28px);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .folio .hero .intro h1 {
+    font-size: clamp(36px, 11.4vw, 60px);
+    letter-spacing: -0.064em;
+    margin: 18px 0 5px;
+  }
+  .folio .hero .intro strong {
+    margin: 0 0 20px;
+    font-size: clamp(17px, 4.6vw, 23px);
+  }
+  .folio .hero .origin {
+    padding: 0 0 0 5px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  .folio .origin img {
+    width: 42px;
+    height: 42px;
+    margin-right: 10px;
+  }
+  .folio .heroRoute {
+    width: clamp(64px, calc(100% - 215px), 46%);
+    top: 14px;
+  }
+  .folio .heroActions {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 7px;
+  }
+  .folio .heroActions .cta {
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 9px 5px;
+    gap: 5px;
+  }
+  .folio .hero .ride {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    aspect-ratio: 1.85;
+    min-height: 160px;
+    justify-self: stretch;
+    border: 0;
+    border-radius: 0;
+    padding: 14px 18px;
+    transform: none;
+  }
+  .folio .hero .ride .drive {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 500/420;
+    inset: auto 0 -8%;
+  }
+  .folio .hero .ride small {
+    background: none;
+    font:
+      650 clamp(13px, 3.5vw, 16px)/1.35 "Inter Variable",
+      sans-serif;
+    letter-spacing: -0.01em;
+    padding: 0;
+    gap: 7px;
+  }
+  .folio .hero .ride:after {
+    background: linear-gradient(#10152cd9, transparent 40%);
+  }
+  .folio .hero .ride > svg:last-child {
+    width: 20px;
+    height: 20px;
+  }
+  .folio main > #projects,
+  .folio main > #about {
+    padding-top: 40px;
+  }
+  .folio #about .stops {
+    display: none;
+  }
+  .folio #about > h2 {
+    margin-bottom: 16px;
+  }
+  .folio .journeyGrid,
+  .folio .chapters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .folio .chapters {
+    position: relative;
+    grid-template-columns: 44px 44px 44px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .folio .chapters:before {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: 22px;
+    right: 22px;
+    height: 3px;
+    background: linear-gradient(to right, var(--cool) var(--progress), var(--edge) var(--progress));
+    border-radius: 4px;
+  }
+  .folio .chapters button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    color: var(--sub);
+  }
+  .folio .chapters .indicator,
+  .folio .chapters .chapterHint {
+    display: none;
+  }
+  .folio .chapters .mobileStop {
+    display: block;
+  }
+  .folio #about .chapters button[aria-pressed="true"] {
+    background: var(--txt);
+    color: var(--surface);
+    border-color: var(--txt);
+  }
+  .folio .chapters button:focus {
+    z-index: 3;
+  }
+  .folio .chapters button:focus .chapterHint {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--txt);
+    color: var(--surface);
+    width: max-content;
+    max-width: min(70vw, 275px);
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: 0 6px 22px #0003;
+    pointer-events: none;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .folio .chapters button:first-child .chapterHint {
+    left: 0;
+    transform: none;
+  }
+  .folio .chapters button:last-of-type .chapterHint {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+  .folio .chapters .chapterHint small {
+    color: inherit;
+    opacity: 0.8;
+    font-size: 11px;
+    margin: 0 0 2px;
+  }
+  .folio .chapters a {
+    grid-column: 1/-1;
+    min-height: 42px;
+    padding: 2px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .folio .pathway {
+    min-width: 0;
+    gap: 12px;
+  }
+  .folio .pathway article {
+    min-width: 0;
+    position: relative;
+  }
+  .folio .pathway .chapter {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .folio .pathway .chapter h3 {
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+  .folio .pathway .chapter p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 9px 0 14px;
+  }
+  .folio .skillsBlock {
+    margin: 36px 0;
+  }
+  .folio .skillsHead {
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+  .folio .skillsHead h2 {
+    font-size: clamp(18px, 5vw, 24px);
+    line-height: 1.16;
+  }
+  .folio .skillsHead .tools {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .folio .skillGrid {
+    margin-top: 0;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folio .skillGrid .tile {
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .folio .skillGrid h3 {
+    font-size: 14px;
+    line-height: 1.2;
+    padding-bottom: 8px;
+    min-height: 24px;
+    border-bottom: 1px solid var(--edge);
+  }
+  .folio .skillGrid ul {
+    margin: 7px 0 0;
+    gap: 2px 8px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .folio .skillGrid li :is(button, span) {
+    font-size: 13px;
+    min-height: 32px;
+    text-align: left;
+  }
+  .folio .skillGrid li :is(img, svg) {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+@media (min-width: 460px) and (max-width: 760px) {
+  .folio .brand {
+    font-size: 16px;
+    gap: 8px;
+  }
+}
+@media (min-width: 570px) and (max-width: 760px) {
+  .folio .skillGrid ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folio .skillGrid li :is(button, span) {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .folio .hero .intro {
+    padding: 16px 12px;
+  }
+  .folio .skillGrid .tile {
+    padding: 10px;
+  }
+  .folio .skillGrid li :is(button, span) {
+    font-size: 12px;
+  }
 }

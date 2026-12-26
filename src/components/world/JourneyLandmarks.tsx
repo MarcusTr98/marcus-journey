@@ -1,21 +1,25 @@
 "use client";
 import { Html } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
-import type * as THREE from "three";
+import * as THREE from "three";
 import { useJourneyStore } from "@/stores/journeyStore";
+import { START_GATE_Z, FINISH_POSITION } from "@/data/journeyPath";
 import {
-  FINISH_POSITION,
-  MINOR_LEARNING_POSITION,
-  VIDEO_LEARNING_POSITION,
-} from "@/data/journeyPath";
-import { graduationCurveProgress, milestoneCurveProgress, routeCurve } from "./Road";
+  minorLearningCurveProgress,
+  videoLearningCurveProgress,
+  LANDMARK_CENTERS,
+  graduationCurveProgress,
+  milestoneCurveProgress,
+  routeCurve,
+} from "./Road";
 import { milestones } from "@/data/milestones";
 
 const fptPosition = routeCurve.getPointAt(
   milestoneCurveProgress[milestones.findIndex(({ id }) => id === "fpt")],
 );
 const graduationPosition = routeCurve.getPointAt(graduationCurveProgress);
+const podium = LANDMARK_CENTERS[milestones.findIndex((m) => m.id === "graduation")];
 const celebrationColors = ["#f46300", "#005eb8", "#00a859", "#bd3e3e", "#ffffff"];
 
 const labels = {
@@ -39,7 +43,7 @@ function StartLine() {
   const language = useJourneyStore((s) => s.language),
     t = labels[language];
   return (
-    <group position={[0, 0.08, 4.7]}>
+    <group position={[0, 0.08, START_GATE_Z]}>
       {Array.from({ length: 10 }, (_, x) =>
         Array.from({ length: 2 }, (_, z) => (
           <mesh key={`${x}-${z}`} position={[-1.25 + x * 0.28, 0, z * 0.28 - 0.14]}>
@@ -133,7 +137,7 @@ function StartCelebration() {
     });
   });
   return (
-    <group visible={active} position={[0, 0, 4.7]}>
+    <group visible={active} position={[0, 0, START_GATE_Z]}>
       <group ref={group}>
         {particles.map((particle, index) => (
           <mesh key={index}>
@@ -151,25 +155,27 @@ function StartCelebration() {
   );
 }
 
-function MinorLearningCheckpoint() {
-  const language = useJourneyStore((state) => state.language);
-  const label = {
-    vi: "CLB IT · WORKSHOP · MINI PROJECTS",
-    en: "IT CLUB · WORKSHOPS · MINI PROJECTS",
-    zh: "IT俱乐部 · 技术工坊 · 小型项目",
-  }[language];
+export function LevelCheckpoint({
+  label,
+  color,
+  offset = 0,
+}: {
+  label: string;
+  color: string;
+  offset?: number;
+}) {
   return (
-    <group position={MINOR_LEARNING_POSITION}>
+    <group>
       <mesh position={[0, 0.09, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.15, 0.055, 8, 40]} />
-        <meshStandardMaterial color="#005eb8" emissive="#005eb8" emissiveIntensity={1.6} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.6} />
       </mesh>
       {[-0.7, 0, 0.7].map((x, index) => (
         <mesh key={x} position={[x, 0.42, 0]} rotation={[0, 0, Math.PI / 4]}>
           <octahedronGeometry args={[0.18]} />
           <meshStandardMaterial
-            color={celebrationColors[index]}
-            emissive={celebrationColors[index]}
+            color={celebrationColors[(index + offset) % celebrationColors.length]}
+            emissive={celebrationColors[(index + offset) % celebrationColors.length]}
             emissiveIntensity={1.4}
           />
         </mesh>
@@ -180,37 +186,23 @@ function MinorLearningCheckpoint() {
     </group>
   );
 }
-
-function VideoLearningCheckpoint() {
-  const language = useJourneyStore((state) => state.language);
-  const label = {
-    vi: "DỰ ÁN WEBSITE MARCUS VIDEO",
-    en: "MARCUS VIDEO WEBSITE PROJECT",
-    zh: "MARCUS VIDEO网站项目",
-  }[language];
+function LearningCheckpoints() {
+  const language = useJourneyStore((s) => s.language);
   return (
-    <group position={VIDEO_LEARNING_POSITION}>
-      <mesh position={[0, 0.09, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[1.15, 0.055, 8, 40]} />
-        <meshStandardMaterial color="#f46300" emissive="#f46300" emissiveIntensity={1.6} />
-      </mesh>
-      {[-0.7, 0, 0.7].map((x, index) => (
-        <mesh key={x} position={[x, 0.42, 0]} rotation={[0, 0, Math.PI / 4]}>
-          <octahedronGeometry args={[0.18]} />
-          <meshStandardMaterial
-            color={celebrationColors[(index + 2) % celebrationColors.length]}
-            emissive={celebrationColors[(index + 2) % celebrationColors.length]}
-            emissiveIntensity={1.4}
-          />
-        </mesh>
-      ))}
-      <Html center sprite position={[0, 1.15, 0]} distanceFactor={7} zIndexRange={[10, 0]}>
-        <div className="world-label">+ LEVEL · {label}</div>
-      </Html>
-    </group>
+    <>
+      <group position={routeCurve.getPointAt(minorLearningCurveProgress)}>
+        <LevelCheckpoint
+          color="#005eb8"
+          offset={1}
+          label={{ vi: "CHỦ NHIỆM CLB IT", en: "IT CLUB CHAIR", zh: "IT俱乐部负责人" }[language]}
+        />
+      </group>
+      <group position={routeCurve.getPointAt(videoLearningCurveProgress)}>
+        <LevelCheckpoint color="#f46300" offset={1} label="MARCUS VIDEO" />
+      </group>
+    </>
   );
 }
-
 function BuntingGate({ position }: { position: { x: number; z: number } }) {
   const colors = ["#f46300", "#005eb8", "#00a859", "#bd3e3e", "#ffffff"];
   return (
@@ -249,10 +241,7 @@ function GraduationMonument() {
     }
   });
   return (
-    <group
-      position={[graduationPosition.x - 4.25, 0.04, graduationPosition.z]}
-      rotation={[0, -0.08, 0]}
-    >
+    <group position={[podium.x, 0.04, podium.z]} rotation={[0, -0.08, 0]}>
       <mesh position={[0, 0.16, 0]} receiveShadow>
         <boxGeometry args={[4.7, 0.3, 3.15]} />
         <meshStandardMaterial color="#8d1723" roughness={0.58} />
@@ -372,21 +361,100 @@ function GraduationCelebration() {
     </group>
   );
 }
+function ChequeredFlag() {
+  const geometry = useMemo(() => {
+    const plane = new THREE.PlaneGeometry(1.5, 1.25, 6, 5).toNonIndexed();
+    const colors: number[] = [];
+    const light = new THREE.Color("#f6f2df"),
+      dark = new THREE.Color("#07141b");
+    for (let row = 0; row < 5; row++)
+      for (let col = 0; col < 6; col++) {
+        const color = (row + col) % 2 ? light : dark;
+        for (let i = 0; i < 6; i++) colors.push(color.r, color.g, color.b);
+      }
+    plane.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    return plane;
+  }, []);
+  return (
+    <mesh position={[2.32, 2.3, 0]} geometry={geometry}>
+      <meshStandardMaterial vertexColors side={THREE.DoubleSide} />
+    </mesh>
+  );
+}
+
 function FinishFlag() {
+  const aspect = useThree(({ size }) => size.width / size.height);
+  const arrived = useJourneyStore((state) => state.vehicleProgress >= 0.985);
+  const span = Math.min(2.6, aspect * 2.4);
+  const bands = useRef<THREE.Group>(null);
+  useFrame(() => {
+    if (!bands.current) return;
+    const fade = THREE.MathUtils.smoothstep(useJourneyStore.getState().vehicleProgress, 0.9, 0.95);
+    bands.current.visible = fade > 0;
+    for (const band of bands.current.children) {
+      if (band instanceof THREE.Mesh) band.material.opacity = fade * 0.9;
+    }
+  });
   return (
     <group position={FINISH_POSITION}>
+      {arrived && (
+        <Html
+          center
+          position={[0, 3.75, -13.85]}
+          zIndexRange={[9, 0]}
+          style={{ pointerEvents: "none" }}
+        >
+          <div className="horizonThanks">THANK YOU</div>
+        </Html>
+      )}
+      <group position={[0, 0, -14]} scale={[span, 2, 1]}>
+        <group ref={bands}>
+          {" "}
+          {["#ff625b", "#ff9e42", "#ffe271", "#65d5ad", "#61c5ff", "#747bed", "#bd8bef"].map(
+            (color, i) => (
+              <mesh key={color}>
+                <ringGeometry args={[4.32 - i * 0.16, 4.48 - i * 0.16, 64, 1, 0, Math.PI]} />
+                <meshBasicMaterial
+                  color={color}
+                  transparent
+                  opacity={0.87}
+                  fog={false}
+                  depthWrite={false}
+                  toneMapped={false}
+                  side={THREE.DoubleSide}
+                />
+              </mesh>
+            ),
+          )}
+        </group>{" "}
+        {[-3.92, 3.92].map((x) => (
+          <group key={x} position={[x, 0.18, 0.12]}>
+            {[-0.72, 0, 0.72].map((dx) => (
+              <mesh key={dx} position={[dx, 0, 0]} scale={dx === 0 ? 1 : 0.74}>
+                <dodecahedronGeometry args={[0.84, 0]} />
+                <meshBasicMaterial color="#fff2db" />
+              </mesh>
+            ))}
+          </group>
+        ))}
+      </group>
       <mesh position={[1.55, 1.65, 0]}>
         <cylinderGeometry args={[0.035, 0.05, 3.3, 10]} />
         <meshStandardMaterial color="#dbe4e2" metalness={0.7} />
       </mesh>
-      {Array.from({ length: 6 }, (_, x) =>
-        Array.from({ length: 5 }, (_, y) => (
-          <mesh key={`${x}-${y}`} position={[1.78 + x * 0.25, 2.8 - y * 0.25, 0]}>
-            <boxGeometry args={[0.25, 0.25, 0.04]} />
-            <meshStandardMaterial color={(x + y) % 2 ? "#f6f2df" : "#07141b"} />
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          <mesh position={[side < 0 ? -21 : 16, -1, -21]} scale={[9, 4, 7]}>
+            <icosahedronGeometry args={[1, 1]} />
+            <meshStandardMaterial flatShading color="#68ac8d" />
           </mesh>
-        )),
-      )}
+          <mesh position={[side < 0 ? -22 : 13, -1, -27]} scale={[8, 5, 6]}>
+            <icosahedronGeometry args={[1, 1]} />
+            <meshStandardMaterial flatShading color="#568896" />
+          </mesh>
+        </group>
+      ))}
+      <ChequeredFlag />
       <mesh position={[0, 0.04, 0]}>
         <boxGeometry args={[3.4, 0.04, 0.6]} />
         <meshStandardMaterial color="#F46300" emissive="#F46300" emissiveIntensity={0.45} />
@@ -401,8 +469,7 @@ export default function JourneyLandmarks() {
       <StartCelebration />
       <BuntingGate position={fptPosition} />
       <BuntingGate position={graduationPosition} />
-      <MinorLearningCheckpoint />
-      <VideoLearningCheckpoint />
+      <LearningCheckpoints />
       <GraduationMonument />
       <GraduationCelebration />
       <FinishFlag />

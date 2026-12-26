@@ -4,8 +4,45 @@ import { useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { RoundedBox } from "@react-three/drei";
 import { useJourneyStore } from "@/stores/journeyStore";
-import { milestones } from "@/data/milestones";
 import VehicleUpgradeEffect from "./VehicleUpgradeEffect";
+function TailLights() {
+  const trails = useRef<THREE.Group>(null);
+  const previous = useRef(new THREE.Vector3());
+  const length = useRef(0);
+  useFrame(({ invalidate }, dt) => {
+    const node = trails.current;
+    if (!node?.parent) return;
+    const pos = node.parent.position;
+    const distance = previous.current.distanceTo(pos);
+    previous.current.copy(pos);
+    const speed = distance > 1.2 ? 0 : distance / Math.max(0.001, dt);
+    length.current = THREE.MathUtils.damp(
+      length.current,
+      THREE.MathUtils.smoothstep(speed, 3, 12),
+      10,
+      dt,
+    );
+    node.visible = length.current > 0.02;
+    node.scale.z = length.current;
+    if (node.visible && speed < 3) invalidate();
+  });
+  return (
+    <group ref={trails} position={[0, 0.69, -1.27]} visible={false}>
+      {[-0.47, 0.47].map((x) => (
+        <mesh key={x} position={[x, 0, -0.77]} rotation={[-Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.005, 0.088, 1.54, 6]} />
+          <meshBasicMaterial
+            color="#ff533a"
+            transparent
+            opacity={0.42}
+            depthWrite={false}
+            blending={THREE.AdditiveBlending}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
+}
 function Wheel({ x, z, upgraded }: { x: number; z: number; upgraded: boolean }) {
   const wheel = useRef<THREE.Group>(null);
   const previous = useRef(new THREE.Vector3());
@@ -21,14 +58,14 @@ function Wheel({ x, z, upgraded }: { x: number; z: number; upgraded: boolean }) 
     previous.current.copy(position.current);
   });
   return (
-    <group ref={wheel} position={[x, 0.38, z]}>
+    <group ref={wheel} position={[x, radius + 0.025, z]}>
       <group rotation={[0, 0, (-Math.sign(x) * Math.PI) / 2]}>
         <mesh position={[0, 0.14, 0]}>
           <boxGeometry args={[radius, 0.02, 0.04]} />
           <meshStandardMaterial color="#50536a" />
         </mesh>
         <mesh castShadow>
-          <cylinderGeometry args={[upgraded ? 0.34 : 0.27, upgraded ? 0.34 : 0.27, 0.24, 16]} />
+          <cylinderGeometry args={[radius, radius, 0.24, 16]} />
           <meshStandardMaterial color="#0a0d0f" roughness={0.88} />
         </mesh>
         <mesh position={[0, 0.125, 0]}>
@@ -120,7 +157,7 @@ function RoofLoad() {
 }
 function Drone() {
   return (
-    <group position={[0, 2.05, -0.05]}>
+    <group position={[-1.5, 2.35, 0.25]}>
       <mesh>
         <sphereGeometry args={[0.16, 14, 10]} />
         <meshStandardMaterial color="#00A859" emissive="#00A859" emissiveIntensity={2} />
@@ -146,10 +183,15 @@ export default function Car({
   ...props
 }: ThreeElements["group"] & { groupRef: RefObject<THREE.Group | null> }) {
   const currentMilestone = useJourneyStore((state) => state.currentMilestone),
-    stage = Math.min(milestones.length, Math.max(1, currentMilestone + 2)),
+    stage = currentMilestone + 2,
     body = stage < 2 ? "#ff6738" : stage < 7 ? "#ff7a3d" : "#ff5c4d";
   return (
     <group ref={groupRef} {...props}>
+      <mesh position={[0, 0.033, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 1.54, 1]}>
+        <circleGeometry args={[1, 24]} />
+        <meshBasicMaterial color="#101528" transparent opacity={0.45} depthWrite={false} />
+      </mesh>
+      <TailLights />
       <VehicleUpgradeEffect>
         <RoundedBox
           args={[1.55, 0.38, 2.48]}
@@ -179,12 +221,7 @@ export default function Car({
         </RoundedBox>
         <mesh position={[0, 1.08, 0.41]} rotation={[Math.PI / 2.8, 0, 0]}>
           <boxGeometry args={[1.04, 0.035, 0.53]} />
-          <meshPhysicalMaterial
-            color="#25556a"
-            metalness={0.45}
-            roughness={0.08}
-            transmission={0.2}
-          />
+          <meshStandardMaterial color="#25556a" metalness={0.45} roughness={0.08} />
         </mesh>
         {[-0.615, 0.615].map((x) => (
           <mesh key={`sideglass-${x}`} position={[x, 1.06, -0.25]} rotation={[0, Math.PI / 2, 0]}>
@@ -255,12 +292,11 @@ export default function Car({
         {stage > 6 && (
           <mesh position={[0, 1.15, 0]}>
             <sphereGeometry args={[1.18, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               color="#005EB8"
               transparent
               opacity={0.16}
               roughness={0.05}
-              transmission={0.45}
               emissive="#005EB8"
               emissiveIntensity={0.75}
             />
@@ -291,15 +327,6 @@ export default function Car({
           </group>
         )}
         {stage > 9 && <Drone />}
-        {stage > 10 && (
-          <>
-            <mesh position={[0, 0.34, 1.22]}>
-              <boxGeometry args={[1.48, 0.06, 0.32]} />
-              <meshStandardMaterial color="#00A859" emissive="#00A859" emissiveIntensity={1.1} />
-            </mesh>
-            <pointLight position={[0, 0.55, 0]} color="#F46300" intensity={1.2} distance={3} />
-          </>
-        )}
       </VehicleUpgradeEffect>
     </group>
   );

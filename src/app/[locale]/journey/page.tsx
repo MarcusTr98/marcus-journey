@@ -1,8 +1,7 @@
-import { socialImage, socialLocales } from "@/data/locales";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JourneyApp from "@/components/journey/JourneyApp";
-import { isLanguage, languages, localeMetadata } from "@/data/locales";
+import { socialImage, socialLocales, isLanguage, languages, localeMetadata } from "@/data/locales";
 
 export function generateStaticParams() {
   return languages.map((locale) => ({ locale }));

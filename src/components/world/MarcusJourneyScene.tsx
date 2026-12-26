@@ -1,6 +1,6 @@
 "use client";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Sparkles, Stars } from "@react-three/drei";
+import { nightWeight, skyAt } from "./daylight";
 import { useRef } from "react";
 import * as THREE from "three";
 import Skyline from "./Skyline";
@@ -13,26 +13,23 @@ import Road, {
 } from "./Road";
 import WorldEnvironment from "./Environment";
 import { useJourneyStore } from "@/stores/journeyStore";
+import { isSmallStation } from "@/data/journeyPath";
 import { milestones } from "@/data/milestones";
 
 const STABLE_CAMERA_OFFSET = new THREE.Vector3(8.4, 7.4, 10.8);
 const STABLE_FOCUS_OFFSET = new THREE.Vector3(0, 0.9, -0.6);
+const FINISH_CAMERA = new THREE.Vector3(5.6, 5.55, 12.6);
+const FINISH_FOCUS = new THREE.Vector3(1.05, 1.85, -3.8);
 const MAX_PROGRESS_PER_SECOND = 0.052;
-const STAGE_SKY = {
-  foundation: new THREE.Color("#ffad83"),
-  transformation: new THREE.Color("#887da8"),
-  present: new THREE.Color("#49869b"),
-  destination: new THREE.Color("#ffcc91"),
-};
-
 export default function MarcusJourneyScene() {
+  const sun = useRef<THREE.DirectionalLight>(null);
   const car = useRef<THREE.Group>(null);
   const focus = useRef(new THREE.Vector3(0, 0, 0));
   const actualProgress = useRef(0);
   const minorLearningTriggered = useRef(false);
   const videoLearningTriggered = useRef(false);
   const { camera, scene, invalidate } = useThree();
-  const scratch = useRef(Array.from({ length: 4 }, () => new THREE.Vector3()));
+  const scratch = useRef(Array.from({ length: 5 }, () => new THREE.Vector3()));
   const slowFrames = useRef(0);
   useFrame(({ viewport, setDpr }, delta) => {
     // Ignore idle periods on the demand-driven canvas.
@@ -113,24 +110,19 @@ export default function MarcusJourneyScene() {
       }
     }
     const p = THREE.MathUtils.clamp(actualProgress.current, 0, 0.998);
+    // A small margin prevents rounding at a pinned stop from undoing the upgrade.
+    if (
+      !drivingForward &&
+      journeyState.requestedMilestone === null &&
+      journeyState.currentMilestone >= 0 &&
+      p < milestoneCurveProgress[journeyState.currentMilestone] - 0.006
+    ) {
+      journeyState.setCurrentMilestone(journeyState.currentMilestone - 1);
+    }
     // Blend the sky along the road, including when returning to a previous chapter.
     if (scene.background instanceof THREE.Color) {
-      const next = milestoneCurveProgress.findIndex((stop) => stop > p);
-      const end = next < 0 ? milestones.length - 1 : next;
-      const start = Math.max(0, end - 1);
-      const blend =
-        start === end
-          ? 0
-          : THREE.MathUtils.smoothstep(
-              p,
-              milestoneCurveProgress[start],
-              milestoneCurveProgress[end],
-            );
-      scene.background.lerpColors(
-        STAGE_SKY[milestones[start].stage],
-        STAGE_SKY[milestones[end].stage],
-        blend,
-      );
+      skyAt(p, scene.background);
+      if (sun.current) sun.current.intensity = 3.15 - nightWeight(p) * 1.85;
       scene.fog?.color.copy(scene.background);
     }
     if (p >= minorLearningCurveProgress && !minorLearningTriggered.current) {
@@ -160,12 +152,27 @@ export default function MarcusJourneyScene() {
       const portrait = THREE.MathUtils.clamp((1 - camera.aspect) * 2, 0, 1);
       camera.fov = THREE.MathUtils.damp(camera.fov, 41 + portrait * 14, 3.5, delta);
       // Frame both the car and the landmark in a narrow viewport.
-      if (portrait && journeyState.currentMilestone >= 0) {
+      if (
+        portrait &&
+        journeyState.currentMilestone >= 0 &&
+        !isSmallStation(milestones[journeyState.currentMilestone].id)
+      ) {
         const i = journeyState.currentMilestone;
         const weight =
           1 - THREE.MathUtils.smoothstep(Math.abs(p - milestoneCurveProgress[i]), 0.002, 0.036);
         stableFocus.x += (i % 2 ? 1 : -1) * portrait * weight * 1.95;
       }
+      // Settle behind the car once the last stop is in the rear-view mirror.
+      const arrival = THREE.MathUtils.smoothstep(
+        p,
+        milestoneCurveProgress[milestones.length - 1] + 0.012,
+        0.994,
+      );
+      target.lerp(scratch.current[4].copy(point).add(FINISH_CAMERA), arrival);
+      stableFocus.lerp(scratch.current[4].copy(point).add(FINISH_FOCUS), arrival);
+      target.x -= portrait * arrival * 2.65;
+      stableFocus.x -= portrait * arrival * 0.46;
+      stableFocus.y -= portrait * arrival * 2.3;
       camera.updateProjectionMatrix();
     }
     camera.position.lerp(target, 1 - Math.exp(-delta * 2.1));
@@ -181,21 +188,11 @@ export default function MarcusJourneyScene() {
   });
   return (
     <>
-      <color attach="background" args={["#ffad83"]} />
-      <fog attach="fog" args={["#f5a68c", 16, 48]} />
+      <color attach="background" args={["#ffb58a"]} />
+      <fog attach="fog" args={["#ffb58a", 16, 48]} />
       <ambientLight intensity={0.72} />
-      <directionalLight position={[8, 14, 6]} color="#ffd0ac" intensity={3.15} />
+      <directionalLight ref={sun} position={[8, 14, 6]} color="#ffd0ac" intensity={3.15} />
       <hemisphereLight args={["#d9efff", "#774563", 0.68]} />
-      <Stars radius={70} depth={38} count={600} factor={2.1} fade speed={0} />
-      <Sparkles
-        position={[0, 8, -108]}
-        scale={[34, 12, 230]}
-        count={60}
-        size={2.25}
-        speed={0}
-        color="#ffffff"
-        opacity={0.58}
-      />
       <Skyline />
       <Road />
       <WorldEnvironment />

@@ -85,7 +85,7 @@ test("career chapters, portrait and archived reports", async ({ page }) => {
   await frame.locator("#step").click();
   await page.goto("/vi/work/mastery");
   await expect(page.locator(".detail")).toContainText("Giáo án thực hành");
-  await expect(page.locator(".flow,.projectLab,.detail .tags")).toHaveCount(0);
+  await expect(page.locator(".projectLab,.architecture")).toHaveCount(0);
   await expect(page.locator("iframe")).toHaveAttribute(
     "src",
     "https://marcustr98.github.io/github-mastery/",
@@ -189,9 +189,11 @@ test("project previews, keyboard and search", async ({ page }) => {
   await expect(page.locator(".quick,.reader,dialog")).toHaveCount(0);
   await expect(page.locator(".detailImage img")).toBeVisible();
   await expect(page.locator(".compare")).toHaveCount(0);
-  await expect(page.locator(".nodes")).toContainText("SQLite");
+  await expect(page.locator(".architecture")).toContainText("SQLite");
   await page.goto("/vi");
   await expect(page.locator(".projectCover")).toHaveCount(4);
+  // Wait for client effects to mount before sending the keyboard shortcut.
+  await page.locator(".railPause").first().waitFor({ state: "attached" });
   await page.keyboard.press("Control+k");
   await panel.getByRole("textbox").fill("giang day cong nghe");
   await page.keyboard.press("Enter");
@@ -202,20 +204,23 @@ test("project previews, keyboard and search", async ({ page }) => {
 test("seven project architectures", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/en");
+  await expect(page.locator("#projects .quiz .displayShell img").first()).toHaveAttribute(
+    "src",
+    "/products/quiz/2-small.webp",
+  );
   await page.locator("#projects a[href$='/work/quiz'] .projectCover").first().click();
   await expect(page).toHaveURL(/work\/quiz$/);
-  await page.locator(".race").click();
-  await page.locator(".demo-quiz").getByText("COUNT(*)", { exact: true }).click();
-  await expect(page.locator(".demo-quiz")).toContainText("Correct");
-  await expect(page.locator(".demo-quiz ol")).toContainText("You");
+  await expect(page.locator(".demo-quiz")).toHaveCount(0);
   await page.goto("/en/work/tasks");
   await expect(page.locator(".compare")).toHaveCount(0);
   await page.setViewportSize({ width: 1024, height: 768 });
   for (const id of ["tasks", "sentry", "response", "store", "quiz", "video", "electronics"]) {
     await page.goto("/en/work/" + id);
-    await expect(page.locator(".nodes button")).toHaveCount(3);
-    await page.locator(".flow .tools button").nth(1).click();
-    await expect(page.locator(".nodes button img,.nodes button svg")).toHaveCount(3);
+    await expect(page.locator(".architecture")).toHaveCount(1);
+    expect(await page.locator(".architecture dt").count()).toBeGreaterThanOrEqual(4);
+    await expect(page.locator(".architecture dd span")).toHaveCount(
+      await page.locator(".detail .tags span").count(),
+    );
     await expect(page.locator(".detail")).toHaveCSS("max-width", "1040px");
     if (id === "store") {
       await expect(page.locator(".detail")).toContainText("Graduation project");
@@ -231,6 +236,16 @@ test("3D direct link skips earlier milestones", async ({ page }) => {
     timeout: 45000,
   });
   await expect(page.locator(".journey-screen-copy,.graduation-message")).toHaveCount(0);
+  const toggle = page.locator(".milestone-panel-more");
+  await expect(page.locator(".stopMeta")).toBeHidden();
+  await expect(page.getByText(/xem case study/i)).toHaveCount(0);
+  await expect(page.locator(".milestone-panel .upgrade")).toBeVisible();
+  await expect(page.locator("#stopStory")).toBeHidden();
+  await toggle.click();
+  await expect(page.locator("#stopStory li").first()).toBeVisible();
+  await expect(page.locator(".stopTeaser")).toBeVisible();
+  await toggle.click();
+  await expect(page.locator(".stopTeaser")).toBeHidden();
 });
 
 test("experience categories and event details", async ({ page }) => {
@@ -309,11 +324,11 @@ test("the selected filter survives browser back, and no WebGL still leaves a rea
 test("graduation category and compact architecture on small screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/vi");
-  await page.getByRole("button", { name: "Đồ án tốt nghiệp", exact: true }).click();
+  await page.getByRole("button", { name: "Dự án tốt nghiệp", exact: true }).click();
   await expect(page.locator("#projects .project")).toHaveCount(1);
   await expect(page.locator("#projects .project")).toContainText("Marcus Store");
   await page.goto("/vi/work/response");
-  await expect(page.locator(".nodes")).toHaveCSS("flex-direction", "column");
+  await expect(page.locator(".architecture dl").first()).toHaveCSS("display", "grid");
   await expect(page.locator(".detailImage img")).toBeVisible();
   await expect(page.locator(".reader,.quick")).toHaveCount(0);
   expect(
@@ -391,7 +406,7 @@ test("reload starts at the top without breaking direct section links", async ({ 
   await expect(page).toHaveURL(/\/vi$/);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(page.locator('a.project[href$="/store"]')).toContainText(
-    "Đồ án tốt nghiệp tiêu biểu tại FPT Polytechnic Hải Phòng",
+    "Dự án tốt nghiệp tiêu biểu tại FPT Polytechnic Hải Phòng",
   );
   await page.goto("/vi/work/store");
   await expect(page.locator(".storeFeatures")).toContainText("Tư vấn bán hàng");
@@ -416,7 +431,13 @@ test("academic projects scroll one card at a time", async ({ page }) => {
     .poll(() =>
       rail
         .locator(".cards")
-        .evaluate((el) => Math.abs(el.scrollLeft - (el.children[1] as HTMLElement).offsetLeft)),
+        .evaluate((el) =>
+          Math.abs(
+            el.scrollLeft -
+              (el.children[1] as HTMLElement).offsetLeft +
+              (el.children[0] as HTMLElement).offsetLeft,
+          ),
+        ),
     )
     .toBeLessThan(2);
   await previous.click();
@@ -485,12 +506,15 @@ test("mobile mockups and migration histories", async ({ page }) => {
   for (const id of ["mastery", "store", "electronics", "video", "quiz", "response"]) {
     await page.goto("/vi/work/" + id);
     await page.locator(".devices button").last().click();
-    const phone = page.locator(".phoneStage img");
+    const phones = page.locator(".phoneStage img");
+    await expect(phones).toHaveCount(2);
+    await expect(phones.last()).toHaveAttribute("src", "/products/mobile/" + id + "-1.webp");
+    const phone = phones.first();
     await expect(phone).toHaveAttribute("src", "/products/mobile/" + id + ".webp");
     await expect
       .poll(() => phone.evaluate((node) => (node as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
-    for (const i of [1, 2]) {
+    for (const i of id === "store" ? [1, 2, 3] : [1, 2]) {
       await page.locator(".phoneControls button").last().click();
       await expect(phone).toHaveAttribute("src", "/products/mobile/" + id + "-" + i + ".webp");
       await expect
@@ -515,4 +539,80 @@ test("hero contact and floating return", async ({ page }) => {
   await expect(page.locator("#contact")).toBeInViewport();
   await page.locator(".backTop").click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+});
+test("production rail follows the product layout", async ({ page }) => {
+  await page.goto("/vi");
+  const rail = page.locator(".projectRail.production");
+  await expect(rail.locator(".practice")).toHaveCount(4);
+  const widths = await page
+    .locator(".featured .cards > :first-child,.production .cards > :first-child")
+    .evaluateAll((items) => items.map((el) => el.getBoundingClientRect().width));
+  expect(Math.abs(widths[0] - widths[1])).toBeLessThan(1);
+  await rail.locator(".railActions button").last().click();
+  await expect(rail.locator(".practice").nth(1)).toBeInViewport({ ratio: 0.5 });
+  await expect
+    .poll(() => rail.locator(".cards").evaluate((el) => el.scrollLeft))
+    .toBeGreaterThan(10);
+});
+test("hero alignment and rail position across viewport sizes", async ({ page }) => {
+  await page.goto("/vi");
+  for (const width of [320, 390, 574, 760, 768, 806, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator(".production .railHint > span").first()).toHaveText(
+      width < 761 ? "1 / 4" : width < 980 ? "1–2 / 4" : "1–3 / 4",
+    );
+    if (width > 760) {
+      const rects = await page
+        .locator(".hero > :is(.intro,.ride)")
+        .evaluateAll((els) =>
+          els.map((el) => [el.getBoundingClientRect().top, el.getBoundingClientRect().height]),
+        );
+      expect(rects[0]).toEqual(rects[1]);
+    } else {
+      for (const selector of [".hero > :is(.intro,.ride)", ".chapters button"]) {
+        const widths = await page
+          .locator(selector)
+          .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+        expect(new Set(widths).size).toBe(1);
+      }
+      await expect(page.locator("#about .stops")).toBeHidden();
+      await expect(page.locator(".chapters .mobileStop")).toHaveCount(3);
+    }
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+      .toBeLessThanOrEqual(width);
+  }
+});
+
+test("mobile chapter hints and last card borders", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/vi");
+  for (const width of [320, 390, 555]) {
+    await page.setViewportSize({ width, height: 812 });
+    const buttons = page.locator(".chapters button");
+    for (let i = 0; i < 3; i++) {
+      await buttons.nth(i).click();
+      await expect(page.locator(".chapterHint:visible")).toHaveCount(1);
+      await expect(buttons.nth(i)).toHaveAttribute("aria-pressed", "true");
+    }
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".chapterHint:visible")).toHaveCount(0);
+    for (const track of await page.locator(".projectRail .cards").all()) {
+      await track.evaluate((e) => e.scrollTo({ left: e.scrollWidth, behavior: "instant" }));
+      await expect
+        .poll(() =>
+          track.evaluate((e) => {
+            const box = e.getBoundingClientRect(),
+              card = e.lastElementChild!.getBoundingClientRect();
+            return Math.min(
+              box.right - card.right,
+              box.bottom - card.bottom,
+              card.left - box.left,
+              card.top - box.top,
+            );
+          }),
+        )
+        .toBeGreaterThan(1);
+    }
+  }
 });

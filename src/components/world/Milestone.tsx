@@ -2,26 +2,16 @@
 
 import { Html, Line } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Milestone as MilestoneType } from "@/types";
+import { isSmallStation } from "@/data/journeyPath";
 import { landmarkMeta, type LandmarkKind } from "@/data/landmarks";
-import { milestoneCurveProgress, routeCurve } from "./Road";
+import { LevelCheckpoint } from "./JourneyLandmarks";
+import { stationFrames } from "./Road";
 
-type LandmarkOffset = [number, number];
 const beamPositions = [-1.15, 0, 1.15];
 const MAP_COLORS = ["#ff4fa3", "#ffd43b", "#64e7ff", "#8b5cf6", "#00c98d", "#ff6b35"];
-const vietnamStar = new THREE.Shape();
-Array.from({ length: 10 }, (_, index) => {
-  const radius = index % 2 === 0 ? 0.26 : 0.105;
-  const angle = Math.PI / 2 + (index * Math.PI) / 5;
-  return new THREE.Vector2(Math.cos(angle) * radius, Math.sin(angle) * radius);
-}).forEach((point, index) => {
-  if (index === 0) vietnamStar.moveTo(point.x, point.y);
-  else vietnamStar.lineTo(point.x, point.y);
-});
-vietnamStar.closePath();
-
 function Block({
   position,
   size,
@@ -299,16 +289,205 @@ function AssemblyLine() {
   );
 }
 
+function Campus() {
+  return (
+    <group>
+      <Block position={[0, 0.16, 0]} size={[5, 0.29, 4.5]} color="#74af79" />
+      <Block position={[0, 0.31, 0.93]} size={[1.42, 0.06, 2.62]} color="#f2d9b5" />
+      <Block position={[0, 0.32, 0.5]} size={[4.9, 0.06, 0.64]} color="#efd9b9" />
+      <Block position={[0, 1.58, -1.1]} size={[4.62, 2.56, 1.75]} color="#fff1d9" />
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          {[1, 2.12].map((y) => (
+            <group key={y}>
+              <Block position={[side * 1.48, y, -0.19]} size={[1.4, 0.69, 0.1]} color="#184962" />
+              <Block position={[side * 1.48, y, -0.12]} size={[0.07, 0.72, 0.07]} color="#b9e8e4" />
+              <Block
+                position={[side * 1.48, y - 0.41, -0.12]}
+                size={[1.61, 0.1, 0.38]}
+                color={side < 0 ? "#009d65" : "#1372cb"}
+              />
+            </group>
+          ))}
+          <Block position={[side * 1.51, 2.88, -1.1]} size={[1.74, 0.15, 1.93]} color="#ed6924" />
+          <Block position={[side * 0.91, 0.97, 1.98]} size={[0.22, 1.4, 0.27]} color="#fff0cf" />
+          <Block position={[side * 1.64, 0.52, 2]} size={[1.32, 0.45, 0.14]} color="#ffd5a3" />
+          <Block position={[side * 1.64, 0.77, 2]} size={[1.34, 0.07, 0.18]} color="#ef7023" />
+          <group position={[side * 1.8, 0.35, 1.25]}>
+            <mesh position={[0, 0.42, 0]}>
+              <cylinderGeometry args={[0.07, 0.1, 0.88, 7]} />
+              <meshStandardMaterial color="#865237" />
+            </mesh>
+            <mesh position={[0, 1.05, 0]}>
+              <dodecahedronGeometry args={[0.52, 0]} />
+              <meshStandardMaterial color="#228866" />
+            </mesh>
+            <mesh position={[0.09, 1.42, 0]}>
+              <dodecahedronGeometry args={[0.37, 0]} />
+              <meshStandardMaterial color="#8ec956" />
+            </mesh>
+          </group>
+          <Block position={[side * 1.09, 0.56, 1.2]} size={[0.32, 0.14, 0.83]} color="#b76836" />
+          {[-0.27, 0.27].map((dz) => (
+            <Block
+              key={dz}
+              position={[side * 1.09, 0.42, 1.2 + dz]}
+              size={[0.22, 0.19, 0.08]}
+              color="#2c4250"
+            />
+          ))}
+        </group>
+      ))}
+      <Block position={[0, 1.77, -0.23]} size={[1.44, 2.98, 0.66]} color="#f37524" />
+      <Block position={[0, 1.02, 0.13]} size={[1.12, 1.42, 0.09]} color="#165973" />
+      <Block position={[0, 1.03, 0.19]} size={[0.065, 1.4, 0.06]} color="#def3ee" />
+      <Block position={[0, 1.77, 0.25]} size={[1.67, 0.13, 0.68]} color="#fff5e8" />
+      <Block position={[0, 2.69, 0.14]} size={[1.78, 1.02, 0.12]} color="#ffffff" glow />
+      <Html center transform position={[0, 2.69, 0.23]} distanceFactor={4.5} zIndexRange={[8, 1]}>
+        <div
+          role="img"
+          aria-label="FPT Polytechnic"
+          style={{
+            width: 130,
+            height: 65,
+            background: "url('/landmarks/fpt-logo.svg') center/contain no-repeat",
+            pointerEvents: "none",
+          }}
+        />
+      </Html>
+      <Block position={[0, 1.67, 1.98]} size={[2.35, 0.23, 0.44]} color="#f26c20" />
+      {["#196eca", "#ff7823", "#00ac71"].map((color, i) => (
+        <Block
+          key={color}
+          position={[(i - 1) * 0.32, 1.7, 2.22]}
+          size={[0.28, 0.14, 0.04]}
+          color={color}
+          glow
+        />
+      ))}
+    </group>
+  );
+}
+
+function StoreSign() {
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 224;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "white";
+    ctx.font = "900 100px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("MARCUS STORE", 512, 117, 945);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    return map;
+  }, []);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return (
+    <mesh position={[0, 2.42, 1.505]}>
+      <planeGeometry args={[2.94, 0.64]} />
+      <meshBasicMaterial map={texture} transparent toneMapped={false} depthWrite={false} />
+    </mesh>
+  );
+}
+function MiniMall() {
+  return (
+    <group>
+      <Block position={[0, 0.18, 0]} size={[5.15, 0.32, 3.96]} color="#586577" />
+      <Block position={[0, 0.35, 0]} size={[5.02, 0.09, 3.8]} color="#e4c8aa" />
+      <Block position={[0, 1.59, -0.26]} size={[4.6, 2.44, 2.65]} color="#273a50" />
+      {[0, 1].map((floor) => (
+        <group key={floor} position={[0, 0.4 + 1.2 * floor, 0]}>
+          <Block position={[0, 1.14, -0.19]} size={[4.86, 0.16, 2.98]} color="#fff1d5" />
+          <Block position={[0, 1.04, 1.25]} size={[4.83, 0.07, 0.1]} color="#ff9954" glow />
+          {[-1, 1].map((side) => (
+            <group key={side}>
+              <Block
+                position={[side * 1.52, 0.53, 1.1]}
+                size={[1.4, 0.92, 0.08]}
+                color={floor ? "#308dab" : "#773744"}
+              />
+              <Block
+                position={[side * 1.52, 0.16, 1.21]}
+                size={[1.36, 0.11, 0.24]}
+                color="#ffe6b6"
+                glow
+              />
+              {[-0.36, 0, 0.36].map((x, i) => (
+                <group key={x} position={[side * 1.52 + x, 0.41, 1.22]}>
+                  <Block position={[0, 0, 0]} size={[0.24, 0.38, 0.07]} color="#121c2c" />
+                  <Block
+                    position={[0, 0.02, 0.05]}
+                    size={[0.19, 0.29, 0.03]}
+                    color={["#5dcfff", "#ff9e4a", "#64efc7"][(floor + i) % 3]}
+                    glow
+                  />
+                </group>
+              ))}
+              <Block
+                position={[side * 2.34, 0.57, -0.25]}
+                size={[0.08, 0.8, 2.35]}
+                color="#32788c"
+              />
+              {[-0.88, -0.23, 0.42].map((z) => (
+                <Block
+                  key={z}
+                  position={[side * 2.4, 0.55, z]}
+                  size={[0.06, 1, 0.065]}
+                  color="#ffdfad"
+                />
+              ))}
+            </group>
+          ))}
+        </group>
+      ))}
+      <Block position={[0, 1.75, 1.19]} size={[1.5, 2.8, 0.36]} color="#a51e3c" />
+      <Block position={[0, 1.01, 1.4]} size={[1.2, 1.27, 0.07]} color="#4baaba" glow />
+      <Block position={[0, 1.01, 1.46]} size={[0.055, 1.28, 0.06]} color="#ffebd4" />
+      <Block position={[0, 1.7, 1.55]} size={[1.97, 0.15, 0.84]} color="#f63b38" />
+      <Block position={[0, 2.42, 1.42]} size={[2.98, 0.68, 0.16]} color="#df2531" glow />
+      <StoreSign />
+      <Block position={[0, 2.91, -0.29]} size={[4.94, 0.19, 2.88]} color="#d52b3e" />
+      <Block position={[0, 3.07, -0.32]} size={[2.32, 0.16, 1.74]} color="#628ca4" />
+      <group position={[0, 3.96, -0.22]}>
+        <RotatingRoofSign kind="phone" />
+      </group>
+      {[-1, 1].map((side) => (
+        <group key={side} position={[side * 2, 0.52, 1.61]}>
+          <Block position={[0, 0, 0]} size={[0.7, 0.31, 0.42]} color="#ffffed" />
+          <Block position={[0, 0.21, 0]} size={[0.65, 0.23, 0.36]} color="#3f9965" />
+        </group>
+      ))}
+    </group>
+  );
+}
+
 function LandmarkStructure({ kind }: { kind: LandmarkKind }) {
   switch (kind) {
     case "factory":
       return (
         <group>
           <AssemblyLine />
-          <Block position={[0, 0.8, 0]} size={[3.6, 1.5, 2.5]} color="#58646a" />
+          <Block position={[0, 0.8, 0]} size={[3.6, 1.5, 2.5]} color="#415270" />
+          <Block position={[0, 1.51, 0]} size={[3.8, 0.14, 2.64]} color="#e7eef5" />
+          <Block position={[1.82, 0.97, 0]} size={[0.05, 0.68, 2.22]} color="#76dbed" glow />
+          <Block position={[1.88, 1.33, 0]} size={[0.26, 0.08, 2.45]} color="#f67a30" />
+          {[-0.75, 0, 0.75].map((z) => (
+            <Block key={z} position={[1.86, 0.84, z]} size={[0.1, 1.23, 0.09]} color="#d2e2ec" />
+          ))}
           {beamPositions.map((x) => (
-            <mesh key={x} position={[x, 1.72, 0]} rotation={[0, 0, Math.PI / 4]}>
-              <boxGeometry args={[1.45, 0.12, 2.65]} />
+            <group key={x} position={[x, 0, 0]}>
+              <Block position={[0, 1.02, 1.26]} size={[0.97, 0.59, 0.07]} color="#80cfe6" glow />
+              <Block position={[0, 1.77, 0]} size={[1.09, 0.43, 2.44]} color="#344462" />
+              <Block position={[0, 1.77, 1.23]} size={[0.94, 0.3, 0.04]} color="#ffce85" glow />
+            </group>
+          ))}
+          <Block position={[0, 0.24, 0]} size={[3.7, 0.18, 2.56]} color="#243650" />
+          {beamPositions.map((x) => (
+            <mesh key={x} position={[x, 2.08, 0]} rotation={[0, 0, 0.18]}>
+              <boxGeometry args={[1.18, 0.12, 2.65]} />
               <meshStandardMaterial color="#F46300" />
             </mesh>
           ))}
@@ -319,6 +498,12 @@ function LandmarkStructure({ kind }: { kind: LandmarkKind }) {
                 <cylinderGeometry args={[0.26, 0.38, 2.2, 10]} />
                 <meshStandardMaterial color="#d5dadd" roughness={0.55} />
               </mesh>
+              {[0.25, 0.76].map((y) => (
+                <mesh key={y} position={[0, y, 0]}>
+                  <cylinderGeometry args={[0.33 - y * 0.05, 0.34 - y * 0.05, 0.22, 10]} />
+                  <meshStandardMaterial color="#e55233" />
+                </mesh>
+              ))}
               <mesh position={[0, 1.18, 0]}>
                 <cylinderGeometry args={[0.3, 0.24, 0.2, 10]} />
                 <meshStandardMaterial color="#F46300" />
@@ -328,94 +513,7 @@ function LandmarkStructure({ kind }: { kind: LandmarkKind }) {
         </group>
       );
     case "campus":
-      return (
-        <group>
-          <Block position={[0, 0.13, 0.25]} size={[4.7, 0.24, 3.2]} color="#5e7f86" />
-          <Block position={[0, 1.15, -0.35]} size={[1.65, 2.25, 1.65]} color="#f4efe5" />
-          <Block position={[-1.55, 0.82, 0.05]} size={[1.55, 1.55, 2.2]} color="#fff8ec" />
-          <Block position={[1.55, 0.82, 0.05]} size={[1.55, 1.55, 2.2]} color="#fff8ec" />
-          <Block position={[0, 2.4, -0.35]} size={[1.95, 0.25, 1.9]} color="#F37021" />
-          {[-1.82, -1.28, -0.28, 0.28, 1.28, 1.82].map((x, index) => (
-            <Block
-              key={x}
-              position={[x, index === 2 || index === 3 ? 1.2 : 0.85, 1.18]}
-              size={[0.34, index === 2 || index === 3 ? 1.25 : 0.62, 0.08]}
-              color={index < 2 ? "#F37021" : index < 4 ? "#00A859" : "#005EB8"}
-              glow
-            />
-          ))}
-          <Block position={[0, 0.24, 1.35]} size={[1.7, 0.15, 0.6]} color="#d9dee0" />
-          <Block position={[0, 0.42, 1.26]} size={[1.4, 0.12, 0.42]} color="#eef2f2" />
-          <group position={[0, 2.85, 0.15]}>
-            <Block position={[0, 0, -0.08]} size={[2.75, 1.12, 0.22]} color="#ffffff" />
-            <Html
-              position={[0, 0, 0.18]}
-              center
-              transform
-              distanceFactor={4.5}
-              zIndexRange={[8, 1]}
-            >
-              <div style={{ width: 132, textAlign: "center", pointerEvents: "none" }}>
-                <div
-                  role="img"
-                  aria-label="FPT"
-                  style={{
-                    width: 132,
-                    height: 55,
-                    background: "url('/landmarks/fpt-logo.svg') center/contain no-repeat",
-                  }}
-                />
-                <strong
-                  style={{
-                    display: "block",
-                    marginTop: 2,
-                    color: "#173c52",
-                    font: "900 11px Arial",
-                    letterSpacing: "0.18em",
-                  }}
-                >
-                  EDUCATION
-                </strong>
-              </div>
-            </Html>
-          </group>
-        </group>
-      );
-    case "stage":
-      return (
-        <group>
-          <Block position={[0, 0.22, 0]} size={[4.5, 0.42, 3.2]} color="#477a68" />
-          {[-1.95, 1.95].map((x) => (
-            <group key={x}>
-              <Block position={[x, 1.55, 0]} size={[0.14, 3.1, 0.14]} color="#b9cbc5" />
-              <pointLight position={[x, 2.65, 1]} color="#4dff9c" intensity={3} distance={6} />
-            </group>
-          ))}
-          <Block position={[0, 3.05, 0]} size={[4.05, 0.18, 0.18]} color="#00A859" glow />
-          <Block position={[0, 1.45, -1.3]} size={[3.45, 2.1, 0.12]} color="#075b3d" glow />
-          {[-2.15, 2.15].map((x) => (
-            <group key={`speaker-${x}`} position={[x, 0.95, 0.9]}>
-              <Block position={[0, 0, 0]} size={[0.62, 1.55, 0.62]} color="#101820" />
-              {[0.35, -0.35].map((y) => (
-                <mesh key={y} position={[0, y, 0.33]} rotation={[Math.PI / 2, 0, 0]}>
-                  <cylinderGeometry args={[0.21, 0.27, 0.08, 16]} />
-                  <meshStandardMaterial color="#252b30" emissive="#000000" emissiveIntensity={0} />
-                </mesh>
-              ))}
-            </group>
-          ))}
-          {[-1.15, 0, 1.15].map((x, index) => (
-            <mesh key={x} position={[x, 2.65, 0.65]} rotation={[Math.PI / 4, 0, 0]}>
-              <coneGeometry args={[0.35, 1.4, 12, 1, true]} />
-              <meshBasicMaterial
-                color={["#ff58a8", "#fff16a", "#64e7ff"][index]}
-                transparent
-                opacity={0.38}
-              />
-            </mesh>
-          ))}
-        </group>
-      );
+      return <Campus />;
     case "lab":
       return (
         <group>
@@ -455,86 +553,117 @@ function LandmarkStructure({ kind }: { kind: LandmarkKind }) {
           <pointLight position={[0, 2.2, 1.2]} color="#ff7ad9" intensity={4} distance={7} />
         </group>
       );
-    case "electronics":
-      return (
-        <group>
-          <Block position={[0, 0.9, 0]} size={[3.8, 1.75, 2.45]} color="#fff5e9" />
-          <Block position={[0, 2, 0]} size={[4.05, 0.35, 2.7]} color="#F46300" glow />
-          {[-1.12, 0, 1.12].map((x) => (
-            <group key={x} position={[x, 0.92, 1.28]}>
-              <Block position={[0, -0.43, 0]} size={[0.9, 0.12, 0.55]} color="#F46300" />
-              <Block position={[0, 0.1, 0]} size={[0.82, 0.75, 0.08]} color="#172b35" glow />
-              <Block position={[0, -0.25, 0.18]} size={[0.95, 0.08, 0.45]} color="#d8dfe1" />
-            </group>
-          ))}
-          <group position={[0, 2.75, 0.1]}>
-            <RotatingRoofSign kind="laptop" />
-          </group>
-          <pointLight position={[0, 2.75, 0.8]} color="#ff9a3d" intensity={3.4} distance={7} />
-          <pointLight position={[0, 1.4, 1.5]} color="#ffb36f" intensity={2.8} distance={6} />
-        </group>
-      );
     case "solutions":
       return (
         <group>
-          <Block position={[0, 0.18, 0]} size={[4.1, 0.32, 2.8]} color="#425d4b" />
-          <Block position={[-0.65, 0.95, -0.15]} size={[2.35, 1.55, 1.8]} color="#657d66" />
-          <Block position={[-0.65, 1.15, 0.8]} size={[1.75, 0.82, 0.08]} color="#e8f0e7" />
-          {[-0.52, 0, 0.52].map((x, i) => (
+          {/* Two glass wings flank the control room. */}
+          <Block position={[0, 0.24, 0]} size={[4.5, 0.28, 2.75]} color="#19324b" />
+          <Block position={[0, 0.44, 0]} size={[4.3, 0.13, 2.6]} color="#dae8ec" />
+          {[-1, 1].map((side) => (
+            <group key={side} position={[side * 1.39, 0, -0.12]}>
+              <Block position={[0, 1.23, 0]} size={[1.32, 1.55, 2.08]} color="#12637b" />
+              <Block position={[0, 2.05, 0]} size={[1.51, 0.16, 2.3]} color="#e5f4fe" />
+              <Block position={[0, 1.92, 1.07]} size={[1.42, 0.055, 0.09]} color="#58f6f1" glow />
+              {[-0.58, 0, 0.58].map((x) => (
+                <Block
+                  key={x}
+                  position={[x, 1.2, 1.06]}
+                  size={[0.064, 1.42, 0.08]}
+                  color="#132b45"
+                />
+              ))}
+              {[-0.62, 0, 0.62].map((z) => (
+                <Block
+                  key={z}
+                  position={[side * 0.675, 1.25, z]}
+                  size={[0.08, 1.42, 0.055]}
+                  color="#17395c"
+                />
+              ))}
+              <Block position={[0, 0.66, 1.12]} size={[1.26, 0.09, 0.1]} color="#ffaf49" glow />
+            </group>
+          ))}
+          <Block position={[0, 1.69, 0]} size={[1.6, 2.8, 2.28]} color="#15304c" />
+          <Block position={[0, 3.12, 0]} size={[1.8, 0.18, 2.48]} color="#e4f0fc" />
+          <Block position={[0, 1, 1.17]} size={[1.04, 1.16, 0.08]} color="#4da8ba" glow />
+          <Block position={[0, 1, 1.23]} size={[0.055, 1.12, 0.06]} color="#163451" />
+          <Block position={[0, 1.61, 1.36]} size={[1.55, 0.11, 0.64]} color="#f6a135" glow />
+          {[0, 1, 2].map((i) => (
             <Block
-              key={x}
-              position={[x - 0.65, 1.1, 0.86]}
-              size={[0.3, 0.22 + i * 0.2, 0.04]}
-              color={["#ffd43b", "#00c98d", "#4ea5ff"][i]}
-              glow
+              key={i}
+              position={[0, 0.34 - i * 0.12, 1.43 + i * 0.22]}
+              size={[1.43, 0.14, 0.27]}
+              color="#b9d5e3"
             />
           ))}
-          <group position={[1.08, 1.02, 0.15]}>
-            <mesh rotation={[0, 0, Math.PI / 4]}>
-              <boxGeometry args={[1.35, 1.35, 0.25]} />
-              <meshStandardMaterial color="#173c52" metalness={0.4} />
-            </mesh>
+          {/* A code sign and three live product displays. */}
+          <group position={[0, 2.34, 1.2]}>
+            {[-1, 1].map((side) => (
+              <Line
+                key={side}
+                points={[
+                  [side * 0.32, 0.3, 0],
+                  [side * 0.57, 0, 0],
+                  [side * 0.32, -0.3, 0],
+                ]}
+                color="#7dffe5"
+                lineWidth={3}
+              />
+            ))}
+            <Line
+              points={[
+                [-0.12, -0.4, 0],
+                [0.12, 0.4, 0],
+              ]}
+              color="#ffbe5b"
+              lineWidth={3}
+            />
           </group>
-          <mesh position={[1.08, 1.02, 0.32]}>
-            <torusGeometry args={[0.42, 0.09, 10, 28]} />
-            <meshStandardMaterial color="#60f0b0" emissive="#00a859" emissiveIntensity={1.4} />
-          </mesh>
-          <Block position={[1.08, 0.98, 0.33]} size={[0.14, 0.5, 0.08]} color="#ffffff" glow />
-          <Block position={[1.22, 1.17, 0.33]} size={[0.36, 0.14, 0.08]} color="#ffffff" glow />
-          <mesh position={[-1.5, 2.2, -0.45]}>
-            <cylinderGeometry args={[0.035, 0.045, 2.8, 8]} />
-            <meshStandardMaterial color="#d9e0d7" metalness={0.65} />
-          </mesh>
-          <Block position={[-0.95, 2.75, -0.43]} size={[1.2, 0.78, 0.08]} color="#DA251D" glow />
-          <mesh position={[-0.95, 2.75, -0.375]}>
-            <shapeGeometry args={[vietnamStar]} />
-            <meshBasicMaterial color="#FFFF00" toneMapped={false} side={2} />
-          </mesh>
-          <pointLight position={[0, 2.2, 1.3]} color="#8affcb" intensity={2.8} distance={6} />
+          <group position={[0, 3.95, 0]} scale={1.35}>
+            <RotatingRoofSign kind="laptop" />
+          </group>
+          {[-1, 1].map((side) => (
+            <group key={side} position={[side * 1.39, 1.29, 1.03]}>
+              <Block position={[0, 0, 0]} size={[1.16, 0.92, 0.08]} color="#102139" />
+              {side < 0 ? (
+                [0, 1, 2].map((i) => (
+                  <group key={i} position={[-0.38, 0.24 - i * 0.24, 0.06]}>
+                    <Block
+                      position={[0, 0, 0]}
+                      size={[0.13, 0.13, 0.04]}
+                      color={["#65eab4", "#ffbe5b", "#91afff"][i]}
+                      glow
+                    />
+                    <Block
+                      position={[0.45, 0, 0]}
+                      size={[0.55, 0.055, 0.04]}
+                      color="#dcf7ff"
+                      glow
+                    />
+                  </group>
+                ))
+              ) : (
+                <>
+                  <mesh position={[0, 0.05, 0.06]}>
+                    <torusGeometry args={[0.2, 0.045, 6, 20, Math.PI]} />
+                    <meshBasicMaterial color="#65eab4" />
+                  </mesh>
+                  <Block
+                    position={[0, -0.1, 0.06]}
+                    size={[0.57, 0.34, 0.07]}
+                    color="#65eab4"
+                    glow
+                  />
+                  <Block position={[0, -0.1, 0.11]} size={[0.07, 0.15, 0.04]} color="#102139" />
+                </>
+              )}
+            </group>
+          ))}
+          <pointLight position={[0, 2, 2]} color="#64efdf" intensity={2.4} distance={4} />
         </group>
       );
     case "commerce":
-      return (
-        <group>
-          <Block position={[0, 1, 0]} size={[3.9, 1.9, 2.5]} color="#f3f1eb" />
-          <Block position={[0, 2.12, 0]} size={[4.15, 0.35, 2.72]} color="#d71920" />
-          <Block position={[0, 1.75, 1.29]} size={[3.4, 0.35, 0.08]} color="#d71920" glow />
-          <group position={[0, 3.35, 0.2]}>
-            <RotatingRoofSign kind="phone" />
-          </group>
-          <pointLight position={[0, 3.2, 1]} color="#ff3040" intensity={3.8} distance={8} />
-          {[-1.15, 0, 1.15].map((x) => (
-            <group key={x} position={[x, 0.92, 1.31]}>
-              <Block position={[0, 0, 0]} size={[0.72, 1.1, 0.08]} color="#ffffff" />
-              <Block position={[0, 0.08, 0.06]} size={[0.42, 0.68, 0.05]} color="#162a34" glow />
-              <mesh position={[0, -0.4, 0.1]}>
-                <circleGeometry args={[0.055, 12]} />
-                <meshStandardMaterial color="#d71920" />
-              </mesh>
-            </group>
-          ))}
-        </group>
-      );
+      return <MiniMall />;
     case "robot":
       return <TeachingRobot />;
     case "smart-factory":
@@ -546,17 +675,22 @@ function LandmarkStructure({ kind }: { kind: LandmarkKind }) {
 
 export default function Milestone({ data, index }: { data: MilestoneType; index: number }) {
   if (data.id === "graduation") return null;
-  const curveProgress = milestoneCurveProgress[index];
-  const roadPoint = routeCurve.getPointAt(curveProgress);
-  const tangent = routeCurve.getTangentAt(curveProgress);
-  const side = index % 2 === 0 ? -1 : 1;
-  const clearance = data.id === "graduation" ? 5.6 : data.id === "store" ? 4.8 : 4.2;
-  const offset: LandmarkOffset = [-tangent.z * clearance * side, tangent.x * clearance * side];
+  const { point: roadPoint, offset } = stationFrames[index];
+  if (isSmallStation(data.id))
+    return (
+      <group position={roadPoint}>
+        <LevelCheckpoint
+          color={data.accent}
+          offset={1}
+          label={data.id === "vhunter" ? "VHUNTER" : "MARCUS ELECTRONICS"}
+        />
+      </group>
+    );
   const meta = landmarkMeta[data.id];
   return (
-    <group position={[roadPoint.x, data.position[1], roadPoint.z]}>
+    <group position={roadPoint}>
       {meta.kind === "campus" && (
-        <group rotation={[0, -Math.atan2(offset[1], offset[0]), 0]}>
+        <group rotation={[0, -Math.atan2(offset.z, offset.x), 0]}>
           <Block position={[2.1, 0.01, 0]} size={[2.45, 0.012, 1.8]} color="#433c52" />
           {[-0.54, -0.18, 0.18, 0.54].map((z) => (
             <Block key={z} position={[1.51, 0.023, z]} size={[0.4, 0.012, 0.17]} color="#fff2bf" />
@@ -570,12 +704,15 @@ export default function Milestone({ data, index }: { data: MilestoneType; index:
           ))}
         </group>
       )}
-      <group position={[offset[0], 0, offset[1]]}>
+      <group
+        position={offset}
+        rotation={[0, data.id === "solutions" ? 0.62 : data.id === "store" ? 0.28 : 0, 0]}
+      >
         <mesh position={[0, 0.1, 0]} receiveShadow>
           <cylinderGeometry args={[2.25, 2.55, 0.2, 8]} />
           <meshStandardMaterial color="#496d73" roughness={0.88} />
         </mesh>
-        {data.id !== "graduation" && <LandmarkStructure kind={meta.kind} />}
+        <LandmarkStructure kind={meta.kind} />
       </group>
     </group>
   );

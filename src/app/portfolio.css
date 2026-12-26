@@ -9,14 +9,14 @@
   padding-bottom: 80px;
 }
 :root {
-  --base: #f6f6f8;
+  --base: #edf3f8;
   --surface: white;
-  --edge: #dedee6;
-  --txt: #19191e;
-  --sub: #565662;
-  --hot: #bc4600;
+  --edge: #d0ddea;
+  --txt: #10253c;
+  --sub: #475d73;
+  --hot: #b64008;
   --ok: #087249;
-  --cool: #225bbb;
+  --cool: #1459bd;
   --red: #bb2639;
   color-scheme: light;
 }
@@ -1492,25 +1492,6 @@ body:has(.folio) {
   }
 }
 
-/* Interactive project samples */
-#projects .demo-quiz ol {
-  grid-column: 1/-1;
-}
-#projects .demo > div {
-  height: 44px;
-}
-.projectLab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin: 24px 0;
-}
-.projectLab .demoSlot {
-  flex: 1 1 290px;
-  min-width: 0;
-}
-
 .practiceTag {
   font-size: 12px;
   font-weight: 600;
@@ -1523,23 +1504,6 @@ body:has(.folio) {
   .practiceTop {
     flex-wrap: wrap;
   }
-}
-.demoSlot {
-  height: 145px;
-}
-.demo {
-  height: 100%;
-  position: relative;
-  border-radius: 15px;
-  overflow: hidden;
-  --accent: var(--cool);
-  background:
-    radial-gradient(color-mix(in srgb, var(--accent) 14%, transparent) 0.75px, transparent 0.9px) 0
-      0/12px 12px,
-    color-mix(in srgb, var(--accent) 6%, var(--surface));
-}
-.demo-quiz {
-  --accent: var(--ok);
 }
 @keyframes demoIn {
   from {
@@ -1609,8 +1573,7 @@ html:has(.explore[open]) {
   animation: demoIn 0.3s;
 }
 .panelBody p,
-.panelBody small,
-.flow {
+.panelBody small {
   margin-top: 16px !important;
 }
 .tools {
@@ -1664,57 +1627,6 @@ html:has(.explore[open]) {
 .folio .commands button:is([aria-current="true"], :hover) {
   background: var(--base);
   color: var(--hot);
-}
-.nodes {
-  display: flex;
-  gap: 8%;
-  margin: 20px 0;
-}
-.folio .nodes button {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-  border: 1px solid var(--edge);
-  border-radius: 14px;
-  padding: 12px 4px;
-}
-.nodes img,
-.nodes svg {
-  display: block;
-  margin: 0 auto 7px;
-  width: 22px;
-  height: 22px;
-}
-.folio .nodes small {
-  justify-content: center;
-  font-size: 10px;
-  margin-top: 5px !important;
-}
-.folio .nodes button[aria-pressed="true"] {
-  border-color: var(--hot);
-}
-.nodes button:not(:last-child):after {
-  content: "";
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  height: 3px;
-  width: 30%;
-  background: var(--edge);
-}
-.nodes.playing button[aria-pressed="true"]:after {
-  background: linear-gradient(90deg, var(--edge), var(--hot), var(--edge)) 0 0/200%;
-  animation: beam 1.2s linear infinite;
-}
-@keyframes beam {
-  from {
-    background-position: 100%;
-  }
-  to {
-    background-position: -100%;
-  }
 }
 .contrast {
   display: grid;
@@ -1865,89 +1777,18 @@ html:has(.explore[open]) {
     animation: none !important;
   }
 }
-.demo-quiz {
-  padding: 10px 14px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px 12px;
-  grid-template-rows: 22px 1fr;
-  align-items: center;
-  font-size: 12px;
-}
-.demo-quiz header,
-.demo-quiz li,
 .practiceTop,
 .practiceResult {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.demo-quiz header {
-  grid-column: 1/-1;
-  font-weight: 700;
-}
-.demo-quiz header svg,
-.demo-quiz li:first-child {
-  color: var(--ok);
-}
-.demo-quiz header span,
-.demo-quiz time,
 .practiceTop time {
   margin-left: auto;
   font:
     11px "JetBrains Mono",
     monospace;
   color: var(--sub);
-}
-.demo-quiz ol {
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 3px;
-}
-.demo-quiz li {
-  height: 26px;
-  padding: 0 7px;
-  border-radius: 7px;
-  background: var(--surface);
-}
-.demo-quiz li:first-child {
-  font-weight: 700;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 40%, transparent);
-}
-.demo-quiz li b {
-  font: 11px monospace;
-}
-.folio .demo-quiz button {
-  min-height: 44px;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid var(--edge);
-  padding: 0 9px;
-}
-.folio .demo-quiz .race {
-  background: var(--ok);
-  color: var(--surface);
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 5px;
-  min-height: 68px;
-  max-width: 80px;
-  font-weight: 600;
-}
-.quizQuestion {
-  grid-column: 1/-1;
-  text-align: center;
-}
-.quizQuestion span {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 8px;
-}
-.folio .quizQuestion button:hover {
-  border-color: var(--ok);
 }
 .folio .practice {
   --tone: var(--cool);
@@ -2032,14 +1873,6 @@ html:has(.explore[open]) {
   color: var(--surface);
 }
 @media (max-width: 420px), (min-width: 761px) and (max-width: 1120px) {
-  .demo-quiz {
-    padding: 8px;
-    column-gap: 6px;
-  }
-  .folio .demo-quiz .race {
-    max-width: 65px;
-    padding: 0 6px;
-  }
   .practiceResult {
     gap: 9px;
   }

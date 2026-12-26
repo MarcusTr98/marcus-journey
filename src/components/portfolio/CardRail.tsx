@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
+import { ChevronLeft, ChevronRight, Hand, Play, Pause } from "lucide-react";
 import { translator } from "@/data/portfolio";
 import type { Language } from "@/types";
 export function CardRail({
@@ -15,7 +15,7 @@ export function CardRail({
   showTitle?: boolean;
   children: ReactNode;
   count: number;
-  kind: "featured" | "academic";
+  kind: "featured" | "academic" | "production";
 }) {
   const t = translator(language);
   const rail = useRef<HTMLDivElement>(null);
@@ -79,16 +79,21 @@ export function CardRail({
         return;
       const next = el.children[range.last >= count - 1 ? 0 : range.first + 1] as
         HTMLElement | undefined;
-      if (next) el.scrollTo({ left: next.offsetLeft, behavior: "smooth" });
+      if (next)
+        el.scrollTo({
+          left: next.offsetLeft - (el.children[0] as HTMLElement).offsetLeft,
+          behavior: "smooth",
+        });
     }, 6000);
     return () => clearInterval(timer);
   }, [count, controls, range, paused, hover, focused, reduce, inView]);
   if (!count) return null;
+  const end = range.last === count - 1;
   const move = (delta: number) => {
     const el = rail.current;
     if (!el) return;
     const next = el.children[range.first + delta] as HTMLElement | undefined;
-    if (next) el.scrollTo({ left: next.offsetLeft });
+    if (next) el.scrollTo({ left: next.offsetLeft - (el.children[0] as HTMLElement).offsetLeft });
   };
   return (
     <div className={"projectRail " + kind} role="region" aria-label={title}>
@@ -149,6 +154,29 @@ export function CardRail({
         <div className="cards" ref={rail}>
           {children}
         </div>
+        {controls && (
+          <div
+            className="railHint"
+            data-end={end}
+            data-animate={inView && !paused && !focused && !hover && !reduce}
+          >
+            <span>
+              {range.first + 1}
+              {range.last > range.first && "–" + (range.last + 1)} / {count}
+            </span>
+            <div aria-hidden>
+              {Array.from({ length: count }, (_, i) => (
+                <i key={i} data-visible={i >= range.first && i <= range.last} />
+              ))}
+            </div>
+            <span className="swipeHint">
+              <Hand aria-hidden size={16} />
+              {end
+                ? t("Vuốt sang phải", "Swipe right", "向右滑动")
+                : t("Vuốt sang trái", "Swipe left", "向左滑动")}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

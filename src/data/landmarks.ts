@@ -1,10 +1,9 @@
 export type LandmarkKind =
   | "factory"
   | "campus"
-  | "stage"
+  | "checkpoint"
   | "lab"
   | "cinema"
-  | "electronics"
   | "solutions"
   | "commerce"
   | "graduation"
@@ -14,11 +13,11 @@ export type LandmarkKind =
 export const landmarkMeta: Record<string, { kind: LandmarkKind; icon: string; image?: string }> = {
   toyota: { kind: "factory", icon: "🏭" },
   fpt: { kind: "campus", icon: "🎓" },
-  vhunter: { kind: "stage", icon: "🎤" },
+  vhunter: { kind: "checkpoint", icon: "🎤" },
   workshop: { kind: "lab", icon: "🧪" },
   video: { kind: "cinema", icon: "🎬" },
-  electronics: { kind: "electronics", icon: "💻" },
-  solutions: { kind: "solutions", icon: "🛡️" },
+  electronics: { kind: "checkpoint", icon: "💻" },
+  solutions: { kind: "solutions", icon: "💻" },
   store: { kind: "commerce", icon: "📱" },
   graduation: { kind: "graduation", icon: "🎓" },
   teaching: { kind: "robot", icon: "🤖" },

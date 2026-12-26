@@ -6,6 +6,7 @@ import { DevicePreview } from "./PhoneMockup";
 import Image from "next/image";
 import { Gallery, repository } from "./Gallery";
 import { Compare } from "./Compare";
+import { CardRail } from "./CardRail";
 import ProjectRail from "./ProjectRail";
 import Skills from "./Skills";
 import ProductionSkills from "./ProductionSkills";
@@ -50,10 +51,10 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import Navigation from "./Navigation";
 import { Indicator, Effects, spotlight, useAppear } from "./Effects";
-import { Drive, Road, follow, reset } from "./Drive";
+import { chapterIcons, Drive, Road, follow, reset } from "./Drive";
 import Dock from "./Dock";
 const Report = dynamic(() => import("./Report"));
-const Preview = dynamic(() => import("./Preview"), { ssr: false });
+
 const Commands = dynamic(() => import("./Commands").then((m) => m.Commands), { ssr: false });
 const Flow = dynamic(() => import("./Flow").then((m) => m.Flow));
 
@@ -224,7 +225,7 @@ export default function Portfolio({
   );
   return (
     <Effects>
-      <div className="folio" id="top" tabIndex={-1}>
+      <div className="folio" lang={language} id="top" tabIndex={-1}>
         {search && (
           <Commands
             language={language}
@@ -364,28 +365,23 @@ export default function Portfolio({
                         project.id === "response") && (
                         <WorkflowDemo id={project.id} language={language} />
                       )}
-                      {project.id !== "mastery" && (
-                        <>
-                          {project.id === "quiz" && (
-                            <div className="projectLab">
-                              <div className="demoSlot">
-                                <Preview language={language} />
-                              </div>
-                            </div>
-                          )}
-                          <h2>{t("Công nghệ", "Technology", "技术栈")}</h2>
-                          <div className="tags">
-                            {project.stack.map((s) => (
-                              <span key={s}>
-                                <TechLogo name={s} />
-                                {s}
-                              </span>
-                            ))}
-                          </div>
-                          <h2>{t("Kiến trúc", "Architecture", "架构")}</h2>
-                          <Flow p={project} language={language} />
-                        </>
-                      )}
+                      <>
+                        <h2>{t("Công nghệ", "Technology", "技术栈")}</h2>
+                        <div className="tags">
+                          {project.stack.map((s) => (
+                            <span key={s}>
+                              <TechLogo name={s} />
+                              {s}
+                            </span>
+                          ))}
+                        </div>
+                        {project.id !== "mastery" && (
+                          <>
+                            <h2>{t("Kiến trúc hệ thống", "System architecture", "系统架构")}</h2>
+                            <Flow p={project} language={language} />
+                          </>
+                        )}
+                      </>
                     </>
                   )}
                   {study?.metric && (
@@ -482,6 +478,30 @@ export default function Portfolio({
             <>
               <section className="hero">
                 <div className="intro">
+                  <svg className="heroRoute" viewBox="0 0 320 100" fill="none" aria-hidden="true">
+                    <path
+                      d="M8 69H92C135 69 115 23 161 23H202C237 23 231 74 269 74H320"
+                      stroke="currentColor"
+                      strokeDasharray="5 6"
+                      strokeWidth="2"
+                    />
+                    {[
+                      [8, 69],
+                      [161, 23],
+                      [269, 74],
+                    ].map(([x, y]) => (
+                      <circle
+                        key={x}
+                        cx={x}
+                        cy={y}
+                        r="5"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        fill="var(--surface)"
+                      />
+                    ))}
+                    <circle className="routeMarker" r="6" fill="var(--hot)" />
+                  </svg>
                   <BlurFade blur="3px">
                     <small className="origin">
                       <Image src="/images/marcus.jpg" width={52} height={52} alt="" />
@@ -565,7 +585,12 @@ export default function Portfolio({
                     {nav[2][1]}
                     <span>.</span>
                   </h2>
-                  <div className="cards">
+                  <CardRail
+                    title={nav[2][1]}
+                    language={language}
+                    count={cases.length}
+                    kind="production"
+                  >
                     {cases.map((c) => {
                       const [Icon, unit] = (
                         {
@@ -613,7 +638,7 @@ export default function Portfolio({
                         </a>
                       );
                     })}
-                  </div>
+                  </CardRail>
                 </section>
                 {!filter && !skill && (
                   <>
@@ -636,23 +661,35 @@ export default function Portfolio({
                 </h2>
                 <Road chapter={chapter} onSelect={select} names={chapters.map((x) => x.name)} />
                 <div className="journeyGrid">
-                  <div className="chapters">
-                    {chapters.map((part, i) => (
-                      <button
-                        key={part.name}
-                        aria-pressed={i === chapter}
-                        onClick={() => {
-                          select(i);
-                        }}
-                      >
-                        {chapter === i && <Indicator id="chapter" />}
-                        <span>0{i + 1}</span>
-                        <div>
-                          <small>{part.date}</small>
-                          {part.name}
-                        </div>
-                      </button>
-                    ))}
+                  <div
+                    className="chapters"
+                    style={{ "--progress": chapter * 50 + "%" } as React.CSSProperties}
+                  >
+                    {chapters.map((part, i) => {
+                      const Icon = chapterIcons[i];
+                      return (
+                        <button
+                          key={part.name}
+                          aria-pressed={i === chapter}
+                          aria-label={part.date + " · " + part.name}
+                          onKeyDown={(e) => {
+                            if (e.key === "Escape") e.currentTarget.blur();
+                          }}
+                          onClick={(e) => {
+                            e.currentTarget.focus({ preventScroll: true });
+                            select(i);
+                          }}
+                        >
+                          {chapter === i && <Indicator id="chapter" />}
+                          <span>0{i + 1}</span>
+                          <Icon className="mobileStop" aria-hidden size={20} />
+                          <div className="chapterHint">
+                            <small>{part.date}</small>
+                            {part.name}
+                          </div>
+                        </button>
+                      );
+                    })}
                     <a
                       href={
                         home +

@@ -1,162 +1,127 @@
-import { useState, useEffect } from "react";
-import { Pause, Play, RotateCcw } from "lucide-react";
 import type { Language } from "@/types";
 import { translator, type portfolio } from "@/data/portfolio";
 import TechLogo from "./TechLogo";
+import { Monitor, Server, Database, Network, ShieldCheck, Blocks } from "lucide-react";
 
 export type Project = ReturnType<typeof portfolio>["projects"][number];
-// Representative paths use indices into the project's published stack.
-const paths: Record<string, number[][]> = {
-  tasks: [
-    [1, 0, 4],
-    [4, 0, 7],
-  ],
-  sentry: [
-    [5, 4, 2],
-    [4, 0, 3],
-  ],
-  response: [
-    [3, 1, 2],
-    [2, 1, 4],
-  ],
-  store: [
-    [2, 1, 3],
-    [2, 1, 6],
-  ],
-  electronics: [
-    [2, 1, 3],
-    [3, 1, 6],
-  ],
-  video: [
-    [2, 1, 3],
-    [3, 4, 2],
-  ],
-  quiz: [
-    [0, 1, 2],
-    [2, 1, 0],
-  ],
-};
+type Layer = [typeof Monitor, string, number[]];
+
 export function Flow({ p, language }: { p: Project; language: Language }) {
   const t = translator(language);
-  const [mode, select] = useState(0),
-    [step, set] = useState(0),
-    [running, play] = useState(false);
-  const flows: Record<string, string[][]> = {
+  const ui = t("Giao diện", "Interface", "界面");
+  const data = t("Lưu trữ dữ liệu", "Data storage", "数据存储");
+  const security = t("Xác thực & phân quyền", "Identity & access", "身份与权限");
+  const live = t("Kết nối thời gian thực", "Live connections", "实时连接");
+  const api = t("Máy chủ ứng dụng", "Application server", "应用服务器");
+  const systems: Record<string, [string, Layer[]]> = {
+    response: [
+      t("Bản đồ web cập nhật theo thời gian thực", "Real-time web mapping", "实时地图系统"),
+      [
+        [Monitor, t("Bản đồ & giao diện web", "Map & web interface", "地图与网页"), [3, 0, 5]],
+        [Server, t("API & kiểm tra dữ liệu", "API & validation", "接口与校验"), [1, 7]],
+        [Database, data, [2]],
+        [Network, t("Cập nhật & thông báo", "Updates & notifications", "更新与通知"), [4, 6]],
+      ],
+    ],
     tasks: [
-      ["Giao việc", "Assign", "分配"],
-      ["Xuất báo cáo", "Export", "导出"],
+      t("Ứng dụng Windows trong mạng nội bộ", "Windows application on a LAN", "局域网桌面应用"),
+      [
+        [Monitor, ui, [1, 2, 5, 6]],
+        [Network, t("Cầu nối giao diện và mã Go", "Desktop bridge to Go", "桌面桥接"), [3]],
+        [Server, t("Xử lý nghiệp vụ", "Business logic", "业务逻辑"), [0]],
+        [Database, data, [4]],
+        [Blocks, t("Báo cáo & tài liệu", "Reports & documents", "报表与文档"), [7, 8]],
+      ],
     ],
     sentry: [
-      ["Nhận diện USB", "Detect USB", "检测 USB"],
-      ["Thông báo", "Notify", "通知"],
-    ],
-    response: [
-      ["Gửi vị trí", "Send location", "发送位置"],
-      ["Cập nhật", "Updates", "更新"],
+      t("Giám sát thiết bị trên Windows", "Windows device monitoring", "Windows 设备监控"),
+      [
+        [Monitor, t("Giao diện & khay hệ thống", "Desktop & system tray", "桌面与托盘"), [2, 3]],
+        [ShieldCheck, t("Chính sách thiết bị", "Device policies", "设备策略"), [0, 1]],
+        [Server, t("Dịch vụ chạy nền", "Background service", "后台服务"), [4]],
+        [Network, t("Sự kiện thiết bị Windows", "Windows device events", "设备事件"), [5]],
+      ],
     ],
     store: [
-      ["Đặt hàng", "Order", "下单"],
-      ["Tư vấn AI", "AI advice", "AI 导购"],
+      t("Nền tảng thương mại điện tử", "Commerce platform", "电商平台"),
+      [
+        [Monitor, t("Giao diện & trạng thái", "Interface & state", "界面与状态"), [2, 4]],
+        [ShieldCheck, security, [7, 8]],
+        [Server, api, [1, 0]],
+        [Database, data, [3]],
+        [Network, live, [5]],
+        [Blocks, t("AI, hình ảnh & bản đồ", "AI, media & maps", "AI、媒体与地图"), [6, 9, 10]],
+      ],
     ],
     electronics: [
-      ["Đặt hàng", "Order", "下单"],
-      ["Thống kê", "Analytics", "统计"],
+      t("Cửa hàng web & quản trị", "Web store & administration", "网店与管理"),
+      [
+        [Monitor, t("Giao diện & biểu đồ", "Interface & charts", "界面与图表"), [2, 6]],
+        [Network, t("Kết nối API & xác thực", "API client & authentication", "接口与认证"), [5, 4]],
+        [Server, api, [1, 0]],
+        [Database, data, [3]],
+      ],
     ],
     video: [
-      ["Gửi yêu cầu", "Request", "请求"],
-      ["Danh sách phim", "List videos", "视频列表"],
+      t("Website video kết xuất trên máy chủ", "Server-rendered video site", "服务器渲染视频网站"),
+      [
+        [Monitor, ui, [2]],
+        [Server, api, [1, 0]],
+        [
+          Database,
+          t("Ánh xạ & lưu trữ dữ liệu", "Persistence & mapping", "数据映射与存储"),
+          [4, 3],
+        ],
+        [Network, live, [5]],
+        [ShieldCheck, t("Băm mật khẩu", "Password hashing", "密码哈希"), [6]],
+        [Blocks, t("Kiểm thử", "Testing", "测试"), [7]],
+      ],
     ],
     quiz: [
-      ["Gửi đáp án", "Submit", "提交"],
-      ["Xem điểm", "Score", "成绩"],
+      t("Ứng dụng web kết nối Firebase", "Firebase-backed web app", "Firebase 网页应用"),
+      [
+        [Monitor, ui, [0]],
+        [
+          Blocks,
+          t("Xử lý bài thi trên trình duyệt", "Quiz logic in the browser", "浏览器答题逻辑"),
+          [1],
+        ],
+        [
+          Database,
+          t("Dữ liệu thi & bảng xếp hạng", "Quiz data & leaderboard", "答题数据与排名"),
+          [2],
+        ],
+        [Server, t("Công cụ đóng gói", "Build tooling", "构建工具"), [3]],
+      ],
     ],
   };
-  const roles =
-    p.id === "response"
-      ? mode === 0
-        ? [
-            t("Chọn vị trí", "Pick location", "选择位置"),
-            t("Nhận yêu cầu", "Receive request", "接收求助"),
-            t("Lưu tin báo", "Save report", "保存报告"),
-          ]
-        : [
-            t("Đọc trạng thái", "Read status", "读取状态"),
-            t("Phát cập nhật", "Publish update", "发布更新"),
-            t("Đồng bộ bản đồ", "Sync map", "同步地图"),
-          ]
-      : [
-          t("Đầu vào", "Input", "输入"),
-          t("Xử lý", "Processing", "处理"),
-          t("Đích đến", "Destination", "目标"),
-        ];
-  useEffect(() => {
-    if (!running) return;
-    const timer = setTimeout(() => {
-      if (step < 2) set(step + 1);
-      else play(false);
-    }, 1200);
-    return () => clearTimeout(timer);
-  }, [running, step]);
+  const system = systems[p.id];
+  if (!system) return null;
+  const [title, layers] = system;
   return (
-    <div className="flow">
-      <div className="tools">
-        {flows[p.id].map((labels, i) => (
-          <button
-            key={i}
-            aria-pressed={mode === i}
-            onClick={() => {
-              select(i);
-              set(0);
-              play(false);
-            }}
-          >
-            {labels[{ vi: 0, en: 1, zh: 2 }[language]]}
-          </button>
+    <section className="architecture">
+      <h3>
+        <Network size={22} aria-hidden />
+        {title}
+      </h3>
+      <dl>
+        {layers.map(([Icon, label, indices]) => (
+          <div key={label}>
+            <dt>
+              <Icon size={20} />
+              {label}
+            </dt>
+            <dd>
+              {indices.map((index) => (
+                <span key={index}>
+                  <TechLogo name={p.stack[index]} />
+                  {p.stack[index]}
+                </span>
+              ))}
+            </dd>
+          </div>
         ))}
-      </div>
-      <div className={"nodes" + (running ? " playing" : "")}>
-        {paths[p.id][mode].map((index, i) => {
-          const name = p.stack[index];
-          return (
-            <button
-              key={i}
-              title={roles[i] + " · " + name}
-              aria-pressed={i === step}
-              onClick={() => {
-                play(false);
-                set(i);
-              }}
-            >
-              <TechLogo name={name} />
-              {name}
-              <small>{roles[i]}</small>
-            </button>
-          );
-        })}
-      </div>
-      <div className="tools">
-        <button
-          onClick={() => {
-            if (step === 2) set(0);
-            play(!running);
-          }}
-        >
-          {running ? <Pause /> : <Play />}
-          {running ? t("Dừng", "Pause", "暂停") : t("Chạy", "Play", "播放")}
-        </button>
-        <button
-          aria-label={t("Chạy lại", "Replay", "重播")}
-          onClick={() => {
-            set(0);
-            play(true);
-          }}
-        >
-          <RotateCcw />
-        </button>
-        <span aria-live="polite">
-          {step + 1}/3 · {roles[step]}
-        </span>
-      </div>
-    </div>
+      </dl>
+    </section>
   );
 }

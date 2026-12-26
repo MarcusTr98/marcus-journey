@@ -1,16 +1,12 @@
 import { create } from "zustand";
 
-import type { JourneyMode, Language } from "@/types";
+import type { Language } from "@/types";
 interface JourneyState {
   currentMilestone: number;
   progress: number;
   vehicleProgress: number;
-  unlockedUpgrades: string[];
   language: Language;
-  soundEnabled: boolean;
-  mode: JourneyMode;
   started: boolean;
-  sceneReady: boolean;
   requestedMilestone: number | null;
   navigationPinned: boolean;
   minorUpgradePulse: number;
@@ -18,10 +14,7 @@ interface JourneyState {
   setVehicleProgress: (v: number) => void;
   setCurrentMilestone: (v: number) => void;
   setLanguage: (v: Language) => void;
-  toggleSound: () => void;
-  setMode: (v: JourneyMode) => void;
   start: () => void;
-  setSceneReady: (v: boolean) => void;
   requestMilestone: (v: number | null) => void;
   setNavigationPinned: (v: boolean) => void;
   triggerMinorUpgrade: () => void;
@@ -31,12 +24,8 @@ export const useJourneyStore = create<JourneyState>()((set) => ({
   currentMilestone: -1,
   progress: 0,
   vehicleProgress: 0,
-  unlockedUpgrades: [],
   language: "vi",
-  soundEnabled: false,
-  mode: "auto",
   started: false,
-  sceneReady: false,
   requestedMilestone: null,
   navigationPinned: false,
   minorUpgradePulse: 0,
@@ -44,10 +33,7 @@ export const useJourneyStore = create<JourneyState>()((set) => ({
   setVehicleProgress: (vehicleProgress) => set({ vehicleProgress }),
   setCurrentMilestone: (currentMilestone) => set({ currentMilestone }),
   setLanguage: (language) => set({ language }),
-  toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
-  setMode: (mode) => set({ mode }),
   start: () => set({ started: true }),
-  setSceneReady: (sceneReady) => set({ sceneReady }),
   requestMilestone: (requestedMilestone) => set({ requestedMilestone }),
   setNavigationPinned: (navigationPinned) => set({ navigationPinned }),
   triggerMinorUpgrade: () => set((state) => ({ minorUpgradePulse: state.minorUpgradePulse + 1 })),
@@ -57,7 +43,7 @@ export const useJourneyStore = create<JourneyState>()((set) => ({
       progress: 0,
       vehicleProgress: 0,
       currentMilestone: -1,
-      unlockedUpgrades: [],
+      minorUpgradePulse: 0,
       requestedMilestone: null,
       navigationPinned: false,
     }),

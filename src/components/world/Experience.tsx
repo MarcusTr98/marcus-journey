@@ -1,7 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { Suspense } from "react";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { useJourneyStore } from "@/stores/journeyStore";
@@ -28,7 +27,6 @@ function ScrollFramePump() {
 }
 
 export default function Experience({ onUnavailable }: { onUnavailable: () => void }) {
-  const setSceneReady = useJourneyStore((state) => state.setSceneReady);
   return (
     <div className="experience" aria-label="Interactive 3D career journey">
       <Suspense fallback={null}>
@@ -41,7 +39,6 @@ export default function Experience({ onUnavailable }: { onUnavailable: () => voi
             gl.domElement.addEventListener("webglcontextlost", onUnavailable, { once: true });
             gl.toneMapping = THREE.NeutralToneMapping;
             gl.toneMappingExposure = 1;
-            setSceneReady(true);
           }}
           fallback={
             <div className="fallback">

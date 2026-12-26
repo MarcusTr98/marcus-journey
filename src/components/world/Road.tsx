@@ -1,7 +1,12 @@
 "use client";
 import * as THREE from "three";
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { MINOR_LEARNING_POSITION, PATH_POINTS, VIDEO_LEARNING_POSITION } from "@/data/journeyPath";
+import {
+  stationClearance,
+  MINOR_LEARNING_POSITION,
+  PATH_POINTS,
+  VIDEO_LEARNING_POSITION,
+} from "@/data/journeyPath";
 import { milestones } from "@/data/milestones";
 export const routePoints = PATH_POINTS.map((point) => new THREE.Vector3(...point));
 export const routeCurve = new THREE.CatmullRomCurve3(routePoints, false, "catmullrom", 0.14);
@@ -34,20 +39,41 @@ export const [minorLearningCurveProgress, videoLearningCurveProgress, ...milesto
 export const graduationCurveProgress =
   milestoneCurveProgress[milestones.findIndex(({ id }) => id === "graduation")];
 
+// Use the same curve tangent for building placement and vegetation clearance.
+export const stationFrames = milestones.map(({ id }, i) => {
+  const t = milestoneCurveProgress[i];
+  const point = routeCurve.getPointAt(t);
+  const tangent = routeCurve.getTangentAt(t);
+  const shift = stationClearance(id) * (i % 2 ? 1 : -1);
+  const offset = new THREE.Vector3(-tangent.z, 0, tangent.x).multiplyScalar(shift);
+  if (id === "graduation") offset.set(-4.25, 0, 0);
+  return { point, offset };
+});
+export const LANDMARK_CENTERS = stationFrames.map(({ point, offset }) => point.clone().add(offset));
+// Extend only the rendered road. Keep driving distances and checkpoints unchanged.
+const horizon = new THREE.CubicBezierCurve3(
+  routeCurve.getPointAt(1),
+  new THREE.Vector3(0, 0, -239),
+  new THREE.Vector3(-15, 0, -238),
+  new THREE.Vector3(-14, 0, -268),
+);
+
 function createRoad() {
   const segments = 240,
     width = 2.6,
     vertices: number[] = [],
     indices: number[] = [];
-  for (let i = 0; i <= segments; i++) {
-    const t = i / segments,
-      p = routeCurve.getPointAt(t),
-      tangent = routeCurve.getTangentAt(t);
+  const extra = 40;
+  for (let i = 0; i <= segments + extra; i++) {
+    const curve = i > segments ? horizon : routeCurve;
+    const t = i > segments ? (i - segments) / extra : i / segments,
+      p = curve.getPointAt(t),
+      tangent = curve.getTangentAt(t);
     const side = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize().multiplyScalar(width / 2);
     const left = p.clone().add(side),
       right = p.clone().sub(side);
     vertices.push(left.x, 0.02, left.z, right.x, 0.02, right.z);
-    if (i < segments) {
+    if (i < segments + extra) {
       const a = i * 2;
       indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
     }
@@ -61,16 +87,32 @@ function createRoad() {
 
 export default function Road() {
   const geometry = useMemo(createRoad, []);
-  const markings = useMemo(
-    () =>
-      Array.from({ length: 55 }, (_, i) => {
-        const t = (i + 0.5) / 56,
-          p = routeCurve.getPointAt(t),
-          tan = routeCurve.getTangentAt(t);
-        return { p, rotation: Math.atan2(tan.x, tan.z) };
-      }),
-    [],
-  );
+  const terrain = useMemo(() => {
+    const plane = new THREE.PlaneGeometry(44, 295, 1, 64);
+    const vertices = plane.getAttribute("position");
+    const meadow = new THREE.Color("#8bbc81"),
+      city = new THREE.Color("#696685");
+    const colors: number[] = [];
+    for (let i = 0; i < vertices.count; i++) {
+      const distance = 128 + vertices.getY(i);
+      const urban =
+        THREE.MathUtils.smoothstep(distance, 0, 60) *
+        (1 - THREE.MathUtils.smoothstep(distance, 178, 218));
+      colors.push(...meadow.clone().lerp(city, urban).toArray());
+    }
+    plane.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    return plane;
+  }, []);
+  const markings = useMemo(() => {
+    function dashes(curve: THREE.Curve<THREE.Vector3>, count: number) {
+      return Array.from({ length: count }, (_, i) => {
+        const t = (i + 0.5) / count;
+        const tangent = curve.getTangentAt(t);
+        return { p: curve.getPointAt(t), rotation: Math.atan2(tangent.x, tangent.z) };
+      });
+    }
+    return [...dashes(routeCurve, 56), ...dashes(horizon, 10)];
+  }, []);
   const stripes = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     const mesh = stripes.current;
@@ -122,9 +164,13 @@ export default function Road() {
           ))}
         </group>
       ))}
-      <mesh position={[0, -0.12, -108]} receiveShadow>
-        <boxGeometry args={[36, 0.24, 255]} />
-        <meshStandardMaterial color="#695573" roughness={0.98} />
+      <mesh
+        geometry={terrain}
+        position={[0, 0, -128]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        receiveShadow
+      >
+        <meshStandardMaterial vertexColors roughness={0.98} />
       </mesh>
     </group>
   );

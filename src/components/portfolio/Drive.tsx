@@ -13,6 +13,8 @@ export function reset(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.removeProperty("--dx");
   e.currentTarget.style.removeProperty("--dy");
 }
+export const chapterIcons = [Factory, GraduationCap, CodeXml];
+
 export function Road({
   chapter,
   onSelect,
@@ -30,7 +32,7 @@ export function Road({
           <CarFront size={22} />
         </span>
       </div>
-      {[Factory, GraduationCap, CodeXml].map((Icon, i) => (
+      {chapterIcons.map((Icon, i) => (
         <button
           key={i}
           aria-current={chapter === i ? "step" : undefined}

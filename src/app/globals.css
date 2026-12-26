@@ -71,28 +71,11 @@ select:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
 }
-.final-cta h2,
 .quick-profile h2 {
   font: 700 clamp(56px, 8vw, 112px)/0.88 var(--font-display);
   letter-spacing: -0.075em;
   margin: 35px 0;
   color: #102b35;
-}
-.final-cta h2 i {
-  font-style: normal;
-  color: var(--orange);
-}
-.final-cta a,
-.final-cta button {
-  border: 1px solid #bdcbc5;
-  background: #fff;
-  min-width: 230px;
-  padding: 18px 24px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 0.15em;
-  text-decoration: none;
 }
 .progress-ui {
   position: fixed;
@@ -114,33 +97,13 @@ select:focus-visible {
   left: 0;
   top: 0;
   width: 100%;
+  height: var(--distance);
   transition: height 180ms ease-out;
   background: var(--orange);
 }
 .progress-ui small,
 .progress-ui strong {
   display: block;
-}
-.stage-context {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 15px;
-  color: var(--accent);
-  font-size: 8px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.stage-context span {
-  color: #91a4aa;
-}
-.chapter-title {
-  display: block;
-  margin-bottom: 7px;
-  color: #91a4aa;
-  font-size: 8px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 .milestone-cta {
   display: inline-flex;
@@ -307,11 +270,6 @@ select:focus-visible {
     transform: translateY(0) scale(1);
   }
 }
-.milestone-panel .panel-index {
-  float: right;
-  font: 600 10px var(--font-display);
-  color: var(--accent);
-}
 .milestone-panel h2 {
   font: 650 30px/1.05 var(--font-display);
   letter-spacing: -0.04em;
@@ -367,44 +325,6 @@ select:focus-visible {
   position: relative;
   z-index: 1;
   pointer-events: none;
-}
-.final-cta {
-  position: relative;
-  z-index: 5;
-  min-height: 100vh;
-  padding: 20vh 7vw;
-  background: #fff;
-  color: #102b35;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  transition:
-    opacity 700ms ease,
-    visibility 700ms ease;
-}
-.final-cta.is-waiting {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-.final-cta h2 {
-  font-size: clamp(52px, 7vw, 105px);
-  line-height: 0.9;
-}
-.final-cta p {
-  font: 400 18px/1.7 var(--font-display);
-  color: #405a62;
-}
-.final-cta > div {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 25px;
-}
-.final-cta button {
-  color: #173c52;
-  border-color: #b9cbc3;
-  background: #fff;
 }
 .journey-screen-intro {
   position: relative;
@@ -471,14 +391,6 @@ select:focus-visible {
 }
 .journey-motion-hint button:hover {
   background: #14633f;
-}
-.journey-motion-hint .journey-unavailable {
-  max-width: 280px;
-  margin: 0;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 12px;
 }
 .journey-start-anchor {
   position: relative;
@@ -602,9 +514,6 @@ select:focus-visible {
   .quick-profile header {
     padding-top: 30px;
   }
-  .final-cta {
-    padding: 15vh 28px;
-  }
 }
 @media (max-width: 540px) {
   .milestone-panel {
@@ -620,10 +529,6 @@ select:focus-visible {
   .milestone-panel.is-left {
     right: 8px;
   }
-  .milestone-panel .stage-context {
-    margin-bottom: 8px;
-  }
-  .milestone-panel .chapter-title,
   .milestone-panel .kicker {
     font-size: 7px;
   }
@@ -646,13 +551,6 @@ select:focus-visible {
     left: 8px;
     transform: scale(0.86);
     transform-origin: left center;
-  }
-  .final-cta > div {
-    flex-direction: column;
-  }
-  .final-cta a,
-  .final-cta button {
-    text-align: left;
   }
   .profile-intro {
     padding: 45px 0;
@@ -755,48 +653,6 @@ select:focus-visible {
 }
 
 /* The landing page uses the full canvas for both the introduction and evidence. */
-.site-footer {
-  position: relative;
-  z-index: 5;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px 24px;
-  align-items: center;
-  padding: 34px 7vw;
-  background: #fff;
-  color: #405a62;
-}
-.footer-brand {
-  color: #102b35;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-}
-.footer-brand span {
-  color: var(--orange);
-}
-.site-footer p {
-  margin: 0;
-  font-size: 13px;
-}
-.site-footer nav {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  padding: 16px 0;
-  border-top: 1px solid #e0e8e4;
-  border-bottom: 1px solid #e0e8e4;
-}
-.site-footer nav a {
-  color: #315562;
-  font-size: 13px;
-}
-.site-footer small {
-  justify-self: end;
-  color: #52666d;
-}
 
 /* Keep the career cards compact until visitors ask for the full story. */
 .milestone-panel {
@@ -848,13 +704,6 @@ select:focus-visible {
   font-size: 13px;
   font-weight: 750;
 }
-.milestone-summary {
-  display: -webkit-box;
-  overflow: hidden;
-  margin: 10px 0;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
 .milestone-panel-details[hidden] {
   display: none;
 }
@@ -887,19 +736,6 @@ select:focus-visible {
   bottom: 24px;
   box-shadow: 0 8px 26px rgba(23, 33, 43, 0.18);
 }
-.journey-back-top {
-  position: fixed;
-  z-index: 14;
-  right: 24px;
-  bottom: 24px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid #a8cfb6;
-  border-radius: 999px;
-  background: #f2f8f4;
-  color: #187547;
-  font-weight: 750;
-}
 @media (max-width: 850px) {
   .journey-screen-intro {
     padding: 118px 6vw 22px;
@@ -911,9 +747,7 @@ select:focus-visible {
   .milestone-panel-details:not([hidden]) {
     max-height: max(90px, calc(54svh - 190px));
   }
-  .milestone-panel .milestone-summary {
-    display: -webkit-box;
-  }
+
   .milestone-panel-details ul {
     display: block;
   }
@@ -933,22 +767,6 @@ select:focus-visible {
   .milestone-reopen {
     right: 16px;
     bottom: 16px;
-  }
-  .journey-back-top {
-    right: 16px;
-    bottom: 16px;
-  }
-}
-@media (max-width: 540px) {
-  .site-footer {
-    grid-template-columns: 1fr;
-    padding: 28px 20px;
-  }
-  .site-footer nav {
-    grid-column: auto;
-  }
-  .site-footer small {
-    justify-self: start;
   }
 }
 
@@ -986,10 +804,6 @@ select:focus-visible {
 .milestone-panel li {
   border-color: var(--line);
 }
-.stage-context span,
-.chapter-title {
-  color: #596674;
-}
 .upgrade {
   color: #596674;
   border-color: var(--line);
@@ -1001,44 +815,6 @@ select:focus-visible {
 .milestone-cta {
   color: var(--blue);
 }
-.site-footer {
-  grid-template-columns: 1fr auto;
-  gap: 16px 30px;
-  padding: 42px clamp(24px, 7vw, 100px);
-  color: #35424d;
-}
-.footer-brand {
-  font-size: 18px;
-}
-.site-footer p {
-  color: #35424d;
-  font-size: 15px;
-}
-.site-footer nav {
-  align-items: center;
-  gap: 14px 28px;
-  padding: 20px 0;
-}
-.site-footer nav a {
-  color: var(--blue);
-  font-size: 15px;
-  font-weight: 650;
-}
-.site-footer .footer-contact {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  padding: 0 17px;
-  border: 1px solid var(--orange);
-  border-radius: 8px;
-  background: #fff4ed;
-  color: #873408;
-  text-decoration: none;
-}
-.site-footer small {
-  color: #596674;
-  font-size: 13px;
-}
 .journey-shell a,
 .journey-shell button,
 .journey-shell select {
@@ -1047,69 +823,8 @@ select:focus-visible {
     background-color 160ms ease,
     border-color 160ms ease;
 }
-@media (max-width: 760px) {
-  .site-footer {
-    grid-template-columns: 1fr;
-    padding: 32px 20px;
-  }
-  .site-footer nav {
-    grid-column: auto;
-  }
-  .site-footer small {
-    justify-self: start;
-  }
-}
 
 /* Keep the introduction focused on Marcus and make contact details easy to scan. */
-.site-footer {
-  grid-template-columns: 1fr auto auto auto;
-  gap: 18px 28px;
-  align-items: center;
-  padding-block: 24px;
-  border-top-color: var(--green);
-}
-.site-footer .footer-brand {
-  font-size: 17px;
-}
-.site-footer .footer-tagline {
-  margin: 0;
-  font-size: 14px;
-}
-.site-footer .footer-contact {
-  min-height: 42px;
-  border-color: #a8cfb6;
-  background: #f2f8f4;
-  color: var(--green);
-  font-size: 14px;
-  font-weight: 700;
-}
-@media (max-width: 760px) {
-  .site-footer {
-    grid-template-columns: 1fr auto;
-  }
-  .site-footer .footer-tagline {
-    grid-column: 1;
-  }
-  .site-footer .footer-contact {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .site-footer small {
-    grid-column: 1 / -1;
-  }
-}
-@media (max-width: 540px) {
-  .site-footer {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .site-footer .footer-tagline,
-  .site-footer .footer-contact,
-  .site-footer small {
-    grid-column: 1;
-    grid-row: auto;
-  }
-}
 
 /* Final layout refinements for the hero, driving guide and experience modal. */
 .journey-screen-intro {
@@ -1305,62 +1020,346 @@ select:focus-visible {
 .journey-shell .finishCard {
   position: fixed;
   z-index: 12;
-  right: 5vw;
-  top: 50%;
-  transform: translateY(-50%);
-  background: #171829ea;
-  color: white;
-  padding: clamp(22px, 3vw, 38px);
-  border: 1px solid #fff4;
-  border-radius: 24px;
-  width: min(420px, 42vw);
-  box-shadow: 0 20px 80px #211a4040;
-  backdrop-filter: blur(16px);
-  max-height: calc(100dvh - 130px);
-  overflow: auto;
+  left: 50%;
+  bottom: calc(4vh + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(850px, 94vw);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  background: #fffbf1;
+  color: #19243c;
+  border-radius: 20px;
+  box-shadow: 0 12px 36px #22132640;
+}
+.finishCard header,
+.finishLinks,
+.finishStamp,
+.finishLinks :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.finishCard header {
+  gap: 12px;
+  flex-shrink: 0;
+}
+.finishStamp {
+  width: 46px;
+  height: 46px;
+  background: #ffe1c3;
+  color: #b64318;
+  border-radius: 50%;
+  transform: rotate(-10deg);
 }
 .finishCard small {
-  letter-spacing: 0.13em;
-  color: #ffad76;
-  font-weight: 700;
+  font:
+    700 10px/1.4 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  color: #88502a;
 }
 .finishCard h2 {
-  font-size: clamp(26px, 3.2vw, 43px);
-  line-height: 1.13;
+  font:
+    800 21px/1.25 "Inter Variable",
+    sans-serif;
   letter-spacing: -0.045em;
-  margin: 16px 0 24px;
+  margin: 2px 0 0;
 }
-.finishCard > div {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+.finishLinks {
+  flex: 1;
+  border-left: 2px dashed #ded4bf;
+  padding-left: 18px;
+  gap: 5px;
 }
-.journey-shell .finishCard :is(a, button) {
-  display: flex;
+.finishLinks :is(a, button) {
   gap: 6px;
-  justify-content: center;
-  align-items: center;
-  background: #fff1;
-  border: 1px solid #fff3;
-  border-radius: 12px;
-  font-size: 14px;
-  color: white;
-  padding: 12px 5px;
+  padding: 10px;
+  min-height: 46px;
+  color: inherit;
+  font:
+    650 13px/1.2 "Inter Variable",
+    sans-serif;
+  border: none;
   text-decoration: none;
-  font-weight: 600;
+  border-radius: 12px;
+  background: transparent;
+  flex: auto;
 }
-.journey-shell .finishCard .finishPrimary {
-  background: #ff9557;
-  color: #191927;
+.finishLinks svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
-.journey-shell .finishCard :is(a, button):hover {
-  border-color: #ff9557;
+.finishLinks .finishPrimary {
+  background: #182841;
+  color: #fff;
+}
+.finishLinks :is(a, button):is(:hover, :focus-visible) {
+  background: #ffd5a4;
+  color: #241b15;
+}
+@media (max-width: 880px) {
+  .journey-shell .finishCard {
+    max-width: 440px;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+  .finishCard header {
+    justify-content: flex-start;
+    align-self: stretch;
+  }
+  .finishLinks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    border: 0;
+    border-top: 2px dashed #ded4bf;
+    padding: 10px 0 0;
+  }
+  .finishLinks :is(a, button) {
+    padding: 8px 2px;
+    font-size: 12px;
+    flex-direction: column;
+    height: 100%;
+  }
+}
+@media (max-height: 520px) {
+  .journey-shell .finishCard {
+    bottom: 6px;
+    max-width: 600px;
+    gap: 4px;
+    padding: 7px;
+  }
+  .finishCard header {
+    display: none;
+  }
+  .finishLinks {
+    border: 0;
+    padding: 0;
+    width: 100%;
+  }
+  .finishLinks :is(a, button) {
+    flex-direction: row;
+    padding: 6px 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .finishCard {
+    animation: ticketArrival 0.55s ease-out both;
+  }
+  @keyframes ticketArrival {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+.horizonThanks {
+  white-space: nowrap;
+  font:
+    900 min(4.5vw, 7vh)/1 "Inter Variable",
+    sans-serif;
+  letter-spacing: 0.045em;
+  color: #fff6d5;
+  text-shadow:
+    0 2px #a45145,
+    0 4px #632d56,
+    0 7px 14px #54264866;
+  pointer-events: none;
 }
 @media (max-width: 700px) {
-  .journey-shell .finishCard {
-    top: auto;
-    bottom: calc(18px + env(safe-area-inset-bottom));
-    transform: none;
-    width: 90vw;
+  .horizonThanks {
+    font-size: min(7vw, 6vh);
+  }
+}
+.journey-shell .milestone-panel {
+  padding: 20px 22px;
+  border-radius: 20px;
+}
+.milestone-panel .stopMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 42px;
+  font:
+    600 12px/1.35 "Inter Variable",
+    sans-serif;
+  color: #536475;
+}
+.stopMeta span {
+  background: #e7f0fc;
+  color: #164e92;
+  border-radius: 8px;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+.journey-shell .milestone-panel h2 {
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 1.14;
+  margin: 12px 0 6px;
+  letter-spacing: -0.035em;
+}
+.journey-shell .milestone-panel .stopTeaser {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+}
+.journey-shell .milestone-panel-actions {
+  top: 10px;
+  right: 11px;
+}
+.journey-shell .milestone-panel-close {
+  border: none;
+  background: #edf1f6;
+  color: #314659;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+.journey-shell .milestone-panel h2 {
+  margin: 0;
+  padding-right: 38px;
+  flex: none;
+}
+.journey-shell .milestone-panel-more {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+  min-height: 44px;
+  gap: 8px;
+  border: none;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.milestone-panel-more:after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid #265991;
+  border-width: 0 2px 2px 0;
+  transform: rotate(225deg);
+  margin: 5px 6px 0 0;
+}
+.milestone-panel-more[aria-expanded="true"]:after {
+  transform: rotate(45deg);
+  margin-top: -4px;
+}
+#stopStory .stopMeta {
+  margin: 12px 0 8px;
+  padding: 0;
+}
+.journey-shell .milestone-panel-details :is(p, li) {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (max-width: 850px) {
+  .journey-shell .milestone-panel {
+    padding: 14px 17px 9px;
+  }
+}
+.journey-shell .milestone-panel .upgrade {
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 1.4;
+  margin-top: 10px;
+  background: #f0f5fc;
+  color: #475e77;
+}
+.journey-shell .milestone-panel .upgrade b {
+  margin-top: 2px;
+  color: #193456;
+}
+#stopStory[hidden] {
+  display: none;
+}
+#stopStory ul {
+  display: block;
+  margin: 8px 0;
+}
+.journey-shell #stopStory li {
+  padding: 4px 0;
+  font-size: 13px;
+}
+.horizonThanks {
+  transform: perspective(420px) rotateY(-16deg) rotate(-5deg);
+}
+.arrivalSparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  overflow: hidden;
+}
+.arrivalSparkles span {
+  position: absolute;
+  left: 18%;
+  top: 32%;
+  color: #ffd278;
+  --delay: 0.25s;
+}
+.arrivalSparkles span:nth-child(2) {
+  left: 81%;
+  top: 24%;
+  color: #78ffef;
+  --delay: 0.62s;
+}
+.arrivalSparkles span:last-child {
+  left: 30%;
+  top: 16%;
+  color: #ff9fb4;
+  --delay: 1s;
+}
+.arrivalSparkles i {
+  position: absolute;
+  width: 3px;
+  height: 12px;
+  background: currentColor;
+  border-radius: 4px;
+  opacity: 0;
+  animation: arrivalBurst 1.2s ease-out var(--delay);
+}
+@keyframes arrivalBurst {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.35);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(clamp(-88px, -12vw, -40px)) scale(0.45);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrivalSparkles {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .arrivalSparkles span:last-child {
+    display: none;
+  }
+  .journey-shell .milestone-panel .stopTeaser {
+    font-size: 13px;
   }
 }

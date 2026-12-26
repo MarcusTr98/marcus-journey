@@ -34,34 +34,72 @@
     padding-inline: 16px;
   }
 
-  .progress-ui {
-    top: calc(116px + env(safe-area-inset-top));
-    left: 12px;
-    gap: 8px;
-    padding: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.88);
-    color: #173c52;
-    backdrop-filter: blur(8px);
+  .journey-shell .progress-ui {
+    top: calc(12px + env(safe-area-inset-top));
+    left: auto;
+    right: 10px;
+    gap: 7px;
+    padding: 0 10px;
+    height: 36px;
+    background: #fffffff2;
+    border-radius: 20px;
+    color: #18304a;
+    pointer-events: none;
   }
-
-  .progress-track {
-    height: 62px;
-    background: rgba(23, 60, 82, 0.16);
-  }
-
   .progress-ui small {
-    color: #52666d;
+    display: none;
   }
-
+  .progress-ui .progress-track {
+    width: clamp(36px, 13vw, 76px);
+    height: 4px;
+    background: #d1dfeb;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-ui .progress-track span {
+    width: var(--distance);
+    height: 100%;
+    transition: width 180ms ease-out;
+  }
+  .journey-shell .milestone-panel {
+    padding: 5px 14px 12px;
+    border-radius: 18px;
+  }
+  .journey-shell .milestone-panel h2 {
+    font-size: clamp(16px, 4.4vw, 19px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  .journey-shell .milestone-panel .upgrade {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    line-height: 1.4;
+    font-size: 11px;
+  }
+  .journey-shell .milestone-panel .upgrade b {
+    font-size: 12px;
+    display: inline;
+    font-weight: 600;
+    margin-left: 3px;
+  }
+  .journey-shell .milestone-panel-actions {
+    top: 5px;
+    right: 6px;
+  }
+  .journey-shell .milestone-panel-actions .milestone-panel-close {
+    height: 44px;
+    width: 44px;
+    background: none;
+  }
   .milestone-panel {
     right: 10px;
     bottom: calc(10px + env(safe-area-inset-bottom));
     left: 10px;
     width: auto;
     max-width: none;
-    max-height: min(39svh, 330px);
+    max-height: min(64svh, 500px);
     padding: 14px 16px 12px;
     overflow: hidden;
     border-radius: 16px;
@@ -85,13 +123,6 @@
     min-height: 40px;
   }
 
-  .milestone-panel .stage-context {
-    max-width: calc(100% - 44px);
-    margin-bottom: 5px;
-    font-size: 10px;
-  }
-
-  .milestone-panel .chapter-title,
   .milestone-panel .kicker {
     font-size: 8px;
   }
@@ -108,14 +139,6 @@
     line-height: 1.35;
   }
 
-  .milestone-panel .milestone-summary {
-    display: -webkit-box;
-    margin: 5px 0 2px;
-    font-size: 12px;
-    line-height: 1.45;
-    -webkit-line-clamp: 2;
-  }
-
   .milestone-panel-more {
     min-height: 40px;
     margin-top: 7px;
@@ -123,7 +146,7 @@
   }
 
   .milestone-panel-details:not([hidden]) {
-    max-height: min(20svh, 170px);
+    max-height: none;
     padding-right: 4px;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -151,12 +174,6 @@
     bottom: calc(14px + env(safe-area-inset-bottom));
     min-height: 44px;
   }
-
-  .journey-back-top {
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    min-height: 44px;
-  }
 }
 
 @media (max-width: 390px) {
@@ -165,7 +182,21 @@
   }
 
   .milestone-panel {
-    max-height: min(42svh, 310px);
     padding-inline: 13px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .journey-shell .milestone-panel {
+    top: auto;
+    left: auto;
+    right: 10px;
+    bottom: 8px;
+    width: min(380px, 58vw);
+    max-height: calc(100svh - 72px);
+    transform: none;
+    padding: 6px 12px 10px;
+  }
+  .journey-shell .milestone-panel h2 {
+    font-size: 16px;
   }
 }

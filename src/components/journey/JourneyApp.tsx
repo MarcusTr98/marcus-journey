@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
+import { Flag, FolderOpen, FileDown, Mail, RotateCcw } from "lucide-react";
 import { Share } from "./Ending";
 import { translator } from "@/data/portfolio";
 import dynamic from "next/dynamic";
@@ -9,142 +10,16 @@ import { useJourneyStore } from "@/stores/journeyStore";
 import QuickProfile from "@/components/portfolio/QuickProfile";
 import CvCenter from "@/components/portfolio/CvCenter";
 import { profile } from "@/data/profile";
-import { getStageLabel, stageOrder } from "@/data/stages";
+import { journeyHighlights } from "@/data/journeyHighlights";
 
 import type { Language } from "@/types";
 import { useJourneyNavigation } from "@/hooks/useJourneyNavigation";
 import ArrowIcon from "@/components/ArrowIcon";
-import type { Milestone } from "@/types";
+import { IT_CLUB_MILESTONE, MARCUS_VIDEO_MILESTONE } from "@/data/learningCheckpoints";
 const Experience = dynamic(() => import("@/components/world/Experience"), {
   ssr: false,
   loading: () => null,
 });
-const ACTION_LABEL = {
-  vi: "XEM CASE STUDY",
-  en: "VIEW CASE STUDY",
-  zh: "查看案例",
-};
-const IT_CLUB_MILESTONE: Record<Language, Milestone> = {
-  vi: {
-    id: "it-club",
-    shortTitle: "MỐC LÃNH ĐẠO CỘNG ĐỒNG",
-    title: "Chủ nhiệm CLB IT · Cộng đồng Công nghệ",
-    period: "2024 — 09/2026",
-    role: "ĐIỀU HÀNH CLB · TỔ CHỨC SỰ KIỆN · ĐÀO TẠO AI",
-    summary:
-      "Dẫn dắt hoạt động CLB IT, xây dựng kế hoạch và điều phối workshop, sự kiện cùng các dự án thực hành. Đồng thời hỗ trợ cộng đồng tiếp cận AI an toàn, hiệu quả và huấn luyện giáo viên ứng dụng AI có kiểm soát vào giáo án, bài tập và học liệu.",
-    highlights: [
-      "Điều hành CLB, phân công đội ngũ và duy trì chương trình hoạt động",
-      "Tổ chức workshop, sự kiện công nghệ và mentoring dự án thực tế",
-      "Hỗ trợ cộng đồng tiếp cận, sử dụng AI an toàn và hiệu quả",
-      "Training giáo viên ứng dụng AI vào giảng dạy và thiết kế học liệu",
-    ],
-    accent: "#005eb8",
-    position: [0, 0, 0],
-    upgrade: "Lãnh đạo cộng đồng · Tổ chức sự kiện · AI Enablement · Teacher Training",
-    stage: "transformation",
-    projectLinks: [],
-  },
-  en: {
-    id: "it-club",
-    shortTitle: "COMMUNITY LEADERSHIP CHECKPOINT",
-    title: "IT Club Chairman · Technology Community",
-    period: "2024 — 09/2026",
-    role: "CLUB OPERATIONS · EVENTS · AI TRAINING",
-    summary:
-      "Led IT Club operations, planned and coordinated workshops, events and hands-on projects. Also supported responsible AI adoption in the community and trained teachers to use AI with human oversight for lesson plans, assignments and learning materials.",
-    highlights: [
-      "Led the club team, delegated responsibilities and maintained its activity program",
-      "Organized technology workshops and events while mentoring practical projects",
-      "Helped the community adopt AI safely and effectively",
-      "Trained teachers to apply AI in instruction and learning-content design",
-    ],
-    accent: "#005eb8",
-    position: [0, 0, 0],
-    upgrade: "Community Leadership · Event Operations · AI Enablement · Teacher Training",
-    stage: "transformation",
-    projectLinks: [],
-  },
-  zh: {
-    id: "it-club",
-    shortTitle: "社区领导力节点",
-    title: "IT俱乐部负责人 · 科技社区",
-    period: "2024 — 09/2026",
-    role: "俱乐部运营 · 活动组织 · AI培训",
-    summary:
-      "负责IT俱乐部运营，策划并统筹技术工作坊、社群活动和实践项目；同时推动社区安全、高效地使用AI，并培训教师在人类监督下将AI应用于教案、作业与学习材料设计。",
-    highlights: [
-      "统筹俱乐部团队、任务分工与持续活动计划",
-      "组织技术工作坊与活动，并指导实践项目",
-      "帮助社区安全、有效地使用AI工具",
-      "培训教师将AI应用于教学与学习材料设计",
-    ],
-    accent: "#005eb8",
-    position: [0, 0, 0],
-    upgrade: "社区领导力 · 活动运营 · AI赋能 · 教师培训",
-    stage: "transformation",
-    projectLinks: [],
-  },
-};
-const MARCUS_VIDEO_MILESTONE: Record<Language, Milestone> = {
-  vi: {
-    id: "video-learning",
-    shortTitle: "MỐC DỰ ÁN CÁ NHÂN",
-    title: "Dự án website Marcus Video",
-    period: "12/2025 — 04/2026",
-    role: "LẬP TRÌNH VIÊN JAVA FULL-STACK",
-    summary:
-      "Tự thiết kế và phát triển nền tảng video Java Web theo kiến trúc phân lớp DAO–service–controller, bao phủ khám phá nội dung, tương tác người dùng, quản trị vận hành và giao tiếp thời gian thực.",
-    highlights: [
-      "Java 21 · Servlet 6 · JPA 3.1 · Hibernate 6.4 · SQL Server",
-      "WebSocket chat, yêu thích, lịch sử xem và chia sẻ nội dung",
-      "BCrypt, bộ lọc xác thực và khôi phục mật khẩu qua email",
-      "Dashboard quản trị JSP/JSTL, biểu đồ và quản lý nội dung",
-    ],
-    accent: "#f46300",
-    position: [0, 0, 0],
-    upgrade: "Java Web · Hibernate · WebSocket · Bảo mật ứng dụng",
-    stage: "transformation",
-  },
-  en: {
-    id: "video-learning",
-    shortTitle: "PERSONAL PROJECT CHECKPOINT",
-    title: "Marcus Video Website Project",
-    period: "12/2025 — 04/2026",
-    role: "FULL-STACK JAVA DEVELOPER",
-    summary:
-      "Independently designed and built a Java Web video platform with a layered DAO–service–controller architecture spanning content discovery, user interaction, operations administration and real-time communication.",
-    highlights: [
-      "Java 21 · Servlet 6 · JPA 3.1 · Hibernate 6.4 · SQL Server",
-      "WebSocket chat, favorites, watch history and content sharing",
-      "BCrypt authentication filters and email password recovery",
-      "JSP/JSTL administration dashboard, charts and content management",
-    ],
-    accent: "#f46300",
-    position: [0, 0, 0],
-    upgrade: "Java Web · Hibernate · WebSocket · Application Security",
-    stage: "transformation",
-  },
-  zh: {
-    id: "video-learning",
-    shortTitle: "个人项目节点",
-    title: "Marcus Video网站项目",
-    period: "12/2025 — 04/2026",
-    role: "JAVA全栈开发者",
-    summary:
-      "独立设计并开发采用DAO–service–controller分层架构的Java Web视频平台，涵盖内容发现、用户互动、运营管理与实时通信。",
-    highlights: [
-      "Java 21 · Servlet 6 · JPA 3.1 · Hibernate 6.4 · SQL Server",
-      "WebSocket聊天、收藏、观看历史与内容分享",
-      "BCrypt身份验证过滤器与邮件密码恢复",
-      "JSP/JSTL管理仪表板、图表与内容管理",
-    ],
-    accent: "#f46300",
-    position: [0, 0, 0],
-    upgrade: "Java Web · Hibernate · WebSocket · 应用安全",
-    stage: "transformation",
-  },
-};
 export default function JourneyApp({ initialLanguage }: { initialLanguage: Language }) {
   const [quick, setQuick] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
@@ -153,7 +28,8 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
   const [dismissedPanelId, setDismissedPanelId] = useState<string | null>(null);
   const [showJourneyGuide, setShowJourneyGuide] = useState(true);
 
-  const [learningCurveProgress, setLearningCurveProgress] = useState<{
+  const [stopPositions, setStopPositions] = useState<{
+    main: number[];
     minor: number;
     video: number;
   } | null>(null);
@@ -185,7 +61,8 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
     let active = true;
     void import("@/components/world/Road").then((road) => {
       if (active) {
-        setLearningCurveProgress({
+        setStopPositions({
+          main: road.milestoneCurveProgress,
           minor: road.minorLearningCurveProgress,
           video: road.videoLearningCurveProgress,
         });
@@ -230,34 +107,21 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
     setLanguage(initialLanguage);
     document.documentElement.lang = initialLanguage === "zh" ? "zh-CN" : initialLanguage;
   }, [initialLanguage, setLanguage]);
-  const isItClubCheckpoint =
-    started &&
-    learningCurveProgress !== null &&
-    Math.abs(vehicleProgress - learningCurveProgress.minor) < 0.004;
-  const isMarcusVideoCheckpoint =
-    started &&
-    learningCurveProgress !== null &&
-    Math.abs(vehicleProgress - learningCurveProgress.video) < 0.004;
-  const isSupplementaryCheckpoint = isItClubCheckpoint || isMarcusVideoCheckpoint;
-
-  const t = copy[language],
-    items = useMemo(() => getMilestones(language), [language]),
-    active = isSupplementaryCheckpoint
-      ? isItClubCheckpoint
-        ? IT_CLUB_MILESTONE[language]
-        : MARCUS_VIDEO_MILESTONE[language]
-      : currentMilestone >= 0
-        ? items[currentMilestone]
-        : null,
-    activeStageItems = active
-      ? [
-          ...items.slice(0, 3),
-          IT_CLUB_MILESTONE[language],
-          MARCUS_VIDEO_MILESTONE[language],
-          ...items.slice(3),
-        ].filter(({ stage }) => stage === active.stage)
-      : [],
-    activeStageStop = active ? activeStageItems.findIndex(({ id }) => id === active.id) + 1 : 0;
+  const t = copy[language];
+  const items = useMemo(() => getMilestones(language), [language]);
+  const stops = useMemo(() => {
+    if (!stopPositions) return [];
+    const route = items.map((item, i) => ({ item, at: stopPositions.main[i] }));
+    route.push(
+      { item: IT_CLUB_MILESTONE[language], at: stopPositions.minor },
+      { item: MARCUS_VIDEO_MILESTONE[language], at: stopPositions.video },
+    );
+    return route.sort((a, b) => a.at - b.at);
+  }, [items, language, stopPositions]);
+  // Cards follow the nearest stop in either direction. Keep the open road clear.
+  const stopIndex = stops.findIndex(({ at }) => Math.abs(vehicleProgress - at) < 0.012) + 1;
+  const active = stops[stopIndex - 1]?.item;
+  const highlights = useMemo(() => journeyHighlights(language), [language]);
   useEffect(() => {
     setPanelCollapsed(true);
     setDismissedPanelId(null);
@@ -296,7 +160,6 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
                   {link.label} ↗
                 </a>
               ))}
-              {m.projectUrl && <a href={m.projectUrl}>{t.projects} ↗</a>}
               {["video", "electronics", "store"].includes(m.id) && (
                 <a href={`/${language}/work/${m.id}`}>{t.projects} ↗</a>
               )}
@@ -360,7 +223,7 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
         <>
           <aside className="progress-ui">
             <div className="progress-track">
-              <span style={{ height: `${vehicleProgress * 100}%` }} />
+              <span style={{ "--distance": `${vehicleProgress * 100}%` } as React.CSSProperties} />
             </div>
             <div>
               <small>{t.journey}</small>
@@ -384,36 +247,36 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
                   ×
                 </button>
               </div>
-              <div className="stage-context">
-                {String(stageOrder.indexOf(active.stage) + 1).padStart(2, "0")}/
-                {String(stageOrder.length).padStart(2, "0")} ·{" "}
-                {getStageLabel(language, active.stage)}
-                <span>
-                  {activeStageStop}/{activeStageItems.length}
-                </span>
+              <h2>
+                <button
+                  type="button"
+                  className="milestone-panel-more"
+                  onClick={() => setPanelCollapsed((value) => !value)}
+                  aria-controls="stopStory"
+                  aria-expanded={!panelCollapsed}
+                  title={panelCollapsed ? t.viewDetails : t.collapseDetails}
+                >
+                  {active.title}
+                </button>
+              </h2>
+              <div className="upgrade">
+                {t.unlocked}{" "}
+                <b>{active.id === "future" ? "Process Digitalization & EdTech" : active.upgrade}</b>
               </div>
-              <span className="panel-index">
-                {isSupplementaryCheckpoint
-                  ? isItClubCheckpoint
-                    ? "03A"
-                    : "03B"
-                  : String(currentMilestone + 1).padStart(2, "0")}{" "}
-                / {String(milestones.length).padStart(2, "0")}
-              </span>
-              <span className="chapter-title">{active.shortTitle}</span>
-              <span className="kicker">{active.period}</span>
-              <h2>{active.title}</h2>
-              <h3>{active.role}</h3>
-              <p className="milestone-summary">{active.summary}</p>
-              <div className="milestone-panel-details" hidden={panelCollapsed}>
+              <div className="milestone-panel-details" id="stopStory" hidden={panelCollapsed}>
+                <div className="stopMeta">
+                  <span>
+                    {String(stopIndex).padStart(2, "0")} / {stops.length}
+                  </span>
+                  {active.period}
+                </div>
+                <p className="stopTeaser">{active.summary}</p>
                 <ul>
-                  {active.highlights.slice(0, 4).map((h) => (
+                  {" "}
+                  {(highlights[active.id] ?? active.highlights).map((h) => (
                     <li key={h}>{h}</li>
                   ))}
                 </ul>
-                <div className="upgrade">
-                  {t.unlocked} <b>{active.upgrade}</b>
-                </div>
                 {(active.id === "future"
                   ? [
                       {
@@ -421,23 +284,17 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
                         url: `/${language}/work/response`,
                       },
                     ]
-                  : (active.projectLinks ?? [
-                      {
-                        label: ACTION_LABEL[language],
-                        url: ["video", "electronics", "store"].includes(active.id)
-                          ? `/${language}/work/${active.id}`
-                          : `/${language}#case-studies`,
-                      },
-                    ])
+                  : (active.projectLinks ?? [])
                 ).map((link) => (
                   <a
                     key={link.url}
                     className="milestone-cta"
                     href={link.url}
                     onClick={() => {
-                      if (currentMilestone < 0 || !link.url.startsWith("/")) return;
+                      if (!milestones.some((m) => m.id === active.id) || !link.url.startsWith("/"))
+                        return;
                       const url = new URL(location.href);
-                      url.searchParams.set("stop", milestones[currentMilestone].id);
+                      url.searchParams.set("stop", active.id);
                       history.replaceState(history.state, "", url);
                     }}
                     target={link.url.startsWith("http") ? "_blank" : undefined}
@@ -447,14 +304,6 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
                   </a>
                 ))}
               </div>
-              <button
-                type="button"
-                className="milestone-panel-more"
-                onClick={() => setPanelCollapsed((collapsed) => !collapsed)}
-                aria-expanded={!panelCollapsed}
-              >
-                {panelCollapsed ? t.viewDetails : t.collapseDetails}
-              </button>
             </aside>
           )}
           {active && dismissedPanelId === active.id && (
@@ -470,27 +319,49 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
       )}
       {started && <div id="journey-track" className="scroll-space" aria-hidden="true" />}
       {started && vehicleProgress >= 0.985 && (
-        <section className="finishCard" aria-labelledby="arrivalTitle">
-          <small>2016 — 2026 · 100%</small>
-          <h2 id="arrivalTitle">
-            {tr("Cảm ơn bạn đã đồng hành!", "Thanks for coming along!", "感谢同行！")}
-          </h2>
-          <div>
-            <button className="finishPrimary" onClick={() => setQuick(true)}>
-              {t.projects}
-              <ArrowIcon />
-            </button>
-            <button onClick={() => setCvOpen(true)}>
-              {t.cv}
-              <ArrowIcon />
-            </button>
-            <a href={`mailto:${profile.email}`}>
-              {t.contact}
-              <ArrowIcon />
-            </a>
-            <a href={`/${language}/journey`}>{tr("Lái lại", "Drive again", "重新出发")} ↺</a>
+        <>
+          {" "}
+          <div className="arrivalSparkles" aria-hidden>
+            {[0, 1, 2].map((i) => (
+              <span key={i}>
+                {Array.from({ length: 10 }, (_, j) => (
+                  <i key={j} style={{ rotate: j * 36 + "deg" }} />
+                ))}
+              </span>
+            ))}
           </div>
-        </section>
+          <section className="finishCard" aria-labelledby="arrivalTitle">
+            <header>
+              <div className="finishStamp">
+                <Flag size={23} aria-hidden />
+              </div>
+              <div>
+                <small>2016 — 2026 · MARCUS TRAN</small>
+                <h2 id="arrivalTitle">
+                  {tr("10 năm, 11 điểm dừng", "10 years, 11 stops", "十年，十一站")}
+                </h2>
+              </div>
+            </header>
+            <div className="finishLinks">
+              <button className="finishPrimary" onClick={() => setQuick(true)}>
+                <FolderOpen />
+                {t.projects}
+              </button>
+              <button onClick={() => setCvOpen(true)}>
+                <FileDown />
+                {t.cv}
+              </button>
+              <a href={`mailto:${profile.email}`}>
+                <Mail />
+                {t.contact}
+              </a>
+              <a href={`/${language}/journey`}>
+                <RotateCcw />
+                {tr("Lái lại", "Replay", "重新出发")}
+              </a>
+            </div>
+          </section>
+        </>
       )}
       {cvOpen && <CvCenter language={language} onClose={() => setCvOpen(false)} />}
     </div>

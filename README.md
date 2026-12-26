@@ -1,52 +1,64 @@
 # Marcus Journey
 
-Interactive 3D portfolio for Marcus Tran — Production, Kaizen and Technology.
+Portfolio của Marcus Tran, gồm các sản phẩm phần mềm, dự án học tập tại FPT Polytechnic, kinh nghiệm sản xuất và tổ chức sự kiện. Hành trình 3D tái hiện giai đoạn 2016–2026 qua 11 điểm dừng.
 
-## Run locally
+Trang hỗ trợ tiếng Việt, tiếng Anh và tiếng Trung. Dự án dùng Next.js App Router, React, TypeScript, Three.js, React Three Fiber và Zustand.
 
-```bash
-npm install
+## Chạy trên máy cá nhân
+
+Dùng Node.js 22 hoặc 24 và npm. Kho mã có sẵn tệp khóa phụ thuộc. Không cần cấu hình biến môi trường để chạy portfolio.
+
+```sh
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. Production checks:
+Mở [trang chủ](http://127.0.0.1:3000/vi) hoặc [hành trình 3D](http://127.0.0.1:3000/vi/journey). Đường dẫn `/` chuyển đến `/vi`. Thay `vi` bằng `en` hoặc `zh` để đổi ngôn ngữ.
 
-```bash
-npm run typecheck
-npm run lint
-npm run build
-npm run test
+| Trang             | Ví dụ                                                                  |
+| ----------------- | ---------------------------------------------------------------------- |
+| Chi tiết sản phẩm | [Hệ thống Phòng thủ dân sự](http://127.0.0.1:3000/vi/work/response)    |
+| Trạm mở đầu       | [Toyota Boshoku](http://127.0.0.1:3000/vi/journey?stop=toyota)         |
+| Trạm tốt nghiệp   | [FPT Polytechnic](http://127.0.0.1:3000/vi/journey?stop=graduation)    |
+| Chặng về đích     | [Định hướng nghề nghiệp](http://127.0.0.1:3000/vi/journey?stop=future) |
+
+## Trải nghiệm hành trình
+
+Cuộn, vuốt hoặc dùng phím lên và xuống để lái xe. Xe dừng ngắn ở mỗi trạm. Chạm tên trạm để mở câu chuyện và chạm lại để thu gọn. Từ trạm Định hướng, cuộn tiếp để đi qua cờ đích.
+
+Tham số `?stop=` nhận ID của 9 trạm trong `src/data/milestones.ts`. Hai điểm dừng phụ là CLB IT và Marcus Video. Trình duyệt thiếu WebGL 2 hoặc bật tùy chọn giảm chuyển động sẽ hiển thị bản đọc.
+
+## Chỉnh nội dung
+
+| Mục                                  | Nơi chỉnh                                                                                                        |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Hồ sơ, liên hệ và CV                 | `src/data/profile.ts`, `public/cv/`                                                                              |
+| Dự án, sản xuất, sự kiện             | `src/data/portfolio.ts`, `src/data/career.ts`                                                                    |
+| Ảnh sản phẩm và giao diện điện thoại | `public/products/`, `public/products/mobile/`                                                                    |
+| Báo cáo và bài viết                  | `src/reports/`, `src/data/reports.ts`, `src/data/articles.ts`                                                    |
+| Nội dung trạm và bản dịch            | `src/data/milestones.ts`, `src/data/i18n.ts`, `src/data/learningCheckpoints.ts`, `src/data/journeyHighlights.ts` |
+| Tuyến đường và mô hình               | `src/data/journeyPath.ts`, `src/data/landmarks.ts`, `src/components/world/`                                      |
+| Bầu trời, ánh sáng và đèn thành phố  | `src/components/world/daylight.ts`                                                                               |
+| Điều khiển hành trình                | `src/hooks/useJourneyNavigation.ts`, `src/stores/journeyStore.ts`, `src/components/journey/`                     |
+
+Giữ ID nhất quán giữa nội dung, bản dịch, ảnh và liên kết. Dùng dữ liệu mẫu trong ảnh chụp sản phẩm. Khi cập nhật báo cáo, loại bỏ hồ sơ nội bộ, thông tin cá nhân và công thức của doanh nghiệp.
+
+## Kiểm tra trước khi phát hành
+
+```sh
+npx playwright install chromium
+npm run check
 E2E_PRODUCTION=1 npm run test:e2e
 ```
 
-The production browser suite starts the latest build on port 3101. Run it after `npm run build`. For development, `npm run test:e2e` starts or reuses a server on port 3100.
+- `npm run check` chạy Prettier, TypeScript, ESLint, kiểm thử nội dung và tạo bản production.
+- `npm run test:e2e` mặc định chạy với máy chủ phát triển trên cổng 3100. Đặt `E2E_PRODUCTION=1` để kiểm tra bản đã build trên cổng 3101. Playwright chạy Chromium ở chế độ máy tính và mô phỏng Pixel 7.
+- Để xem bản production trên cổng 3000, dừng máy chủ phát triển rồi chạy `npm run start` sau khi build thành công.
 
-## Deploy to Vercel
+Khi sửa cảnh 3D, kiểm tra cả chiều đi và chiều lùi, xoay màn hình điện thoại, mở thẻ tại trạm và thử bản đọc khi bật giảm chuyển động. Kiểm tra thêm thao tác chạm và độ mượt trên điện thoại cấu hình thấp.
 
-Import the GitHub repository in Vercel and deploy with the default Next.js configuration. No environment variables or custom build command are required for the static portfolio.
+Trước khi công bố một dự án, kiểm tra quyền sử dụng ảnh thực tế, phạm vi đóng góp cá nhân và nguồn số liệu. Phân biệt bản trình diễn với kết quả triển khai. Khi mô tả việc đổi công nghệ, ghi rõ lý do và những đánh đổi đã được xác nhận.
 
-## Architecture
+## Triển khai
 
-- `src/components/world`: Three.js/R3F scene, road, car and landmarks
-- `src/components/journey`: journey experience and scroll UI
-- `src/components/portfolio`: portfolio, project details and production report viewer
-- `src/data`: typed portfolio content and report loader
-- `src/reports`: local production reports, shared theme and diagrams
-- `src/stores`: Zustand journey state
-- `src/lib`: shared helpers
-
-The English and Chinese CV files live in `public/cv`. Public routes are `/vi`, `/en`, and `/zh`; `/` redirects to Vietnamese. Future optimized assets belong in `public/models`, `public/textures`, and `public/audio`.
-
-## Foundation 0.3
-
-- Locale-specific routes and metadata for Vietnamese, English, and Chinese
-- Milestone localization resolved by stable IDs
-- Adaptive 3D quality with instanced trees and rocks
-- Playwright content invariants and browser journey checks
-- Feature CSS and journey navigation extracted from the main application shell
-
-## Release checks
-
-Run `npm run check` and then `E2E_PRODUCTION=1 npm run test:e2e` to test the production build on desktop and mobile emulation. Vercel Git deployments are enabled only for `main` in `vercel.json`.
-
-Gallery screenshots and thumbnails live in `public/products/<project>/`. Store, Electronics and Quiz use sample data. The Video images come from the project repository. Keep production reports free of internal records and company formulas.
+Vercel dùng cấu hình Next.js mặc định. Tệp `vercel.json` chỉ bật triển khai tự động qua Git cho nhánh `main`.

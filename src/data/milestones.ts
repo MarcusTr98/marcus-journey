@@ -1,5 +1,5 @@
-import type { JourneyStage, Milestone } from "@/types";
-export const milestoneCatalog: Omit<Milestone, "stage">[] = [
+import type { Milestone } from "@/types";
+export const milestoneCatalog: Milestone[] = [
   {
     id: "toyota",
     shortTitle: "Manufacturing",
@@ -15,7 +15,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "Records management, data analysis and reporting automation",
     ],
     accent: "#F46300",
-    position: [0, 0, -6],
     upgrade: "Standard Work · QCC · Pareto · Q-Point · TPM · Safety Dojo",
   },
   {
@@ -33,8 +32,7 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "Graduated with GPA 3.9/4.0 · Golden Bee SP26 top student · IT Club Chairman",
     ],
     accent: "#005EB8",
-    position: [4, 0, -17],
-    upgrade: "Java · Spring Boot · SQL · Software Engineering",
+    upgrade: "Learning software and web development",
   },
   {
     id: "vhunter",
@@ -50,7 +48,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "On-site coordination",
     ],
     accent: "#F46300",
-    position: [-4, 0, -29],
     upgrade: "Leadership · Negotiation · Event Operations",
   },
   {
@@ -68,7 +65,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "JSP/JSTL admin dashboard, charts and content management",
     ],
     accent: "#005EB8",
-    position: [4, 0, -41],
     upgrade: "Java Web · Hibernate · WebSocket · Application Security",
   },
   {
@@ -87,7 +83,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "Both products were accepted and deployed for internal use",
     ],
     accent: "#00A859",
-    position: [-4, 0, -53],
     upgrade: "Workflow Digitization · LAN Deployment · Windows Endpoint Security",
     projectLinks: [],
   },
@@ -106,7 +101,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "SKU/options, inventory, price history, COD and VNPAY",
     ],
     accent: "#F46300",
-    position: [-4, 0, -77],
     upgrade: "REST API · Spring Security · VNPAY · Database 3NF",
   },
   {
@@ -124,7 +118,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "Shared structured learning with peers",
     ],
     accent: "#005EB8",
-    position: [4, 0, -89],
     upgrade: "IT Club Leadership · Mentoring · Vue 3",
   },
   {
@@ -142,7 +135,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "Transaction-safe checkout, VNPAY, GHN automation, refunds and warranty workflows",
     ],
     accent: "#F46300",
-    position: [-4, 0, -101],
     upgrade: "AI Commerce Architecture · Gemini · Transaction Integrity · Analytics",
   },
   {
@@ -160,7 +152,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "IT Club Chairman · Gemini Certified Educator",
     ],
     accent: "#00A859",
-    position: [2.6, 0, -112],
     upgrade: "Academic Excellence · Leadership · Lifelong Learning",
   },
   {
@@ -178,7 +169,6 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "Freelance software and website delivery",
     ],
     accent: "#005EB8",
-    position: [3, 0, -113],
     upgrade: "AI-assisted Education · Freelance Delivery",
   },
   {
@@ -196,31 +186,23 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
       "Human-centered technology adoption",
     ],
     accent: "#F46300",
-    position: [0, 0, -127],
     upgrade: "Process Digitalization & EdTech · Automation · Data · Responsible AI",
   },
 ];
-const chronologicalOrder = [
-  "toyota",
-  "fpt",
-  "vhunter",
-  "electronics",
-  "solutions",
-  "store",
-  "graduation",
-  "teaching",
-  "future",
+// Ordered driving stops. The club and video checkpoints lie between VHunter and Electronics.
+const route: [id: string, x: number, z: number][] = [
+  ["toyota", 0, -7],
+  ["fpt", 4, -27],
+  ["vhunter", -4, -47],
+  ["electronics", 4, -107],
+  ["solutions", -4, -127],
+  ["store", 4, -147],
+  ["graduation", 2.6, -167],
+  ["teaching", 3, -187],
+  ["future", 0, -207],
 ];
-const lane = [0, 4, -4, 4, -4, 4, 2.6, 3, 0];
-const distance = [-7, -27, -47, -107, -127, -147, -167, -187, -207];
-export const milestones = chronologicalOrder.map((id, index) => ({
-  ...(milestoneCatalog.find((item) => item.id === id) as Milestone),
-  position: [lane[index], 0, distance[index]] as [number, number, number],
-  stage: (id === "toyota"
-    ? "foundation"
-    : ["electronics", "solutions", "store", "graduation", "teaching"].includes(id)
-      ? "present"
-      : id === "future"
-        ? "destination"
-        : "transformation") as JourneyStage,
-}));
+export const milestones = route.map(([id, x, z]) => {
+  const item = milestoneCatalog.find((m) => m.id === id);
+  if (!item) throw new Error("Missing journey stop " + id);
+  return { ...item, position: [x, 0, z] as [number, number, number] };
+});

@@ -25,7 +25,7 @@ export function portfolio(language: Language) {
   const school = t("Trong thời gian học FPT", "During studies at FPT", "在 FPT 就读期间");
   const ongoing = t("Từ khi học tại FPT đến nay", "Since studying at FPT", "在 FPT 就读期间至今");
   const commercial = t("Thương mại", "Commercial", "商业项目"),
-    graduation = t("Đồ án tốt nghiệp", "Graduation project", "毕业设计"),
+    graduation = t("Dự án tốt nghiệp", "Graduation project", "毕业设计"),
     academic = t("Bài tập", "Coursework", "课程项目"),
     community = t("Cộng đồng", "Community", "社区");
   const upgrade = t("Đầu → cuối 2026", "Early → late 2026", "2026 年初至年底");
@@ -207,12 +207,12 @@ export function portfolio(language: Language) {
       ],
       milestone: "store",
       intro: t(
-        "Đồ án tốt nghiệp tiêu biểu tại FPT Polytechnic Hải Phòng. Nền tảng thương mại điện tử đa ngành cho phép chủ cửa hàng tự thiết lập danh mục và sản phẩm.",
+        "Dự án tốt nghiệp tiêu biểu tại FPT Polytechnic Hải Phòng. Nền tảng thương mại điện tử đa ngành cho phép chủ cửa hàng tự thiết lập danh mục và sản phẩm.",
         "Featured graduation project at FPT Polytechnic Hai Phong. A multi-category e-commerce platform where merchants configure their own catalogs and products.",
         "FPT Polytechnic 海防校区优秀毕业设计。面向多个行业的电商平台，商家可自行配置分类和商品。",
       ),
       description: t(
-        "Marcus Store được xây dựng với mục tiêu giúp chủ cửa hàng tự mở bán bằng cách thiết lập danh mục và nhập dữ liệu sản phẩm, không cần sửa mã nguồn. Đồ điện tử là ngành hàng nhóm chọn để trình diễn khi bảo vệ đồ án tại FPT Polytechnic Hải Phòng.",
+        "Marcus Store được xây dựng với mục tiêu giúp chủ cửa hàng tự mở bán bằng cách thiết lập danh mục và nhập dữ liệu sản phẩm, không cần sửa mã nguồn. Đồ điện tử là ngành hàng nhóm chọn để trình diễn khi bảo vệ dự án tại FPT Polytechnic Hải Phòng.",
         "Marcus Store aims to let merchants launch a store in any retail sector by configuring categories and adding products without changing code. Our team used electronics for the graduation presentation at FPT Polytechnic Hai Phong.",
         "Marcus Store 旨在让不同行业的商家只需设置分类、录入商品即可开店，无需修改代码。团队在 FPT Polytechnic 海防校区毕业答辩时以电子产品为例进行了演示。",
       ),

@@ -37,7 +37,7 @@ export default function ProjectRail({
             <span className="displayShell">
               <Image
                 className="projectCover"
-                src={`/products/${p.id}/0-small.webp`}
+                src={`/products/${p.id}/${p.id === "quiz" ? 2 : 0}-small.webp`}
                 alt=""
                 fill
                 unoptimized

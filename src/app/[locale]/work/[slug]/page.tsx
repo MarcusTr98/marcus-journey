@@ -1,9 +1,8 @@
 import { challenge } from "@/data/challenges";
 import { allExperience } from "@/data/i18n";
-import { socialImage, socialLocales } from "@/data/locales";
 import { reportFor } from "@/data/reports";
 import { articles } from "@/data/articles";
-import { isLanguage, languages } from "@/data/locales";
+import { socialImage, socialLocales, isLanguage, languages } from "@/data/locales";
 import { portfolio } from "@/data/portfolio";
 import { notFound } from "next/navigation";
 import Portfolio from "@/components/portfolio/Portfolio";

@@ -3,6 +3,12 @@ import { getMilestones } from "../src/data/i18n";
 import { languages } from "../src/data/locales";
 import { milestones } from "../src/data/milestones";
 import { landmarkMeta } from "../src/data/landmarks";
+import { portfolio } from "../src/data/portfolio";
+import { career } from "../src/data/career";
+import { Color } from "three";
+import { nightWeight, skyAt } from "../src/components/world/daylight";
+import { journeyHighlights } from "../src/data/journeyHighlights";
+import { MINOR_LEARNING_POSITION, VIDEO_LEARNING_POSITION } from "../src/data/journeyPath";
 
 test("every milestone has complete localized content", () => {
   for (const language of languages) {
@@ -19,8 +25,6 @@ test("every milestone has complete localized content", () => {
   }
 });
 
-import { portfolio } from "../src/data/portfolio";
-import { career } from "../src/data/career";
 test("commercial privacy, simulation disclosures and linked work", () => {
   for (const lang of languages) {
     const { projects, cases, groups, simulation } = portfolio(lang);
@@ -48,4 +52,27 @@ test("published reports use local diagrams and contain no embedded records or sc
         /<(?:script|iframe|object|embed|img)\b|\b(?:src|href)=["'](?!#)|data:|mailto:|@\w+\.|\b(?:Toyota|Boshoku)\b|\b0\d{9}\b/i,
       );
     }
+});
+test("the driving route has eleven ordered stops with localized stories", () => {
+  const positions = milestones.map((item) => item.position[2]);
+  positions.splice(3, 0, MINOR_LEARNING_POSITION[2], VIDEO_LEARNING_POSITION[2]);
+  expect(positions).toHaveLength(11);
+  expect(positions.every((z, i) => i === 0 || z < positions[i - 1])).toBe(true);
+  for (const lang of languages) {
+    const highlights = journeyHighlights(lang);
+    for (const id of [...milestones.map((m) => m.id), "it-club", "video-learning"])
+      expect(highlights[id].length).toBeGreaterThan(0);
+  }
+});
+test("city lights fade before the rainbow and work in reverse", () => {
+  const sky = new Color();
+  expect(nightWeight(0.78)).toBe(1);
+  for (const p of [0.92, 0.985, 1, 0.92]) {
+    expect(nightWeight(p)).toBe(0);
+    skyAt(p, sky);
+    expect(sky.b).toBeGreaterThan(sky.g);
+    expect(sky.g).toBeGreaterThan(sky.r);
+    expect(sky.g).toBeGreaterThan(0.45);
+  }
+  expect(skyAt(0.78, sky).g).toBeLessThan(0.15);
 });

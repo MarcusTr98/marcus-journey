@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { useJourneyStore } from "@/stores/journeyStore";
 import { getMilestones } from "@/data/i18n";
+import { videoLearningCurveProgress } from "./Road";
 import ArrowIcon from "@/components/ArrowIcon";
 
 const RING_DELAYS = [0, 0.12, 0.24];
@@ -36,13 +37,16 @@ export default function VehicleUpgradeEffect({ children }: { children: ReactNode
   const [minorUpgrade, setMinorUpgrade] = useState(false);
 
   useEffect(() => {
-    if (currentMilestone >= 0 && currentMilestone !== previousMilestone.current) {
+    const advancing = currentMilestone > previousMilestone.current;
+    previousMilestone.current = currentMilestone;
+    if (advancing) {
       elapsed.current = 0;
-      previousMilestone.current = currentMilestone;
+
       setShowUpgrade(true);
       const timer = window.setTimeout(() => setShowUpgrade(false), 2100);
       return () => window.clearTimeout(timer);
     }
+    setShowUpgrade(false);
   }, [currentMilestone]);
 
   useEffect(() => {
@@ -59,8 +63,11 @@ export default function VehicleUpgradeEffect({ children }: { children: ReactNode
     }
   }, [minorUpgradePulse]);
 
+  const isVideo = useJourneyStore((s) => s.vehicleProgress >= videoLearningCurveProgress - 0.004);
   const activeUpgrade = minorUpgrade
-    ? MINOR_LEARNING_UPGRADE[language]
+    ? isVideo
+      ? "Java Web · Hibernate · WebSocket"
+      : MINOR_LEARNING_UPGRADE[language]
     : currentMilestone >= 0
       ? getMilestones(language)[currentMilestone]?.upgrade
       : null;
