@@ -11,7 +11,7 @@ const FIREFLY_COLORS = ["#ffffff", "#005eb8", "#f46300", "#00a859", "#bd3e3e"];
 type Instance = { position: THREE.Vector3; scale: number; tone: number };
 const FLOWER_COLORS = ["#f46300", "#00a859", "#ffffff", "#005eb8", "#bd3e3e"];
 
-const LANDMARK_CENTERS = milestones.map((milestone, index) => {
+export const LANDMARK_CENTERS = milestones.map((milestone, index) => {
   const previous = milestones[Math.max(0, index - 1)].position;
   const next = milestones[Math.min(milestones.length - 1, index + 1)].position;
   const tangentX = next[0] - previous[0];

@@ -13,9 +13,12 @@ Nhánh `feature/portfolio-2`. Bản xem trước chạy cục bộ. Chưa phát 
 - [x] Đưa nút lên đầu trang ra mép phải khi cuộn và hỗ trợ các nhãn mới bằng tiếng Việt, Anh, Trung.
 - [ ] Bổ sung ảnh thực tế công việc sự kiện và sản phẩm khi Marcus cung cấp ảnh được phép công khai.
 
+- [x] Hai hàng thẻ tự chuyển sau 6 giây khi trong tầm nhìn. Tạm dừng khi rê chuột, dùng bàn phím hoặc chạm. Tôn trọng chế độ giảm chuyển động.
+- [x] Thêm viền cam khi rê chuột và bố cục thiết bị riêng cho từng dự án. Giữ nguyên kích thước ảnh bên trong máy.
+
 ## Chi tiết dự án
 
-- [x] Cho phép chọn Máy tính hoặc Điện thoại cho sáu sản phẩm web. Ảnh điện thoại là ảnh tĩnh trong khung máy. Giao Việc Nhanh và USB Sentry chỉ có bản Windows.
+- [x] Cho phép chọn Máy tính hoặc Điện thoại cho sáu sản phẩm web. Mỗi dự án có ba ảnh điện thoại trong khung máy, điều hướng bằng nút, vuốt hoặc phím mũi tên. Giao Việc Nhanh và USB Sentry chỉ có bản Windows.
 - [x] Chụp Phòng thủ dân sự và GitHub Mastery từ trang công khai. Dùng bản frontend với dữ liệu mẫu cho Store, Electronics và Quiz. Dựng Marcus Video từ mẫu JSP của trang chủ và dữ liệu minh họa.
 - [x] Đặt lịch sử thay đổi công nghệ ở cuối trang Giao Việc Nhanh và USB Sentry.
 - [x] Thêm thư viện ảnh có phóng to, điều hướng bàn phím và vuốt cho Phòng thủ dân sự.
@@ -26,6 +29,9 @@ Nhánh `feature/portfolio-2`. Bản xem trước chạy cục bộ. Chưa phát 
 - [ ] Xác nhận phạm vi đóng góp, số liệu được công bố, tình trạng triển khai và kết quả sử dụng thực tế. Không suy diễn từ phiên bản demo.
 
 ## Hành trình 3D
+
+- [x] Chừa khoảng trống giữa nhà nền và trạm chính. Giữ kích thước các trạm để duyệt riêng.
+- [x] Thay màn kết toàn trang bằng thẻ nổi cạnh xe với nút dự án, CV, liên hệ và lái lại.
 
 - [x] Chia bốn chương, đổi ánh sáng và sương mù, thêm các dãy nhà theo khu vực, chuyển góc máy theo khúc cua và quay bánh xe theo quãng đường.
 - [x] Duy trì liên kết đến dự án, mốc quay lại, trải nghiệm giảm chuyển động và bản đọc không WebGL.

@@ -34,13 +34,15 @@ export default function ProjectRail({
       {projects.map((p) => (
         <a className="tile project" key={p.id} href={work + p.id}>
           <div className={`productArt ${p.id}`}>
-            <Image
-              className="projectCover"
-              src={`/products/${p.id}/0-small.webp`}
-              alt=""
-              fill
-              unoptimized
-            />
+            <span className="displayShell">
+              <Image
+                className="projectCover"
+                src={`/products/${p.id}/0-small.webp`}
+                alt=""
+                fill
+                unoptimized
+              />
+            </span>
             <PhoneMockup id={p.id} compact />
           </div>
           <div className="productCopy">

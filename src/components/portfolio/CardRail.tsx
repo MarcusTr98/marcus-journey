@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 import { translator } from "@/data/portfolio";
 import type { Language } from "@/types";
 export function CardRail({
@@ -43,6 +43,46 @@ export function CardRail({
       el.removeEventListener("scroll", update);
     };
   }, [count]);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reduce, setReduce] = useState(true);
+  const controls = range.first > 0 || range.last < count - 1;
+  useEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduce(media.matches);
+    update();
+    media.addEventListener("change", update);
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.intersectionRatio >= 0.3),
+      { threshold: 0.3 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", update);
+    };
+  }, [count]);
+  useEffect(() => {
+    if (!controls || reduce || paused || hover || focused || !inView) return;
+    const timer = setInterval(() => {
+      const el = rail.current;
+      if (
+        !el ||
+        document.hidden ||
+        document.querySelector("dialog[open],[role=dialog]") ||
+        el.matches(":active")
+      )
+        return;
+      const next = el.children[range.last >= count - 1 ? 0 : range.first + 1] as
+        HTMLElement | undefined;
+      if (next) el.scrollTo({ left: next.offsetLeft, behavior: "smooth" });
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [count, controls, range, paused, hover, focused, reduce, inView]);
   if (!count) return null;
   const move = (delta: number) => {
     const el = rail.current;
@@ -50,7 +90,6 @@ export function CardRail({
     const next = el.children[range.first + delta] as HTMLElement | undefined;
     if (next) el.scrollTo({ left: next.offsetLeft });
   };
-  const controls = range.first > 0 || range.last < count - 1;
   return (
     <div className={"projectRail " + kind} role="region" aria-label={title}>
       {showTitle && (
@@ -61,7 +100,32 @@ export function CardRail({
           </h2>
         </div>
       )}
-      <div className="railBody">
+      <div
+        className="railBody"
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setHover(true);
+        }}
+        onPointerLeave={() => setHover(false)}
+        onFocusCapture={(e) => setFocused(!(e.target as HTMLElement).closest(".railPause"))}
+        onBlurCapture={() => setFocused(false)}
+        onTouchStart={(e) => {
+          if (!(e.target as HTMLElement).closest(".railPause")) setPaused(true);
+        }}
+      >
+        {controls && !reduce && (
+          <button
+            type="button"
+            className="railPause"
+            aria-label={
+              paused
+                ? t("Tự chuyển thẻ", "Start slideshow", "自动轮播")
+                : t("Dừng tự chuyển", "Pause slideshow", "暂停轮播")
+            }
+            onClick={() => setPaused((v) => !v)}
+          >
+            {paused ? <Play size={13} /> : <Pause size={13} />}
+          </button>
+        )}
         {controls && (
           <div className="railActions">
             <button

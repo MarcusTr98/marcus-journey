@@ -1,3 +1,4 @@
+import { LANDMARK_CENTERS } from "./Scenery";
 import { useLayoutEffect, useRef } from "react";
 import { Color, InstancedMesh, Object3D } from "three";
 
@@ -17,7 +18,14 @@ export default function Skyline() {
     }
     for (let i = 0; i < 38; i++) {
       const z = 4 - i * 6;
-      const x = -12 - (i % 3) * 2;
+      const x = -13 - (i % 3) * 1.4;
+      // Leave a clear sightline behind each stop from the elevated chase camera.
+      if (
+        LANDMARK_CENTERS.some(
+          (c) => Math.abs(z - c.z) < 6 || (c.x < 0 && Math.abs(z - c.z + 6) < 5),
+        )
+      )
+        continue;
       const factory = z > -22,
         campus = z <= -22 && z > -75,
         future = z < -168;

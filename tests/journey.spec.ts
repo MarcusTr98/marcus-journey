@@ -490,6 +490,13 @@ test("mobile mockups and migration histories", async ({ page }) => {
     await expect
       .poll(() => phone.evaluate((node) => (node as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
+    for (const i of [1, 2]) {
+      await page.locator(".phoneControls button").last().click();
+      await expect(phone).toHaveAttribute("src", "/products/mobile/" + id + "-" + i + ".webp");
+      await expect
+        .poll(() => phone.evaluate((node) => (node as HTMLImageElement).naturalWidth))
+        .toBeGreaterThan(0);
+    }
     await page.locator(".devices button").first().click();
     await expect(page.locator(".detailImage")).toBeVisible();
   }

@@ -1302,3 +1302,65 @@ select:focus-visible {
     display: none;
   }
 }
+.journey-shell .finishCard {
+  position: fixed;
+  z-index: 12;
+  right: 5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #171829ea;
+  color: white;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid #fff4;
+  border-radius: 24px;
+  width: min(420px, 42vw);
+  box-shadow: 0 20px 80px #211a4040;
+  backdrop-filter: blur(16px);
+  max-height: calc(100dvh - 130px);
+  overflow: auto;
+}
+.finishCard small {
+  letter-spacing: 0.13em;
+  color: #ffad76;
+  font-weight: 700;
+}
+.finishCard h2 {
+  font-size: clamp(26px, 3.2vw, 43px);
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+  margin: 16px 0 24px;
+}
+.finishCard > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.journey-shell .finishCard :is(a, button) {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  background: #fff1;
+  border: 1px solid #fff3;
+  border-radius: 12px;
+  font-size: 14px;
+  color: white;
+  padding: 12px 5px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.journey-shell .finishCard .finishPrimary {
+  background: #ff9557;
+  color: #191927;
+}
+.journey-shell .finishCard :is(a, button):hover {
+  border-color: #ff9557;
+}
+@media (max-width: 700px) {
+  .journey-shell .finishCard {
+    top: auto;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    transform: none;
+    width: 90vw;
+  }
+}

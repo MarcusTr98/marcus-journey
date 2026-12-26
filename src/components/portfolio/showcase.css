@@ -47,16 +47,6 @@
     color-mix(in srgb, var(--wash) 12%, #121523)
   );
 }
-.folio .productArt img {
-  object-fit: cover;
-  object-position: top;
-  inset: 11% 6% auto !important;
-  width: 88% !important;
-  height: 100% !important;
-  border-radius: 10px 10px 0 0;
-  box-shadow: 0 6px 30px #12244926;
-  transition: transform 0.38s ease;
-}
 .productCopy {
   padding: 22px 26px 18px;
   display: flex;
@@ -161,15 +151,6 @@ html:has(.imageViewer[open]) {
 .folio .showcase:focus-within {
   outline: 2px solid var(--cool);
   outline-offset: 2px;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .showcase:has(.productLink:hover) .productArt img {
-    transform: translateY(-5px) scale(1.022);
-  }
-  .folio .showcase:hover {
-    border-color: color-mix(in srgb, var(--cool) 40%, var(--edge));
-    box-shadow: 0 10px 32px #1224490e;
-  }
 }
 .folio #projects .skillGrid {
   margin: 0;
@@ -573,9 +554,6 @@ html:has(.imageViewer[open]) {
   .projectRail .cards {
     scroll-behavior: smooth;
   }
-  .projectRail .project:hover img {
-    transform: scale(1.012);
-  }
 }
 @media (max-width: 760px) {
   .folio #projects .projectRail .cards {
@@ -795,11 +773,6 @@ html:has(.imageViewer[open]) {
 .folio .featured .productActions a {
   padding-inline: 12px;
 }
-.folio .featured .productArt:has(.compact) > img,
-.folio .academic .productArt:has(.compact) > img {
-  width: 81% !important;
-  left: 4% !important;
-}
 .phoneFrame {
   display: block;
   position: relative;
@@ -999,4 +972,226 @@ html:has(.imageViewer[open]) {
 }
 .folio .projectRail .showcase .productArt {
   flex-shrink: 0;
+}
+.folio #projects .projectRail .cards > .tile:is(:hover, :focus-within) {
+  border-color: #ff762d;
+  box-shadow:
+    inset 0 0 0 1px #ff762d,
+    0 0 15px #ff731744;
+  outline: 2px solid #ff853b;
+  outline-offset: -2px;
+}
+.folio .railPause {
+  position: absolute;
+  right: 8px;
+  bottom: calc(100% + 4px);
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--sub);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  z-index: 2;
+}
+.folio .railPause:hover {
+  color: var(--hot);
+}
+.folio #projects .projectRail .railBody {
+  padding-top: 10px;
+}
+.folio .railBody .railPause {
+  bottom: calc(100% - 7px);
+}
+.folio .projectRail .productArt {
+  container-type: inline-size;
+  isolation: isolate;
+  perspective: 850px;
+  background:
+    radial-gradient(ellipse at 30% 10%, #ffffff9c, transparent 60%),
+    linear-gradient(165deg, var(--studio, #c9dad9) 0 72%, #0001 75%), var(--studio, #c9dad9);
+}
+.productArt:before {
+  content: "";
+  position: absolute;
+  inset: 76% 0 0;
+  background: linear-gradient(#0001, #fff5);
+  box-shadow: 0 -4px 22px #0001;
+}
+.displayShell {
+  display: block;
+  position: absolute;
+  left: 14%;
+  top: 11%;
+  width: 66%;
+  aspect-ratio: 1.6;
+  border: 1.15cqw solid #17191e;
+  background: #16191f;
+  border-radius: 1.6cqw;
+  box-shadow:
+    0 0 0 1px #ffffff69,
+    0 3cqw 6cqw #09111c47;
+}
+.displayShell img {
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0.5cqw;
+}
+.displayShell:after {
+  content: "";
+  position: absolute;
+  left: -9%;
+  width: 118%;
+  height: 6%;
+  top: calc(100% + 1cqw);
+  background: linear-gradient(90deg, #777, #eee 6%, #aaa 46%, #777 50%, #ccc 55%, #eee 95%, #666);
+  border-radius: 0.25cqw 0.25cqw 2cqw 2cqw;
+  box-shadow: 0 1cqw 1cqw #0004;
+}
+.folio .productArt .compact {
+  height: 70%;
+  bottom: 7%;
+  right: 8%;
+  box-shadow:
+    0 0 0 0.28cqw #888,
+    0 1.6cqw 3cqw #0005;
+}
+.tasks .productArt {
+  --studio: #d6d1e0;
+}
+.sentry .productArt {
+  --studio: #29405b;
+}
+.mastery .productArt {
+  --studio: #adbeaa;
+}
+.productArt.store {
+  --studio: #e8c2ac;
+}
+.productArt.electronics {
+  --studio: #b9c9da;
+}
+.productArt.video {
+  --studio: #536487;
+}
+.productArt.quiz {
+  --studio: #362947;
+}
+:is(.tasks, .mastery) .displayShell,
+.electronics .displayShell {
+  width: 56%;
+  top: 7%;
+  left: 22%;
+  border-bottom: 2.3cqw solid #d9dadb;
+  transform: rotateY(-10deg);
+}
+:is(.tasks, .mastery) .displayShell:before,
+.electronics .displayShell:before {
+  content: "";
+  position: absolute;
+  left: 42%;
+  top: 100%;
+  width: 16%;
+  height: 25%;
+  background: linear-gradient(#999, #ddd, #8a8a8a);
+}
+:is(.tasks, .mastery) .displayShell:after,
+.electronics .displayShell:after {
+  width: 38%;
+  left: 31%;
+  top: 124%;
+  height: 4%;
+}
+.tasks .displayShell {
+  transform: rotateY(16deg);
+  left: 20%;
+  width: 60%;
+}
+.mastery .compact,
+.folio .electronics .compact {
+  left: 10%;
+  right: auto;
+}
+.folio .mastery .compact {
+  height: 60%;
+  left: 66%;
+  rotate: 5deg;
+}
+.electronics .displayShell {
+  left: 30%;
+  transform: rotateY(-24deg);
+}
+.sentry .displayShell {
+  left: 17%;
+  top: 8%;
+  transform: rotateY(15deg) rotateZ(-3deg);
+}
+.store .displayShell {
+  left: 26%;
+  width: 62%;
+  top: 10%;
+}
+.folio .store .compact {
+  left: 9%;
+  right: auto;
+  height: 74%;
+}
+.video .displayShell {
+  left: 13%;
+  width: 62%;
+  transform: rotateY(22deg) rotateZ(-3deg);
+}
+.folio .video .compact {
+  right: 13%;
+  rotate: -5deg;
+}
+.quiz .displayShell {
+  transform: rotateZ(-6deg);
+  left: 13%;
+  width: 64%;
+}
+.quiz .displayShell:after {
+  display: none;
+}
+.folio .quiz .compact {
+  right: 14%;
+  rotate: 8deg;
+  height: 78%;
+}
+.phoneStage[data-product] {
+  background: radial-gradient(ellipse at top, var(--studio), var(--base) 80%);
+}
+.phoneStage[data-product="response"] {
+  --studio: #509f9f66;
+}
+.phoneStage[data-product="mastery"] {
+  --studio: #70985a66;
+}
+.phoneStage[data-product="quiz"] {
+  --studio: #906ed977;
+}
+.phoneStage[data-product="video"] {
+  --studio: #647dae77;
+}
+.phoneStage[data-product="electronics"] {
+  --studio: #559dd477;
+}
+.phoneStage[data-product="store"] {
+  --studio: #e6a55b77;
+}
+.phoneControls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  text-align: center;
+}
+.folio .phoneControls button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  width: 42px;
+  height: 42px;
 }

@@ -102,17 +102,19 @@ export function Showcase({ projects, language }: { projects: Product[]; language
           <article className={"tile showcase " + id} key={id}>
             <a className="project productLink" href={"/" + language + "/work/" + id}>
               <div className="productArt">
-                <Image
-                  src={
-                    id === "response"
-                      ? "/products/response/map-card.webp"
-                      : "/products/" + id + "-card.webp"
-                  }
-                  priority={id === "response"}
-                  alt=""
-                  fill
-                  unoptimized
-                />
+                <span className="displayShell">
+                  <Image
+                    src={
+                      id === "response"
+                        ? "/products/response/map-card.webp"
+                        : "/products/" + id + "-card.webp"
+                    }
+                    priority={id === "response"}
+                    alt=""
+                    fill
+                    unoptimized
+                  />
+                </span>
                 <PhoneMockup id={id} compact />
               </div>
               <div className="productCopy">

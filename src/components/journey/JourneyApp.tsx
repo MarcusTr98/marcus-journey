@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
-import { Share, Finale } from "./Ending";
+import { Share } from "./Ending";
 import { translator } from "@/data/portfolio";
 import dynamic from "next/dynamic";
 import { milestones } from "@/data/milestones";
@@ -469,67 +469,29 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
         </>
       )}
       {started && <div id="journey-track" className="scroll-space" aria-hidden="true" />}
-      {started && (
-        <section
-          id="projects"
-          className={`final-cta ${vehicleProgress < 0.985 ? "is-waiting" : ""}`}
-        >
-          {vehicleProgress >= 0.985 && <Finale />}
-          <span className="kicker">{t.destination}</span>
-          <h2>
-            {t.finalTitle.split("\n").map((x, i) => (
-              <span key={x}>
-                {i === 1 ? <i>{x}</i> : x}
-                {i === 0 && <br />}
-              </span>
-            ))}
+      {started && vehicleProgress >= 0.985 && (
+        <section className="finishCard" aria-labelledby="arrivalTitle">
+          <small>2016 — 2026 · 100%</small>
+          <h2 id="arrivalTitle">
+            {tr("Cảm ơn bạn đã đồng hành!", "Thanks for coming along!", "感谢同行！")}
           </h2>
-          <p>
-            {t.promise.split("\n").map((x) => (
-              <span key={x}>
-                {x}
-                <br />
-              </span>
-            ))}
-          </p>
           <div>
-            <button onClick={() => setCvOpen(true)}>
-              {t.cv} <ArrowIcon />
+            <button className="finishPrimary" onClick={() => setQuick(true)}>
+              {t.projects}
+              <ArrowIcon />
             </button>
-            <Share language={language} />
-            <button onClick={() => setQuick(true)}>
-              {t.projects} <ArrowIcon />
+            <button onClick={() => setCvOpen(true)}>
+              {t.cv}
+              <ArrowIcon />
             </button>
             <a href={`mailto:${profile.email}`}>
-              {t.contact} <ArrowIcon />
+              {t.contact}
+              <ArrowIcon />
             </a>
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              {t.github} <ArrowIcon />
-            </a>
+            <a href={`/${language}/journey`}>{tr("Lái lại", "Drive again", "重新出发")} ↺</a>
           </div>
-          <button
-            className="journey-back-top"
-            onClick={() => {
-              useJourneyStore.getState().resetJourney();
-              useJourneyStore.getState().start();
-              setShowJourneyGuide(true);
-              scrollTo({ top: 0, behavior: "instant" });
-            }}
-          >
-            <ArrowIcon direction="up" /> {tr("Lái lại", "Drive again", "重新出发")}
-          </button>
         </section>
       )}
-      <footer className="site-footer">
-        <a className="footer-brand" href={`/${language}`}>
-          MARCUS TRAN <span>PORTFOLIO</span>
-        </a>
-        <p className="footer-tagline">{t.tagline}</p>
-        <a className="footer-contact" href={`mailto:${profile.email}`}>
-          {t.contact} <ArrowIcon />
-        </a>
-        <small>© {new Date().getFullYear()} Marcus Tran</small>
-      </footer>
       {cvOpen && <CvCenter language={language} onClose={() => setCvOpen(false)} />}
     </div>
   );
