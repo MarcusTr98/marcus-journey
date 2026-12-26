@@ -1,3 +1,4 @@
+import { projectMedia } from "@/data/projects/media";
 import { CardRail } from "./CardRail";
 import { PhoneMockup } from "./PhoneMockup";
 import Image from "next/image";
@@ -35,15 +36,9 @@ export default function ProjectRail({
         <a className="tile project" key={p.id} href={work + p.id}>
           <div className={`productArt ${p.id}`}>
             <span className="displayShell">
-              <Image
-                className="projectCover"
-                src={`/products/${p.id}/${p.id === "quiz" ? 2 : 0}-small.webp`}
-                alt=""
-                fill
-                unoptimized
-              />
+              <Image className="projectCover" src={projectMedia(p).card} alt="" fill unoptimized />
             </span>
-            <PhoneMockup id={p.id} compact />
+            <PhoneMockup project={p} compact />
           </div>
           <div className="productCopy">
             <small>

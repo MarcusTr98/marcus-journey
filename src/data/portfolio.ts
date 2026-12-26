@@ -1,20 +1,10 @@
+import { catalog } from "./projects/catalog";
+import type { Project } from "./projects/types";
 import type { Language } from "@/types";
 
 export function translator(language: Language) {
   return (vi: string, en: string, zh: string) => ({ vi, en, zh })[language];
 }
-export const downloads = [
-  {
-    name: "Giao Việc Nhanh",
-    version: "Windows · 0.3.0-beta.1",
-    url: "https://marcustr98.github.io/giao-viec-nhanh/",
-  },
-  {
-    name: "USB Sentry",
-    version: "Windows x64 · 2.3 preview",
-    url: "https://marcustr98.github.io/USB-Sentry-Download/",
-  },
-];
 export function portfolio(language: Language) {
   const t = translator(language);
   const simulation = t(
@@ -22,283 +12,20 @@ export function portfolio(language: Language) {
     "The headline result is real. Secondary measures, diagrams and detailed figures are illustrative to protect confidential records and internal formulas.",
     "工作经历和主要成果属实。为保护企业机密，图表使用模拟数据，不披露原始运营记录。",
   );
-  const school = t("Trong thời gian học FPT", "During studies at FPT", "在 FPT 就读期间");
   const ongoing = t("Từ khi học tại FPT đến nay", "Since studying at FPT", "在 FPT 就读期间至今");
   const commercial = t("Thương mại", "Commercial", "商业项目"),
     graduation = t("Dự án tốt nghiệp", "Graduation project", "毕业设计"),
     academic = t("Bài tập", "Coursework", "课程项目"),
     community = t("Cộng đồng", "Community", "社区");
-  const upgrade = t("Đầu → cuối 2026", "Early → late 2026", "2026 年初至年底");
-  const projects = [
-    {
-      id: "tasks",
-      title: downloads[0].name,
-      group: commercial,
-      date: upgrade,
-      stack: [
-        "Go",
-        "Vue 3",
-        "TypeScript",
-        "Wails",
-        "SQLite",
-        "PrimeVue",
-        "Tailwind CSS",
-        "Excelize",
-        "Go PDF",
-      ],
-      url: downloads[0].url,
-      migration: {
-        from: "Java · Spring Boot · Thymeleaf",
-        to: "Go · Wails · Vue 3",
-        note: t(
-          "Cuối năm 2026, tôi chuyển ứng dụng sang Go và Wails, giữ SQLite để lưu dữ liệu và bổ sung sao lưu, xuất Excel và PDF.",
-          "In late 2026 I rebuilt the app with Go and Wails, kept SQLite and added backups and Excel and PDF exports.",
-          "2026 年底，我改用 Go 和 Wails，保留 SQLite，并增加备份及 Excel、PDF 导出。",
-        ),
-      },
-      intro: t(
-        "Giao việc, nhắc hạn và duyệt kết quả trên máy tính qua mạng LAN. Cả đơn vị dùng chung một bảng công việc ngay cả khi không có Internet.",
-        "Assign tasks and track progress on a local network.",
-        "在局域网内分配任务并跟进进度。",
-      ),
-      steps: [
-        t(
-          "Trước đây, yêu cầu và phản hồi nằm rải rác trong các cuộc trò chuyện Zalo. Muốn biết ai đã nhận việc, người phụ trách phải đọc lại từng tin. Máy tính của đơn vị chỉ kết nối mạng nội bộ nên không thể dùng các dịch vụ giao việc trực tuyến.",
-          "Scattered Zalo messages made assignments hard to follow. With LAN-only PCs, staff needed a simple way to confirm work and check deadlines without an online service.",
-          "任务分散在 Zalo 消息中，办公电脑只能连接局域网。员工需要简单的签收、提醒和汇报流程。",
-        ),
-        t(
-          "Tôi thiết kế quy trình bắt đầu bằng ba thao tác quen thuộc: mở việc, xác nhận và báo hoàn thành. Nhân viên lớn tuổi, người bận rộn hoặc ít dùng phần mềm có thể làm quen từng bước. Bảng trạng thái giúp người quản lý theo dõi việc đang chờ, còn lịch tháng giúp cả nhóm chủ động nhắc nhau trước hạn.",
-          "The original Java, Spring Boot, Thymeleaf and SQLite app supports acknowledgment, progress updates and completion reports.",
-          "初版采用 Java、Spring Boot、Thymeleaf 和 SQLite，支持签收、进度更新及完工报告。",
-        ),
-        t(
-          "Bản Windows công khai đang thử nghiệm. Chỉ dùng dữ liệu mẫu.",
-          "The public Windows beta is for sample data only.",
-          "公开测试版仅限示例数据。",
-        ),
-      ],
-    },
-    {
-      id: "sentry",
-      title: "USB Sentry",
-      group: commercial,
-      date: upgrade,
-      stack: ["C#", ".NET 10", "WPF", "Windows Forms", "Windows Service", "WMI"],
-      url: downloads[1].url,
-      migration: {
-        from: "Java Swing · JNA · PowerShell",
-        to: "C# · .NET 10 · WPF",
-        note: t(
-          "Từ USB Guardian đến USB Sentry 2.3, tôi tách phần giám sát thành Windows Service. Dịch vụ tiếp tục ghi nhận kết nối khi người dùng đóng cửa sổ quản lý.",
-          "Moving from USB Guardian to USB Sentry 2.3, I separated monitoring into a Windows Service so it keeps recording connections when the window is closed.",
-          "从 USB Guardian 到 USB Sentry 2.3，我将监控拆分为独立的 Windows 服务，关闭管理窗口后仍可记录连接。",
-        ),
-      },
-      intro: t(
-        "Bảo vệ dữ liệu trên máy tính cá nhân tại cơ quan. USB Sentry theo dõi thiết bị USB và điện thoại kết nối với Windows, kể cả khi máy ngoại tuyến.",
-        "Monitor USB devices on Windows without internet access.",
-        "离线监测 Windows 上的 USB 设备。",
-      ),
-      steps: [
-        t(
-          "Hồ sơ nội bộ, báo cáo chưa công bố và tài liệu mật có thể nằm trên cùng máy tính làm việc. Khi chủ máy rời bàn, một thiết bị lưu trữ lạ có thể tạo ra nguy cơ sao chép dữ liệu. USB Sentry nhận diện kết nối ngay trên máy, yêu cầu khóa màn hình và giữ nhật ký tại chỗ.",
-          "Personal work PCs hold confidential records. USB Sentry monitors unfamiliar devices locally, even offline.",
-          "个人办公电脑存有保密资料，需要离线识别陌生设备，降低数据泄露风险。",
-        ),
-        t(
-          "Ứng dụng theo dõi thiết bị USB và điện thoại kết nối, hiển thị cảnh báo và lưu nhật ký trên máy.",
-          "The app monitors USB and phone connections, shows alerts and keeps a local log.",
-          "应用监控 USB 和手机连接，显示警报并在本机记录日志。",
-        ),
-        t(
-          "Trên Windows Home, khóa màn hình không ngăn truy cập tệp sau khi mở khóa. Các phiên bản Windows được hỗ trợ có thể hạn chế ổ rời theo chính sách hệ thống. Bản 2.3 dùng bộ cài ngoại tuyến, không gửi nhật ký hay tự tải bản cập nhật.",
-          "The app monitors devices and requests a screen lock. Access restrictions vary by Windows edition.",
-          "应用监测设备并请求锁屏。访问限制取决于 Windows 版本。",
-        ),
-      ],
-    },
-    {
-      id: "response",
-      title: t("Hệ thống Phòng thủ dân sự", "Civil defence system", "民防系统"),
-      url: "https://ptds-hongbang.onrender.com",
-      date: "12/2026",
-      group: commercial,
-      stack: [
-        "JavaScript",
-        "Node.js 24",
-        "PostgreSQL",
-        "Leaflet",
-        "SSE",
-        "Vite",
-        "Web Push",
-        "Zod",
-      ],
-      intro: t(
-        "Bản đồ số để đội điều phối theo dõi yêu cầu hỗ trợ, phân công cứu hộ và tìm điểm sơ tán khi xảy ra thiên tai.",
-        "A map for coordinating rescue requests, assigning teams and finding evacuation sites during disasters.",
-        "帮助调度员在灾害期间跟踪求助信息、分配救援任务并查找疏散点。",
-      ),
-      steps: [
-        t(
-          "Bản trình diễn dùng dữ liệu thử. Khi nhiều khu dân cư cùng báo tin, ban chỉ huy cần biết nơi nào còn người chờ hỗ trợ, đội nào đã nhận nhiệm vụ và điểm sơ tán nào còn khả năng tiếp nhận.",
-          "The demo uses test data. Coordinators need to distinguish pending requests from assigned cases across multiple neighborhoods.",
-          "演示版使用测试数据。调度员需要区分不同片区的待处理请求与已分配任务。",
-        ),
-        t(
-          "Người dân gửi yêu cầu, tổ phụ trách tiếp nhận và cập nhật tiến độ. Người điều phối theo dõi các cụm yêu cầu trên bản đồ Leaflet để phân biệt khu vực đang xử lý với nơi còn chờ hỗ trợ.",
-          "Connect intake, assignment and status updates on a shared map.",
-          "在同一地图上整合信息接收、任务分配和状态更新。",
-        ),
-        t(
-          "SSE chuyển cập nhật từ máy chủ tới màn hình điều hành mà không cần tải lại trang.",
-          "SSE delivers updates to the dashboard without a page refresh.",
-          "SSE 将更新推送至看板，无需刷新页面。",
-        ),
-      ],
-    },
-    {
-      id: "mastery",
-      title: "GitHub Mastery",
-      group: community,
-      date: "2026",
-      stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-      url: "https://marcustr98.github.io/github-mastery/",
-      intro: t(
-        "Tôi xây dựng GitHub Mastery như một thư viện số và bộ giáo án tiếng Việt để người mới có thể tự học Git, còn người dạy có sẵn bài thực hành cho lớp.",
-        "I built GitHub Mastery as a Vietnamese digital library and a set of lesson plans for people learning and teaching Git.",
-        "我把 GitHub Mastery 建成越南语数字图书馆，既方便初学者自学 Git，也为教师提供数字教案和课堂练习。",
-      ),
-      steps: [
-        t(
-          "Tra cứu kiến thức theo chương, tên tệp hoặc đoạn mã. Mỗi chủ đề gắn với một việc cụ thể, từ lưu thay đổi đầu tiên đến phát hành ứng dụng.",
-          "Look up concepts by chapter, filename or code snippet. Each topic starts with a real task, from saving a first change to publishing an app.",
-          "可按章节、文件名或代码片段查找知识点。每个主题对应一项具体任务，从首次提交到发布应用。",
-        ),
-        t(
-          "Các bài học cùng xoay quanh một ứng dụng xuất hóa đơn. Người học lần lượt ghi nhận lỗi, sửa trên nhánh riêng, mở Pull Request rồi cùng nhau duyệt mã.",
-          "One invoicing app connects the lessons. Learners report a bug, fix it on a branch, open a pull request and review each other’s work.",
-          "课程围绕同一款开票应用展开。学员依次记录问题、在分支中修复、提交拉取请求并互相审查代码。",
-        ),
-        t(
-          "23 chương, 9 bài thực hành và 62 ý tưởng tự luyện. Người học có thể lưu tiến độ và tiếp tục học ngoại tuyến.",
-          "23 chapters, 9 labs and 62 practice ideas. Learners can save their progress and continue offline.",
-          "包含 23 章、9 次实验和 62 个练习思路。学员可保存进度并离线继续学习。",
-        ),
-      ],
-    },
-    {
-      id: "store",
-      title: "Marcus Store",
-      group: graduation,
-      date: "05/2026 – 09/2026",
-      stack: [
-        "Java 21",
-        "Spring Boot",
-        "Vue 3",
-        "SQL Server",
-        "Pinia",
-        "WebSocket",
-        "Gemini",
-        "Spring Security",
-        "JWT",
-        "Cloudinary",
-        "Leaflet",
-      ],
-      milestone: "store",
-      intro: t(
-        "Dự án tốt nghiệp tiêu biểu tại FPT Polytechnic Hải Phòng. Nền tảng thương mại điện tử đa ngành cho phép chủ cửa hàng tự thiết lập danh mục và sản phẩm.",
-        "Featured graduation project at FPT Polytechnic Hai Phong. A multi-category e-commerce platform where merchants configure their own catalogs and products.",
-        "FPT Polytechnic 海防校区优秀毕业设计。面向多个行业的电商平台，商家可自行配置分类和商品。",
-      ),
-      description: t(
-        "Marcus Store được xây dựng với mục tiêu giúp chủ cửa hàng tự mở bán bằng cách thiết lập danh mục và nhập dữ liệu sản phẩm, không cần sửa mã nguồn. Đồ điện tử là ngành hàng nhóm chọn để trình diễn khi bảo vệ dự án tại FPT Polytechnic Hải Phòng.",
-        "Marcus Store aims to let merchants launch a store in any retail sector by configuring categories and adding products without changing code. Our team used electronics for the graduation presentation at FPT Polytechnic Hai Phong.",
-        "Marcus Store 旨在让不同行业的商家只需设置分类、录入商品即可开店，无需修改代码。团队在 FPT Polytechnic 海防校区毕业答辩时以电子产品为例进行了演示。",
-      ),
-      features: [
-        {
-          name: t(
-            "Marcus AI · Tư vấn bán hàng",
-            "Marcus AI · Shopping assistant",
-            "Marcus AI · 智能导购",
-          ),
-          text: t(
-            "Khách có thể nói rõ nhu cầu và ngân sách ngay trong khung chat. Marcus AI đối chiếu với danh mục của cửa hàng, gợi ý sản phẩm phù hợp và giải thích vì sao nên chọn từng phương án.",
-            "Shoppers describe their needs and budget in chat. Marcus AI recommends products from the store’s catalog and explains how each option fits.",
-            "顾客在聊天中说明需求和预算，Marcus AI 根据店铺商品目录推荐合适的产品，并解释每个选项的推荐理由。",
-          ),
-        },
-        {
-          name: "AI Business Analytics",
-          text: t(
-            "Chủ cửa hàng chọn kỳ báo cáo để xem doanh thu, đơn hàng và xu hướng từng sản phẩm. AI chỉ ra những thay đổi đáng chú ý, dẫn số liệu và đề xuất việc cần làm, như kiểm tra tồn kho khi một mặt hàng bán nhanh hơn dự kiến.",
-            "Store owners select a reporting period to review sales, orders and product trends. AI highlights changes, cites the figures behind them and suggests actions such as checking stock when sales accelerate.",
-            "店主可选择报告周期，查看营收、订单和商品趋势。AI 标出关键变化，列出数据依据并提出行动建议，例如在销量加速时核查库存。",
-          ),
-        },
-      ],
-    },
-    {
-      id: "electronics",
-      title: "Marcus Electronics",
-      group: academic,
-      date: "01/2026 – 04/2026",
-      stack: ["Java 21", "Spring Boot 4", "Vue 3", "SQL Server", "JWT", "Axios", "Chart.js"],
-      milestone: "electronics",
-      intro: t(
-        "Cùng một mẫu máy, mỗi cấu hình có giá và tồn kho riêng. Marcus Electronics theo dõi từng SKU từ lúc khách chọn phiên bản đến khi cửa hàng xử lý đơn COD hoặc VNPAY.",
-        "Manage product variants, stock and payments.",
-        "管理商品规格、库存与支付。",
-      ),
-    },
-    {
-      id: "video",
-      title: "Marcus Video",
-      group: academic,
-      date: "12/2025 – 04/2026",
-      stack: [
-        "Java",
-        "Jakarta Servlet 6",
-        "JSP",
-        "SQL Server",
-        "Hibernate",
-        "WebSocket",
-        "BCrypt",
-        "JUnit",
-      ],
-      milestone: "video",
-      intro: t(
-        "Xem, lưu và chia sẻ video trong lúc trò chuyện trực tiếp. Các thao tác tương tác dùng Fetch và WebSocket để người xem không phải tải lại trang.",
-        "Video platform with watch history and live chat.",
-        "提供观看历史和实时聊天的视频平台。",
-      ),
-    },
-    {
-      id: "quiz",
-      title: "SQL Master Quiz",
-      date: school,
-      group: academic,
-      stack: ["Vue 3", "JavaScript", "Firebase", "Vite"],
-      intro: t(
-        "Trắc nghiệm SQL dành cho CLB IT. Sau khi nộp bài, người chơi xem kết quả trên bảng thành tích. Cùng số câu đúng, ai hoàn thành nhanh hơn sẽ thắng.",
-        "An SQL quiz for the IT Club. The leaderboard shows results after submission, with faster times breaking ties.",
-        "为 IT 俱乐部开发的 SQL 选择题竞赛。提交后可查看排行榜，答对题数相同时用时更短者获胜。",
-      ),
-      steps: [
-        t(
-          "Khi làm Chủ nhiệm CLB IT, tôi muốn các thành viên cùng ôn SQL qua những lượt thi ngắn ngay trên trình duyệt.",
-          "As IT Club chair, I wanted members to practise SQL in short browser-based rounds.",
-          "担任 IT 俱乐部主席时，我希望成员通过浏览器上的短时竞赛一起练习 SQL。",
-        ),
-        t(
-          "Người chơi chọn đáp án rồi nộp bài để xem kết quả và thời gian hoàn thành. Tôi dùng Vue 3 cho giao diện trắc nghiệm và Firebase để lưu kết quả thi.",
-          "Players choose answers and submit to see their score and time. I used Vue 3 for the quiz and Firebase for results.",
-          "选择答案并提交后即可查看成绩和用时。我用 Vue 3 构建答题界面，用 Firebase 保存成绩。",
-        ),
-      ],
-    },
-  ];
+  const categories = { commercial, community, graduation, academic };
+  const projects: Project[] = catalog
+    .map((define) => define(t))
+    .filter((p) => p.published !== false)
+    .map((p) => ({
+      ...p,
+      group: categories[p.category],
+      featured: p.category === "commercial" || p.category === "community",
+    }));
   const cases = [
     {
       id: "waste",

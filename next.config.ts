@@ -13,6 +13,31 @@ const legacyCases = {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   outputFileTracingRoot: process.cwd(),
+  // Old links in shared posts and cached pages still resolve after regrouping images.
+  async rewrites() {
+    const mobile = ["store", "electronics", "video", "quiz", "mastery", "response"];
+    return [
+      ...["tasks", "sentry", "mastery", "response"].flatMap((id) => [
+        {
+          source: "/products/" + id + ".webp",
+          destination: "/products/" + id + (id === "response" ? "/social.webp" : "/cover.webp"),
+        },
+        { source: "/products/" + id + "-card.webp", destination: "/products/" + id + "/card.webp" },
+      ]),
+      { source: "/products/response/map-card.webp", destination: "/products/response/card.webp" },
+      ...mobile.flatMap((id) =>
+        ["", "-small", "-1", "-2", ...(id === "store" ? ["-3"] : [])].map((suffix) => ({
+          source: "/products/mobile/" + id + suffix + ".webp",
+          destination:
+            "/products/" +
+            id +
+            "/mobile/" +
+            (suffix === "-small" ? "card" : suffix.slice(1) || "0") +
+            ".webp",
+        })),
+      ),
+    ];
+  },
   async redirects() {
     return [
       ...Object.entries(legacyCases).flatMap(([old, id]) =>

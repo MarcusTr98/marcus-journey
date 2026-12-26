@@ -8,7 +8,7 @@ import type { Language } from "@/types";
 import TechLogo from "./TechLogo";
 import "./showcase.css";
 
-export const featured = ["response", "tasks", "sentry", "mastery"];
+import { projectMedia } from "@/data/projects/media";
 export function Zoom({
   src,
   title,
@@ -66,26 +66,17 @@ export function Zoom({
 }
 
 type Product = ReturnType<typeof portfolio>["projects"][number];
-export function action(id: string, language: Language) {
+export function action(p: Product, language: Language) {
   const t = translator(language);
-  return id === "response"
-    ? t("Xem bản demo", "View demo", "查看演示")
-    : id === "mastery"
+  return p.action === "download"
+    ? t("Tải ứng dụng", "Download app", "下载应用")
+    : p.action === "learn"
       ? t("Trải nghiệm", "Start learning", "开始学习")
-      : t("Tải ứng dụng", "Download app", "下载应用");
-}
-export function responseShots(language: Language) {
-  const t = translator(language);
-  return [
-    t("Bản đồ chung", "Public map", "公共地图"),
-    t("Cổng thông tin", "Citizen portal", "居民门户"),
-    t("Báo tình trạng", "Status report", "状态上报"),
-    t("Điểm sơ tán", "Evacuation sites", "疏散点"),
-  ];
+      : t("Xem bản demo", "View demo", "查看演示");
 }
 export function Showcase({ projects, language }: { projects: Product[]; language: Language }) {
   const t = translator(language);
-  const items = featured.flatMap((id) => projects.filter((p) => p.id === id));
+  const items = projects.filter((p) => p.featured);
   return (
     <CardRail
       kind="featured"
@@ -96,37 +87,19 @@ export function Showcase({ projects, language }: { projects: Product[]; language
     >
       {items.map((p) => {
         const id = p.id;
-        const desktop = id === "tasks" || id === "sentry";
-        const src = id === "response" ? "/products/response/0.webp" : "/products/" + id + ".webp";
+        const desktop = p.action === "download";
+        const { cover: src, card } = projectMedia(p);
         return (
           <article className={"tile showcase " + id} key={id}>
             <a className="project productLink" href={"/" + language + "/work/" + id}>
               <div className="productArt">
                 <span className="displayShell">
-                  <Image
-                    src={
-                      id === "response"
-                        ? "/products/response/map-card.webp"
-                        : "/products/" + id + "-card.webp"
-                    }
-                    priority={id === "response"}
-                    alt=""
-                    fill
-                    unoptimized
-                  />
+                  <Image src={card} priority={p === items[0]} alt="" fill unoptimized />
                 </span>
-                <PhoneMockup id={id} compact />
+                <PhoneMockup project={p} compact />
               </div>
               <div className="productCopy">
-                <small>
-                  {desktop
-                    ? id === "tasks"
-                      ? "Windows · Beta"
-                      : "Windows · 2.3"
-                    : id === "mastery"
-                      ? "Web · GitHub Pages"
-                      : "Web · " + t("Bản trình diễn", "Demo", "演示版")}
-                </small>
+                <small>{p.badge ?? p.group + " · " + p.date}</small>{" "}
                 <h3>
                   {p.title}
                   <ArrowUpRight size={21} />
@@ -144,10 +117,16 @@ export function Showcase({ projects, language }: { projects: Product[]; language
             </a>
             <Zoom src={src} title={p.title} language={language} />{" "}
             <div className="productActions">
-              <a className="cta" href={p.url} target="_blank" rel="noopener noreferrer">
-                {desktop ? <Download size={16} /> : <ArrowUpRight size={17} />}
-                {action(id, language)}
-              </a>
+              {p.url ? (
+                <a className="cta" href={p.url} target="_blank" rel="noopener noreferrer">
+                  {desktop ? <Download size={16} /> : <ArrowUpRight size={17} />}
+                  {action(p, language)}
+                </a>
+              ) : (
+                <a className="cta" href={"/" + language + "/work/" + id}>
+                  {t("Xem chi tiết", "View project", "项目详情")}
+                </a>
+              )}
               <span>Marcus Tran · {desktop ? "Desktop" : "Full-stack"}</span>
             </div>
           </article>

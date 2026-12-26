@@ -1,11 +1,17 @@
 import { test, expect } from "@playwright/test";
+import { portfolio } from "../src/data/portfolio";
+const products = portfolio("vi").projects;
+const commercial = products.filter((p) => p.category === "commercial").length;
+const featuredProjects = products.filter((p) => p.featured);
+const academicProjects = products.filter((p) => !p.featured);
+const javaCount = products.filter((p) => p.stack.some((name) => /^Java( \d+)?$/.test(name))).length;
 test("Vietnamese landing, commercial links and timeline", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/vi$/);
   await expect(page.locator("h1")).toHaveText("Marcus Tran.");
-  await expect(page.locator("#projects .project")).toHaveCount(8);
+  await expect(page.locator("#projects .project")).toHaveCount(products.length);
   await page.getByRole("button", { name: "Thương mại" }).click();
-  await expect(page.locator("#projects .project")).toHaveCount(3);
+  await expect(page.locator("#projects .project")).toHaveCount(commercial);
   await expect(page.locator("#case-studies a")).toHaveCount(4);
   await expect(page.locator(".pathway")).toContainText("Toyota Boshoku");
   await expect(page.locator(".pathway")).toContainText("Zero Defect");
@@ -103,11 +109,11 @@ test("language, navigation and accessible skill filters", async ({ page, isMobil
     await page.getByRole("dialog").getByText("Dự án phần mềm").click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
   }
-  const java = page.getByRole("button", { name: /^Java · 3/ });
+  const java = page.getByRole("button", { name: "Java · " + javaCount + " dự án", exact: true });
   await java.click();
-  await expect(page.locator("#projects .project")).toHaveCount(3);
+  await expect(page.locator("#projects .project")).toHaveCount(javaCount);
   await page.getByRole("button", { name: "Tất cả" }).click();
-  await expect(page.locator("#projects .project")).toHaveCount(8);
+  await expect(page.locator("#projects .project")).toHaveCount(products.length);
   await expect(page.locator(".skillGrid")).toContainText("React");
   await page.getByRole("button", { name: "Kỹ năng tiếp theo" }).click();
   await expect(page.locator(".skillGrid")).toContainText("Postman");
@@ -180,8 +186,8 @@ test("production reports switch theme without resetting diagrams or progress", a
 });
 test("project previews, keyboard and search", async ({ page }) => {
   await page.goto("/vi");
-  await expect(page.locator(".projectCover")).toHaveCount(4);
-  await expect(page.locator("#projects a.project")).toHaveCount(8);
+  await expect(page.locator(".projectCover")).toHaveCount(academicProjects.length);
+  await expect(page.locator("#projects a.project")).toHaveCount(products.length);
   await expect(page.locator("#projects .project :is(button,a)")).toHaveCount(0);
   await page.locator(".tasks .productLink").click();
   await expect(page).toHaveURL(/work\/tasks$/);
@@ -191,7 +197,7 @@ test("project previews, keyboard and search", async ({ page }) => {
   await expect(page.locator(".compare")).toHaveCount(0);
   await expect(page.locator(".architecture")).toContainText("SQLite");
   await page.goto("/vi");
-  await expect(page.locator(".projectCover")).toHaveCount(4);
+  await expect(page.locator(".projectCover")).toHaveCount(academicProjects.length);
   // Wait for client effects to mount before sending the keyboard shortcut.
   await page.locator(".railPause").first().waitFor({ state: "attached" });
   await page.keyboard.press("Control+k");
@@ -287,8 +293,8 @@ test("Toyota skills and one disclosure per production detail", async ({ page }) 
 test("featured products, image zoom and static journey", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/vi");
-  await expect(page.locator(".showcase .productLink")).toHaveCount(4);
-  await expect(page.locator(".showcase .productActions a")).toHaveCount(4);
+  await expect(page.locator(".showcase .productLink")).toHaveCount(featuredProjects.length);
+  await expect(page.locator(".showcase .productActions a")).toHaveCount(featuredProjects.length);
   await expect(page.locator(".productLink").first()).toHaveAttribute("href", "/vi/work/response");
   await page.locator(".shotZoom").first().click();
   await expect(page.getByRole("dialog").locator("img")).toBeVisible();
@@ -307,11 +313,11 @@ test("the selected filter survives browser back, and no WebGL still leaves a rea
 }) => {
   await page.goto("/en");
   await page.locator(".filters button").nth(1).click();
-  await expect(page.locator(".productLink")).toHaveCount(3);
+  await expect(page.locator(".productLink")).toHaveCount(commercial);
   await page.locator(".tasks .productLink").click();
   await expect(page.locator(".detail")).toContainText("Engineering challenge");
   await page.goBack();
-  await expect(page.locator(".productLink")).toHaveCount(3);
+  await expect(page.locator(".productLink")).toHaveCount(commercial);
   await expect(page.locator(".filters button").nth(1)).toHaveAttribute("aria-pressed", "true");
   await page.addInitScript(() => {
     Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { value: () => null });
@@ -421,7 +427,7 @@ test("academic projects scroll one card at a time", async ({ page }) => {
   await page.goto("/vi");
   const rail = page.locator(".projectRail.academic");
   const cards = rail.locator(".project");
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(academicProjects.length);
   await expect(cards.first()).toBeVisible();
   const next = rail.getByRole("button", { name: "Dự án tiếp theo" });
   const previous = rail.getByRole("button", { name: "Dự án trước" });
@@ -461,9 +467,13 @@ test("LAN simulation and featured civil defence", async ({ page }) => {
 test("civil defence gallery, event card and FPT rail", async ({ page, isMobile }) => {
   await page.goto("/vi");
   const featured = page.locator(".projectRail.featured");
-  await expect(featured.locator(".showcase")).toHaveCount(4);
-  await expect(featured.locator(".phoneFrame")).toHaveCount(2);
-  await expect(page.locator(".academic .phoneFrame")).toHaveCount(4);
+  await expect(featured.locator(".showcase")).toHaveCount(featuredProjects.length);
+  await expect(featured.locator(".phoneFrame")).toHaveCount(
+    featuredProjects.filter((p) => p.mobile?.length).length,
+  );
+  await expect(page.locator(".academic .phoneFrame")).toHaveCount(
+    academicProjects.filter((p) => p.mobile?.length).length,
+  );
   const next = featured.getByRole("button", { name: "Dự án tiếp theo" });
   const back = featured.getByRole("button", { name: "Dự án trước" });
   await expect(back).toBeDisabled();
@@ -508,15 +518,15 @@ test("mobile mockups and migration histories", async ({ page }) => {
     await page.locator(".devices button").last().click();
     const phones = page.locator(".phoneStage img");
     await expect(phones).toHaveCount(2);
-    await expect(phones.last()).toHaveAttribute("src", "/products/mobile/" + id + "-1.webp");
+    await expect(phones.last()).toHaveAttribute("src", "/products/" + id + "/mobile/1.webp");
     const phone = phones.first();
-    await expect(phone).toHaveAttribute("src", "/products/mobile/" + id + ".webp");
+    await expect(phone).toHaveAttribute("src", "/products/" + id + "/mobile/0.webp");
     await expect
       .poll(() => phone.evaluate((node) => (node as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
     for (const i of id === "store" ? [1, 2, 3] : [1, 2]) {
       await page.locator(".phoneControls button").last().click();
-      await expect(phone).toHaveAttribute("src", "/products/mobile/" + id + "-" + i + ".webp");
+      await expect(phone).toHaveAttribute("src", "/products/" + id + "/mobile/" + i + ".webp");
       await expect
         .poll(() => phone.evaluate((node) => (node as HTMLImageElement).naturalWidth))
         .toBeGreaterThan(0);

@@ -1,4 +1,4 @@
-import { challenge } from "@/data/challenges";
+import { projectMedia } from "@/data/projects/media";
 import { allExperience } from "@/data/i18n";
 import { reportFor } from "@/data/reports";
 import { articles } from "@/data/articles";
@@ -26,9 +26,7 @@ export async function generateMetadata({ params }: Props) {
   const { projects, cases } = portfolio(locale);
   const project = projects.find((p) => p.id === slug);
   const description = project?.intro ?? cases.find((c) => c.id === slug)?.steps[0] ?? item.title;
-  const image = project?.url
-    ? { url: "/products/" + slug + ".webp", alt: item.title }
-    : socialImage;
+  const image = project ? { url: projectMedia(project).social, alt: item.title } : socialImage;
   return {
     title: item.title,
     description,
@@ -55,7 +53,6 @@ export default async function Work({ params }: Props) {
     : undefined;
   return (
     <Portfolio
-      engineering={challenge(slug, locale)}
       original={original}
       language={locale}
       slug={slug}

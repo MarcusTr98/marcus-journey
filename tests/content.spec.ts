@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { projectMedia, phoneImage } from "../src/data/projects/media";
+import { articles } from "../src/data/articles";
 import { expect, test } from "@playwright/test";
 import { getMilestones } from "../src/data/i18n";
 import { languages } from "../src/data/locales";
@@ -28,12 +31,14 @@ test("every milestone has complete localized content", () => {
 test("commercial privacy, simulation disclosures and linked work", () => {
   for (const lang of languages) {
     const { projects, cases, groups, simulation } = portfolio(lang);
-    const ids = new Set([...projects, ...cases].map((p) => p.id));
+    const entries = [...projects, ...cases, ...articles];
+    const ids = new Set(entries.map((p) => p.id));
     expect(projects.filter((p) => p.url?.includes("github.com"))).toHaveLength(0);
-    expect(ids.size).toBe(12);
+    expect(ids.size).toBe(entries.length);
     for (const p of projects.filter((p) => p.group === groups[0]))
       if (p.id === "response") expect(p.url).toBe("https://ptds-hongbang.onrender.com");
-      else expect(p.url).toMatch(/github.io\/USB-Sentry-Download|giao-viec-nhanh\//);
+      else if (p.id === "sentry" || p.id === "tasks")
+        expect(p.url).toMatch(/github.io\/USB-Sentry-Download|giao-viec-nhanh\//);
     for (const row of Object.values(career(lang)).flat())
       for (const id of row[3]) expect(ids.has(id)).toBe(true);
     expect(getMilestones(lang)[0].summary).not.toContain(simulation);
@@ -75,4 +80,34 @@ test("city lights fade before the rainbow and work in reverse", () => {
     expect(sky.g).toBeGreaterThan(0.45);
   }
   expect(skyAt(0.78, sky).g).toBeLessThan(0.15);
+});
+
+test("published projects have complete media, translations and architecture references", () => {
+  const expected = portfolio("vi").projects.map((p) => p.id);
+  for (const language of languages) {
+    const { projects } = portfolio(language);
+    expect(projects.map((p) => p.id)).toEqual(expected);
+    for (const project of projects) {
+      const { id, stack, gallery = [], mobile = [], architecture } = project;
+      expect(id).toMatch(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
+      expect(existsSync("src/data/projects/" + id + ".ts"), id).toBeTruthy();
+      expect(stack.length, id).toBeGreaterThan(0);
+      for (const text of [project.title, project.date, project.intro, ...gallery, ...mobile])
+        expect(text.trim(), id).not.toBe("");
+      if (architecture)
+        for (const [, name, tech] of architecture[1]) {
+          expect(name.trim()).not.toBe("");
+          for (const item of tech) expect(stack, id).toContain(item);
+        }
+      if (project.coverIndex !== undefined) expect(project.coverIndex).toBeLessThan(gallery.length);
+      const paths = new Set(Object.values(projectMedia(project)));
+      gallery.forEach((_, i) => {
+        paths.add("/products/" + id + "/" + i + ".webp");
+        paths.add("/products/" + id + "/" + i + "-small.webp");
+      });
+      if (mobile.length) paths.add(phoneImage(project, 0, true));
+      mobile.forEach((_, i) => paths.add(phoneImage(project, i)));
+      for (const asset of paths) expect(existsSync("public" + asset), asset).toBe(true);
+    }
+  }
 });

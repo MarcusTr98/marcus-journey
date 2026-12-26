@@ -3,62 +3,12 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { translator } from "@/data/portfolio";
 import type { Language } from "@/types";
-import { Zoom, responseShots } from "./Showcase";
-
-const repos: Record<string, string> = {
-  store: "DATN-MarcusStore",
-  video: "Marcus-video",
-  quiz: "Quiz-clb-sql",
-  electronics: "Marcus-electronics",
-};
-export function repository(id: string) {
-  return repos[id] && "https://github.com/MarcusTr98/" + repos[id];
-}
-
-export function Gallery({
-  id,
-  title,
-  language,
-}: {
-  id: string;
-  title: string;
-  language: Language;
-}) {
-  const t = translator(language),
-    home = t("Trang chủ", "Home", "首页"),
-    detail = t("Chi tiết sản phẩm", "Product details", "商品详情");
-  const labels: Record<string, string[]> = {
-    response: responseShots(language),
-    store: [
-      home,
-      t("Tư vấn sản phẩm với Marcus AI", "Marcus AI shopping assistant", "Marcus AI 智能导购"),
-      t("Tổng quan quản trị", "Admin dashboard", "管理面板"),
-      t("AI Business Analytics", "AI Business Analytics", "AI 经营分析"),
-      t("Tìm kiếm và bộ lọc", "Search and filters", "搜索与筛选"),
-      detail,
-      t("Tạo tài khoản", "Registration", "注册"),
-    ],
-    electronics: [
-      t("Danh mục sản phẩm", "Product catalog", "商品列表"),
-      detail,
-      t("Giỏ hàng", "Shopping cart", "购物车"),
-      home,
-    ],
-    video: [
-      home,
-      t("Tìm video", "Video search", "视频搜索"),
-      t("Thống kê quản trị", "Admin dashboard", "管理面板"),
-      t("Quản lý video", "Video management", "视频管理"),
-    ],
-    quiz: [
-      t("Làm bài", "Quiz", "答题"),
-      t("Tham gia", "Join", "参与"),
-      t("Kết quả", "Results", "成绩"),
-      t("Ôn tập", "Review", "复习"),
-    ],
-  };
-  const shots = labels[id],
-    [index, set] = useState(0),
+import { Zoom } from "./Showcase";
+import type { Project } from "@/data/projects/types";
+export function Gallery({ project, language }: { project: Project; language: Language }) {
+  const { id, title, gallery: shots = [] } = project;
+  const t = translator(language);
+  const [index, set] = useState(0),
     touch = useRef([0, 0]);
   const move = (delta: number) => set((i) => (i + delta + shots.length) % shots.length);
   const path = "/products/" + id + "/",
@@ -110,7 +60,7 @@ export function Gallery({
         <span aria-live="polite">
           {index + 1}/{shots.length} · {shots[index]}
         </span>
-        {id !== "video" && (
+        {project.sampleData !== false && (
           <span>
             {t("Ảnh chụp với dữ liệu mẫu", "Screenshots with sample data", "截图使用示例数据")}
           </span>

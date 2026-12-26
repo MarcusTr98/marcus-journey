@@ -3,6 +3,7 @@
   "version": "0.3.0",
   "private": true,
   "scripts": {
+    "project:add": "node scripts/add-project.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

@@ -4,7 +4,8 @@ import { articles } from "@/data/articles";
 import BackToTop from "./BackToTop";
 import { DevicePreview } from "./PhoneMockup";
 import Image from "next/image";
-import { Gallery, repository } from "./Gallery";
+import { projectMedia } from "@/data/projects/media";
+import { Gallery } from "./Gallery";
 import { Compare } from "./Compare";
 import { CardRail } from "./CardRail";
 import ProjectRail from "./ProjectRail";
@@ -12,7 +13,7 @@ import Skills from "./Skills";
 import ProductionSkills from "./ProductionSkills";
 import TechLogo from "./TechLogo";
 import { WorkflowDemo } from "./WorkflowDemo";
-import { Showcase, featured, Zoom, action } from "./Showcase";
+import { Showcase, Zoom, action } from "./Showcase";
 import { useEffect, useRef, useState } from "react";
 import {
   ChartNoAxesCombined,
@@ -84,13 +85,11 @@ export default function Portfolio({
   language,
   slug,
   report,
-  engineering,
   original,
 }: {
   language: Language;
   slug?: string;
   report?: string;
-  engineering?: string;
   original?: Pick<Milestone, "role" | "summary" | "highlights">;
 }) {
   const { t, projects, cases, groups, simulation, ongoing } = portfolio(language);
@@ -218,7 +217,7 @@ export default function Portfolio({
     <ProjectRail
       language={language}
       work={work}
-      projects={visible.filter((p) => !featured.includes(p.id))}
+      projects={visible.filter((p) => !p.featured)}
       showTitle={!filter && !skill}
       key={JSON.stringify([filter, skill])}
     />
@@ -260,10 +259,10 @@ export default function Portfolio({
                 <div className="tile">
                   <div className="productHead">
                     <ProjectIcon id={item.id} />
-                    {project && repository(project.id) && (
+                    {project?.repository && (
                       <a
                         className="cta repoLink"
-                        href={repository(project.id)}
+                        href={project.repository}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -272,7 +271,7 @@ export default function Portfolio({
                     )}
                     {project?.url && (
                       <a className="cta" href={project.url} target="_blank" rel="noreferrer">
-                        {action(project.id, language)}
+                        {action(project, language)}
                         <ArrowUpRight />
                       </a>
                     )}
@@ -298,15 +297,7 @@ export default function Portfolio({
                     <>
                       <p className="roleLine">
                         Marcus Tran ·{" "}
-                        <span>
-                          {project.id === "mastery"
-                            ? t("Biên soạn học liệu số", "Digital learning author", "数字教材编写")
-                            : project.id === "store"
-                              ? "Team Lead & Full-Stack Developer"
-                              : project.id === "sentry" || project.id === "tasks"
-                                ? "Independent Desktop Developer"
-                                : "Independent Full-Stack Developer"}
-                        </span>
+                        <span>{project.role ?? "Independent Full-Stack Developer"}</span>
                       </p>
                       <p>{project.description ?? project.intro}</p>
                       {project.features && (
@@ -330,22 +321,17 @@ export default function Portfolio({
                       )}
                       <DevicePreview
                         key={project.id}
-                        id={project.id}
+                        project={project}
                         title={project.title}
                         language={language}
                       >
-                        {(repository(project.id) || project.id === "response") && (
-                          <Gallery
-                            key={project.id}
-                            id={project.id}
-                            title={project.title}
-                            language={language}
-                          />
+                        {!!project.gallery?.length && (
+                          <Gallery key={project.id} project={project} language={language} />
                         )}
-                        {featured.includes(project.id) && project.id !== "response" && (
+                        {!project.gallery?.length && (
                           <figure className="detailImage">
                             <Image
-                              src={`/products/${project.id}.webp`}
+                              src={projectMedia(project).cover}
                               alt={project.title}
                               width={1440}
                               height={900}
@@ -353,35 +339,31 @@ export default function Portfolio({
                               priority
                             />
                             <Zoom
-                              src={`/products/${project.id}.webp`}
+                              src={projectMedia(project).cover}
                               language={language}
                               title={project.title}
                             />
                           </figure>
                         )}
                       </DevicePreview>
-                      {(project.id === "tasks" ||
-                        project.id === "sentry" ||
-                        project.id === "response") && (
-                        <WorkflowDemo id={project.id} language={language} />
+                      {project.workflow && (
+                        <WorkflowDemo id={project.workflow} language={language} />
                       )}
-                      <>
-                        <h2>{t("Công nghệ", "Technology", "技术栈")}</h2>
-                        <div className="tags">
-                          {project.stack.map((s) => (
-                            <span key={s}>
-                              <TechLogo name={s} />
-                              {s}
-                            </span>
-                          ))}
-                        </div>
-                        {project.id !== "mastery" && (
-                          <>
-                            <h2>{t("Kiến trúc hệ thống", "System architecture", "系统架构")}</h2>
-                            <Flow p={project} language={language} />
-                          </>
-                        )}
-                      </>
+                      <h2>{t("Công nghệ", "Technology", "技术栈")}</h2>
+                      <div className="tags">
+                        {project.stack.map((s) => (
+                          <span key={s}>
+                            <TechLogo name={s} />
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                      {project.architecture && (
+                        <>
+                          <h2>{t("Kiến trúc hệ thống", "System architecture", "系统架构")}</h2>
+                          <Flow p={project} />
+                        </>
+                      )}
                     </>
                   )}
                   {study?.metric && (
@@ -437,15 +419,15 @@ export default function Portfolio({
                         <p>{s}</p>
                       </section>
                     ))}
-                  {project && engineering && (
+                  {project?.challenge && (
                     <section>
                       <h2>{t("Thách thức kỹ thuật", "Engineering challenge", "技术难点")}</h2>
-                      <p>{engineering}</p>
+                      <p>{project.challenge}</p>
                     </section>
                   )}
                   {project?.url && (
                     <>
-                      {project.id !== "response" && (
+                      {project.embed && (
                         <div className="previewHolder" aria-busy={!loaded}>
                           <iframe
                             onLoad={() => setLoaded(true)}
