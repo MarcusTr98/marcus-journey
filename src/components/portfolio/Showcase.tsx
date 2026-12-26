@@ -1,3 +1,5 @@
+import { CardRail } from "./CardRail";
+import { PhoneMockup } from "./PhoneMockup";
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight, Download, Maximize2, X } from "lucide-react";
@@ -83,16 +85,19 @@ export function responseShots(language: Language) {
 }
 export function Showcase({ projects, language }: { projects: Product[]; language: Language }) {
   const t = translator(language);
-  const [shot, selectShot] = useState(0);
-  const shots = responseShots(language);
+  const items = featured.flatMap((id) => projects.filter((p) => p.id === id));
   return (
-    <div className="showGrid">
-      {featured.map((id) => {
-        const p = projects.find((item) => item.id === id);
-        if (!p) return null;
+    <CardRail
+      kind="featured"
+      key={items.map((p) => p.id).join()}
+      title={t("Sản phẩm nổi bật", "Featured products", "精选产品")}
+      language={language}
+      count={items.length}
+    >
+      {items.map((p) => {
+        const id = p.id;
         const desktop = id === "tasks" || id === "sentry";
-        const src =
-          id === "response" ? `/products/response/${shot}.webp` : "/products/" + id + ".webp";
+        const src = id === "response" ? "/products/response/0.webp" : "/products/" + id + ".webp";
         return (
           <article className={"tile showcase " + id} key={id}>
             <a className="project productLink" href={"/" + language + "/work/" + id}>
@@ -100,16 +105,15 @@ export function Showcase({ projects, language }: { projects: Product[]; language
                 <Image
                   src={
                     id === "response"
-                      ? shot === 0
-                        ? "/products/response/map-card.webp"
-                        : src
+                      ? "/products/response/map-card.webp"
                       : "/products/" + id + "-card.webp"
                   }
-                  priority={id === "response" && shot === 0}
-                  alt={id === "response" ? shots[shot] : ""}
+                  priority={id === "response"}
+                  alt=""
                   fill
                   unoptimized
                 />
+                <PhoneMockup id={id} compact />
               </div>
               <div className="productCopy">
                 <small>
@@ -136,33 +140,7 @@ export function Showcase({ projects, language }: { projects: Product[]; language
                 </div>
               </div>
             </a>
-
-            {id === "response" && (
-              <div className="shotStrip">
-                {shots.map((name, i) => (
-                  <button
-                    key={name}
-                    type="button"
-                    aria-pressed={i === shot}
-                    onClick={() => selectShot(i)}
-                  >
-                    <Image
-                      width={64}
-                      height={40}
-                      src={`/products/response/${i}-small.webp`}
-                      alt=""
-                      unoptimized
-                    />
-                    {name}
-                  </button>
-                ))}
-              </div>
-            )}
-            <Zoom
-              src={src}
-              title={id === "response" ? p.title + " · " + shots[shot] : p.title}
-              language={language}
-            />
+            <Zoom src={src} title={p.title} language={language} />{" "}
             <div className="productActions">
               <a className="cta" href={p.url} target="_blank" rel="noopener noreferrer">
                 {desktop ? <Download size={16} /> : <ArrowUpRight size={17} />}
@@ -173,6 +151,6 @@ export function Showcase({ projects, language }: { projects: Product[]; language
           </article>
         );
       })}
-    </div>
+    </CardRail>
   );
 }

@@ -45,11 +45,6 @@ export default function MarcusJourneyScene() {
     delta = Math.min(delta, 0.08);
     const journeyState = useJourneyStore.getState();
     const { progress } = journeyState;
-    const stage = milestones[Math.max(0, journeyState.currentMilestone)]?.stage ?? "foundation";
-    if (scene.background instanceof THREE.Color) {
-      scene.background.lerp(STAGE_SKY[stage], 1 - Math.exp(-delta * 0.7));
-      scene.fog?.color.copy(scene.background);
-    }
     if (journeyState.requestedMilestone !== null) {
       const requestedIndex = journeyState.requestedMilestone;
       actualProgress.current = milestoneCurveProgress[requestedIndex];
@@ -118,6 +113,26 @@ export default function MarcusJourneyScene() {
       }
     }
     const p = THREE.MathUtils.clamp(actualProgress.current, 0, 0.998);
+    // Blend the sky along the road, including when returning to a previous chapter.
+    if (scene.background instanceof THREE.Color) {
+      const next = milestoneCurveProgress.findIndex((stop) => stop > p);
+      const end = next < 0 ? milestones.length - 1 : next;
+      const start = Math.max(0, end - 1);
+      const blend =
+        start === end
+          ? 0
+          : THREE.MathUtils.smoothstep(
+              p,
+              milestoneCurveProgress[start],
+              milestoneCurveProgress[end],
+            );
+      scene.background.lerpColors(
+        STAGE_SKY[milestones[start].stage],
+        STAGE_SKY[milestones[end].stage],
+        blend,
+      );
+      scene.fog?.color.copy(scene.background);
+    }
     if (p >= minorLearningCurveProgress && !minorLearningTriggered.current) {
       minorLearningTriggered.current = true;
       journeyState.triggerMinorUpgrade();

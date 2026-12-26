@@ -259,11 +259,52 @@ function TeachingRobot() {
   );
 }
 
+function AssemblyLine() {
+  const parts = useRef<THREE.Group>(null);
+  const press = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (!parts.current || !press.current) return;
+    const cycle = clock.elapsedTime % 2;
+    const travel = THREE.MathUtils.smoothstep(cycle, 0, 1.15);
+    parts.current.children.forEach((part, i) => {
+      part.position.x = (i - 2 + travel) * 0.72;
+      part.scale.setScalar(1 - THREE.MathUtils.smoothstep(Math.abs(part.position.x), 1.18, 1.44));
+    });
+    press.current.position.y =
+      1.18 -
+      0.35 *
+        (THREE.MathUtils.smoothstep(cycle, 1.2, 1.52) -
+          THREE.MathUtils.smoothstep(cycle, 1.58, 1.95));
+  });
+  return (
+    <group position={[0, 0, 1.66]}>
+      <Block position={[0, 0.42, 0]} size={[3.1, 0.25, 0.55]} color="#222936" />
+      <Block position={[0, 0.35, 0.28]} size={[3.1, 0.055, 0.05]} color="#ff9a34" glow />
+      <group ref={parts}>
+        {[-2, -1, 0, 1].map((i) => (
+          <Block
+            key={i}
+            position={[i * 0.72, 0.655, 0]}
+            size={[0.46, 0.22, 0.38]}
+            color="#d5e0e9"
+          />
+        ))}
+      </group>
+      <Block position={[0, 1.47, 0]} size={[0.86, 0.24, 0.58]} color="#ec6318" />
+      <group ref={press}>
+        <Block position={[0, 0.28, 0]} size={[0.13, 0.66, 0.13]} color="#91a6b4" />
+        <Block position={[0, 0, 0]} size={[0.57, 0.12, 0.5]} color="#ffb34e" />
+      </group>
+    </group>
+  );
+}
+
 function LandmarkStructure({ kind }: { kind: LandmarkKind }) {
   switch (kind) {
     case "factory":
       return (
         <group>
+          <AssemblyLine />
           <Block position={[0, 0.8, 0]} size={[3.6, 1.5, 2.5]} color="#58646a" />
           {beamPositions.map((x) => (
             <mesh key={x} position={[x, 1.72, 0]} rotation={[0, 0, Math.PI / 4]}>
@@ -514,6 +555,21 @@ export default function Milestone({ data, index }: { data: MilestoneType; index:
   const meta = landmarkMeta[data.id];
   return (
     <group position={[roadPoint.x, data.position[1], roadPoint.z]}>
+      {meta.kind === "campus" && (
+        <group rotation={[0, -Math.atan2(offset[1], offset[0]), 0]}>
+          <Block position={[2.1, 0.01, 0]} size={[2.45, 0.012, 1.8]} color="#433c52" />
+          {[-0.54, -0.18, 0.18, 0.54].map((z) => (
+            <Block key={z} position={[1.51, 0.023, z]} size={[0.4, 0.012, 0.17]} color="#fff2bf" />
+          ))}
+          <Block position={[2.1, 0.44, 0.96]} size={[0.06, 0.88, 0.06]} color="#d8e6ef" />
+          <Block position={[2.1, 0.94, 0.96]} size={[0.88, 0.35, 0.06]} color="#f37021" />
+          {[-1, 1].map((i) => (
+            <group key={i} position={[2.2, 0.94 + i * 0.05, 1]} rotation={[0, 0, -i * 0.52]}>
+              <Block position={[0, 0, 0]} size={[0.24, 0.05, 0.025]} color="#fff" glow />
+            </group>
+          ))}
+        </group>
+      )}
       <group position={[offset[0], 0, offset[1]]}>
         <mesh position={[0, 0.1, 0]} receiveShadow>
           <cylinderGeometry args={[2.25, 2.55, 0.2, 8]} />

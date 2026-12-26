@@ -47,6 +47,15 @@ export function portfolio(language: Language) {
         "Go PDF",
       ],
       url: downloads[0].url,
+      migration: {
+        from: "Java · Spring Boot · Thymeleaf",
+        to: "Go · Wails · Vue 3",
+        note: t(
+          "Cuối năm 2026, tôi chuyển ứng dụng sang Go và Wails, giữ SQLite để lưu dữ liệu và bổ sung sao lưu, xuất Excel và PDF.",
+          "In late 2026 I rebuilt the app with Go and Wails, kept SQLite and added backups and Excel and PDF exports.",
+          "2026 年底，我改用 Go 和 Wails，保留 SQLite，并增加备份及 Excel、PDF 导出。",
+        ),
+      },
       intro: t(
         "Giao việc, nhắc hạn và duyệt kết quả trên máy tính qua mạng LAN. Cả đơn vị dùng chung một bảng công việc ngay cả khi không có Internet.",
         "Assign tasks and track progress on a local network.",
@@ -64,9 +73,9 @@ export function portfolio(language: Language) {
           "初版采用 Java、Spring Boot、Thymeleaf 和 SQLite，支持签收、进度更新及完工报告。",
         ),
         t(
-          "Đầu năm 2026 tôi xây dựng phiên bản Java, Spring Boot, Thymeleaf và SQLite. Cuối năm tôi chuyển sang Go và Wails, bổ sung xuất Excel, PDF và sao lưu SQLite. Bản Windows công khai đang thử nghiệm, chỉ dùng dữ liệu mẫu.",
-          "The late-year Go and Wails rebuild adds Excel and PDF exports and SQLite backups. The public Windows beta is for sample data only.",
-          "年底改用 Go 和 Wails，支持导出 Excel、PDF 和备份 SQLite。公开测试版仅限示例数据。",
+          "Bản Windows công khai đang thử nghiệm. Chỉ dùng dữ liệu mẫu.",
+          "The public Windows beta is for sample data only.",
+          "公开测试版仅限示例数据。",
         ),
       ],
     },
@@ -77,6 +86,15 @@ export function portfolio(language: Language) {
       date: upgrade,
       stack: ["C#", ".NET 10", "WPF", "Windows Forms", "Windows Service", "WMI"],
       url: downloads[1].url,
+      migration: {
+        from: "Java Swing · JNA · PowerShell",
+        to: "C# · .NET 10 · WPF",
+        note: t(
+          "Từ USB Guardian đến USB Sentry 2.3, tôi tách phần giám sát thành Windows Service. Dịch vụ tiếp tục ghi nhận kết nối khi người dùng đóng cửa sổ quản lý.",
+          "Moving from USB Guardian to USB Sentry 2.3, I separated monitoring into a Windows Service so it keeps recording connections when the window is closed.",
+          "从 USB Guardian 到 USB Sentry 2.3，我将监控拆分为独立的 Windows 服务，关闭管理窗口后仍可记录连接。",
+        ),
+      },
       intro: t(
         "Bảo vệ dữ liệu trên máy tính cá nhân tại cơ quan. USB Sentry theo dõi thiết bị USB và điện thoại kết nối với Windows, kể cả khi máy ngoại tuyến.",
         "Monitor USB devices on Windows without internet access.",
@@ -89,9 +107,9 @@ export function portfolio(language: Language) {
           "个人办公电脑存有保密资料，需要离线识别陌生设备，降低数据泄露风险。",
         ),
         t(
-          "USB Guardian dùng Java Swing, JNA, Windows API và PowerShell. Bản 2.3 chuyển sang C# và .NET 10, tách dịch vụ nền khỏi giao diện.",
-          "USB Guardian used Java Swing, JNA, Windows APIs and PowerShell. Version 2.3 separates a C# background service from the desktop UI.",
-          "初版使用 Java Swing、JNA、Windows API 和 PowerShell。2.3 版改用 C#，将后台服务与界面分离。",
+          "Ứng dụng theo dõi thiết bị USB và điện thoại kết nối, hiển thị cảnh báo và lưu nhật ký trên máy.",
+          "The app monitors USB and phone connections, shows alerts and keeps a local log.",
+          "应用监控 USB 和手机连接，显示警报并在本机记录日志。",
         ),
         t(
           "Trên Windows Home, khóa màn hình không ngăn truy cập tệp sau khi mở khóa. Các phiên bản Windows được hỗ trợ có thể hạn chế ổ rời theo chính sách hệ thống. Bản 2.3 dùng bộ cài ngoại tuyến, không gửi nhật ký hay tự tải bản cập nhật.",

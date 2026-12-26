@@ -242,7 +242,7 @@ body:has(.folio) {
   color: var(--txt);
   font-size: 16px;
 }
-.folio main > section[id] {
+.folio main > :is(section[id], footer#contact) {
   padding-top: 70px;
   scroll-margin-top: 60px;
 }
@@ -481,7 +481,7 @@ body:has(.folio) {
     padding: 7px;
     font-size: 12px;
   }
-  .folio main > section[id] {
+  .folio main > :is(section[id], footer#contact) {
     padding-top: 48px;
   }
   .folio summary,

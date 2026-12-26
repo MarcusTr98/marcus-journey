@@ -1,6 +1,8 @@
 "use client";
 import { articles } from "@/data/articles";
 
+import BackToTop from "./BackToTop";
+import { DevicePreview } from "./PhoneMockup";
 import Image from "next/image";
 import { Gallery, repository } from "./Gallery";
 import { Compare } from "./Compare";
@@ -222,7 +224,7 @@ export default function Portfolio({
   );
   return (
     <Effects>
-      <div className="folio" id="top">
+      <div className="folio" id="top" tabIndex={-1}>
         {search && (
           <Commands
             language={language}
@@ -325,31 +327,38 @@ export default function Portfolio({
                           )}
                         </p>
                       )}
-                      {(repository(project.id) || project.id === "response") && (
-                        <Gallery
-                          key={project.id}
-                          id={project.id}
-                          title={project.title}
-                          language={language}
-                        />
-                      )}
-                      {featured.includes(project.id) && project.id !== "response" && (
-                        <figure className="detailImage">
-                          <Image
-                            src={`/products/${project.id}.webp`}
-                            alt={project.title}
-                            width={1440}
-                            height={900}
-                            unoptimized
-                            priority
-                          />
-                          <Zoom
-                            src={`/products/${project.id}.webp`}
-                            language={language}
+                      <DevicePreview
+                        key={project.id}
+                        id={project.id}
+                        title={project.title}
+                        language={language}
+                      >
+                        {(repository(project.id) || project.id === "response") && (
+                          <Gallery
+                            key={project.id}
+                            id={project.id}
                             title={project.title}
+                            language={language}
                           />
-                        </figure>
-                      )}
+                        )}
+                        {featured.includes(project.id) && project.id !== "response" && (
+                          <figure className="detailImage">
+                            <Image
+                              src={`/products/${project.id}.webp`}
+                              alt={project.title}
+                              width={1440}
+                              height={900}
+                              unoptimized
+                              priority
+                            />
+                            <Zoom
+                              src={`/products/${project.id}.webp`}
+                              language={language}
+                              title={project.title}
+                            />
+                          </figure>
+                        )}
+                      </DevicePreview>
                       {(project.id === "tasks" ||
                         project.id === "sentry" ||
                         project.id === "response") && (
@@ -455,6 +464,17 @@ export default function Portfolio({
                       )}
                     </>
                   )}
+                  {project?.migration && (
+                    <section className="migration">
+                      <h2>{t("Chuyển đổi công nghệ", "Technology migration", "技术迁移")}</h2>
+                      <div>
+                        <span>{project.migration.from}</span>
+                        <ArrowRight size={20} />
+                        <strong>{project.migration.to}</strong>
+                      </div>
+                      <p>{project.migration.note}</p>
+                    </section>
+                  )}
                 </div>
               </BlurFade>
             </article>
@@ -471,7 +491,7 @@ export default function Portfolio({
                       Marcus Tran<span>.</span>
                     </h1>
                     <strong>Full-Stack Developer</strong>
-                    <div className="flex flex-wrap gap-3">
+                    <div className="heroActions flex flex-wrap gap-3">
                       <a
                         className="cta"
                         href="#projects"
@@ -485,6 +505,10 @@ export default function Portfolio({
                         <ArrowDownToLine size={18} />
                         {copy[language].cv}
                       </button>
+                      <a className="cta secondary" href="#contact">
+                        <Mail size={18} />
+                        {t("Liên hệ", "Contact", "联系")}
+                      </a>
                     </div>
                   </BlurFade>
                 </div>
@@ -745,7 +769,7 @@ export default function Portfolio({
               )}
             </>
           )}
-          <section id="contact">
+          <footer id="contact">
             <div className="business tile magic" onPointerMove={spotlight}>
               <Zoom language={language} portrait src="/images/marcus.jpg" title="Marcus Tran" />
               <div className="reach">
@@ -790,12 +814,9 @@ export default function Portfolio({
                 </div>
               </div>
             </div>
-          </section>
-          <footer className="signature">
-            <small>© 2026 Marcus Tran</small>
-            <a href="#top">{t("Lên đầu trang", "Back to top", "返回顶部")} ↑</a>
           </footer>
         </main>
+        <BackToTop label={t("Lên đầu trang", "Back to top", "返回顶部")} />
         {copied > 0 && <CopyNotice count={copied} message={t("Đã sao chép", "Copied", "已复制")} />}
         {cv && <CvCenter language={language} onClose={() => setCv(false)} />}
       </div>

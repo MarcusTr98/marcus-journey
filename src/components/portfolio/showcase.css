@@ -1,11 +1,3 @@
-.folio .showGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
-.folio .showGrid:empty {
-  display: none;
-}
 .folio .showcase {
   display: flex;
   position: relative;
@@ -15,7 +7,7 @@
     border-color 0.22s,
     box-shadow 0.22s;
 }
-.showcase.response {
+.showcase.tasks {
   --wash: #e2ddff;
 }
 .showcase.sentry {
@@ -192,10 +184,6 @@ html:has(.imageViewer[open]) {
   color: var(--cool);
 }
 @media (max-width: 760px) {
-  .folio .showGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
   .productCopy {
     padding: 18px 18px 15px;
   }
@@ -266,11 +254,6 @@ html:has(.imageViewer[open]) {
 @media (max-width: 760px) {
   .folio .business > .portraitZoom {
     width: 124px;
-  }
-}
-@media (min-width: 761px) {
-  .folio .showGrid {
-    grid-auto-rows: 1fr;
   }
 }
 .folio .productLink::after {
@@ -527,14 +510,14 @@ html:has(.imageViewer[open]) {
 .projectRail .productCopy {
   flex: 1;
 }
-.projectRail .productArt {
+.projectRail.academic .productArt {
   background: linear-gradient(
     125deg,
     color-mix(in srgb, var(--wash) 32%, var(--surface)),
     color-mix(in srgb, var(--wash) 66%, var(--surface))
   );
 }
-[data-theme="dark"] .projectRail .productArt {
+[data-theme="dark"] .projectRail.academic .productArt {
   background: linear-gradient(
     125deg,
     color-mix(in srgb, var(--wash) 19%, var(--surface)),
@@ -647,12 +630,6 @@ html:has(.imageViewer[open]) {
 .folio #case-studies > small {
   color: var(--hot);
 }
-.folio .showGrid {
-  grid-auto-rows: auto;
-}
-.response.showcase {
-  grid-column: 1/-1;
-}
 .taskDemo {
   position: relative;
   z-index: 1;
@@ -692,21 +669,6 @@ html:has(.imageViewer[open]) {
   color: #211f33;
   min-width: 165px;
   justify-content: center;
-}
-@media (min-width: 980px) {
-  .folio .showGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .folio .showcase.response .productLink {
-    flex-direction: row;
-    align-items: center;
-  }
-  .response .productArt {
-    width: 54%;
-  }
-  .folio .response .productCopy h3 {
-    font-size: 34px;
-  }
 }
 @media (max-width: 760px) {
   .folio .hero .intro {
@@ -764,76 +726,10 @@ html:has(.imageViewer[open]) {
     right: -10px;
   }
 }
-.folio .response .productArt {
-  aspect-ratio: 1.6;
-}
-.folio .response .productArt img {
-  inset: 0 !important;
-  width: 100% !important;
-  object-fit: contain;
-  border-radius: 0;
-}
-.shotStrip {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  padding: 18px 24px;
-}
-.folio .shotStrip button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--edge);
-  border-radius: 10px;
-  padding: 7px;
-  text-align: left;
-  font-size: 13px;
-  font-weight: 550;
-}
-.shotStrip img {
-  height: auto;
-  width: 32%;
-  border-radius: 5px;
-}
-.folio .shotStrip button:is(:hover, [aria-pressed="true"]) {
-  border-color: var(--hot);
-  color: var(--hot);
-  background: color-mix(in srgb, var(--hot) 6%, var(--surface));
-}
-@media (max-width: 760px) {
-  .shotStrip {
-    padding: 4px 14px 16px;
-    gap: 5px;
-  }
-  .folio .shotStrip button {
-    flex-direction: column;
-    text-align: center;
-    font-size: 11px;
-    gap: 5px;
-    padding: 4px;
-  }
-  .shotStrip img {
-    width: 100%;
-  }
-}
 .origin img {
   border-radius: 50%;
   margin-right: 6px;
   object-fit: cover;
-}
-.signature {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid var(--edge);
-  margin-top: 32px;
-  padding: 20px 0;
-  font-size: 13px;
-}
-.signature a {
-  color: var(--txt);
 }
 [data-theme="dark"] .folio .hero {
   background: radial-gradient(ellipse at 70% 40%, #ff703314, transparent 62%);
@@ -877,4 +773,230 @@ html:has(.imageViewer[open]) {
     min-height: 40px;
     padding: 4px;
   }
+}
+.featured .showcase {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.featured .showcase .productLink {
+  scroll-snap-align: none;
+}
+.folio .projectRail.featured .productCopy h3 {
+  font-size: clamp(21px, 1.76vw, 28px);
+  line-height: 1.22;
+}
+.folio .projectRail.featured .productCopy h3 svg {
+  flex-shrink: 0;
+}
+.folio .featured .productActions {
+  gap: 8px;
+  font-size: 11px;
+}
+.folio .featured .productActions a {
+  padding-inline: 12px;
+}
+.folio .featured .productArt:has(.compact) > img,
+.folio .academic .productArt:has(.compact) > img {
+  width: 81% !important;
+  left: 4% !important;
+}
+.phoneFrame {
+  display: block;
+  position: relative;
+  aspect-ratio: 390/844;
+  width: min(100%, 280px);
+  box-sizing: content-box;
+  background: #111318;
+  border: 6px solid #101114;
+  border-radius: 42px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #858990,
+    0 0 0 3px #3e4248,
+    0 18px 32px #10183235;
+}
+.phoneFrame:before {
+  content: "";
+  display: block;
+  height: 21px;
+  background: #111318;
+}
+.phoneFrame:after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  translate: -50%;
+  background: #24282d;
+  height: 6px;
+  width: 19%;
+  border-radius: 9px;
+}
+.phoneFrame.compact {
+  position: absolute;
+  right: 8%;
+  bottom: 3%;
+  height: 86%;
+  width: auto;
+  aspect-ratio: 390/844;
+  border-width: 3px;
+  border-radius: 17% / 8%;
+  box-shadow:
+    0 0 0 1px #808187,
+    0 5px 18px #0a15274d;
+}
+.phoneFrame.compact:before {
+  height: 3%;
+}
+.phoneFrame.compact:after {
+  top: 1%;
+  height: 1.25%;
+}
+.folio .phoneFrame img,
+.folio .productArt .phoneFrame img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 0;
+  box-shadow: none;
+  position: static;
+  transform: none;
+}
+.devices {
+  display: flex;
+  width: fit-content;
+  padding: 4px;
+  background: var(--base);
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  margin: 22px auto 0;
+  gap: 4px;
+}
+.folio .devices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.folio .devices button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--txt);
+  box-shadow: 0 1px 5px #0002;
+  font-weight: 600;
+}
+.phoneStage {
+  margin: 20px 0;
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 32px 24px 22px;
+  gap: 24px;
+  border-radius: 18px;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    color-mix(in srgb, var(--hot) 14%, var(--base)),
+    var(--base)
+  );
+}
+.phoneStage .phoneFrame {
+  aspect-ratio: auto;
+}
+.phoneStage figcaption {
+  font-size: 13px;
+  color: var(--sub);
+}
+.folio .backTop {
+  position: fixed;
+  right: clamp(12px, 2vw, 36px);
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--txt);
+  color: var(--surface);
+  box-shadow: 0 5px 18px #1113;
+  z-index: 9;
+}
+.folio .backTop:hover {
+  background: var(--hot);
+}
+.folio .migration > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+  font-size: 15px;
+}
+.folio .migration strong {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.folio .migration > div > span {
+  color: var(--sub);
+}
+@media (max-width: 1100px) {
+  .folio .heroActions {
+    gap: 7px;
+  }
+  .folio .heroActions .cta {
+    padding-inline: 10px;
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (max-width: 900px) {
+  .folio .backTop {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (max-width: 480px) {
+  .folio .heroActions .cta {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .folio .heroActions svg {
+    width: 15px;
+  }
+  .folio .devices button {
+    font-size: 12px;
+    padding: 10px 7px;
+  }
+}
+@media (max-width: 374px) {
+  .heroActions svg {
+    display: none;
+  }
+  .folio .heroActions .cta {
+    padding-inline: 7px;
+  }
+}
+
+.folio .featured .showcase:has(.compact) .shotZoom {
+  right: auto;
+  left: 10px;
+  top: 10px;
+}
+.folio .projectRail .productCopy h3 {
+  text-wrap: balance;
+}
+.folio .projectRail .productCopy h3 svg {
+  flex-shrink: 0;
+}
+.folio .projectRail.featured .response .productCopy h3 {
+  font-size: clamp(21px, 1.55vw, 25px);
+}
+.folio .projectRail .showcase .productLink {
+  min-height: 0;
+}
+.folio .projectRail .showcase .productArt {
+  flex-shrink: 0;
 }

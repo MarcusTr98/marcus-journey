@@ -404,7 +404,7 @@ test("reload starts at the top without breaking direct section links", async ({ 
 
 test("academic projects scroll one card at a time", async ({ page }) => {
   await page.goto("/vi");
-  const rail = page.locator(".projectRail");
+  const rail = page.locator(".projectRail.academic");
   const cards = rail.locator(".project");
   await expect(cards).toHaveCount(4);
   await expect(cards.first()).toBeVisible();
@@ -439,17 +439,22 @@ test("LAN simulation and featured civil defence", async ({ page }) => {
 });
 test("civil defence gallery, event card and FPT rail", async ({ page, isMobile }) => {
   await page.goto("/vi");
-  await expect(page.locator(".response .shotStrip button")).toHaveCount(4);
-  await page.locator(".response .shotStrip button").last().click();
-  await expect(page.locator(".response .productArt img")).toHaveAttribute(
-    "src",
-    "/products/response/3.webp",
-  );
+  const featured = page.locator(".projectRail.featured");
+  await expect(featured.locator(".showcase")).toHaveCount(4);
+  await expect(featured.locator(".phoneFrame")).toHaveCount(2);
+  await expect(page.locator(".academic .phoneFrame")).toHaveCount(4);
+  const next = featured.getByRole("button", { name: "Dự án tiếp theo" });
+  const back = featured.getByRole("button", { name: "Dự án trước" });
+  await expect(back).toBeDisabled();
+  await next.click();
+  await expect(back).toBeEnabled();
+  await back.click();
+  await expect(back).toBeDisabled();
   await expect(page.locator(".practice.events")).toHaveAttribute("href", "/vi/work/events");
   await expect(page.locator(".railHeading")).toContainText("FPT Polytechnic");
   expect(
     await page
-      .locator(".projectRail .cards")
+      .locator(".projectRail.academic .cards")
       .evaluate(
         (el) =>
           [...el.children].filter(
@@ -474,4 +479,33 @@ test("interactive rescue and USB simulations", async ({ page }) => {
       await expect(demo.getByRole("status")).toContainText(label);
     }
   }
+});
+test("mobile mockups and migration histories", async ({ page }) => {
+  test.setTimeout(60000);
+  for (const id of ["mastery", "store", "electronics", "video", "quiz", "response"]) {
+    await page.goto("/vi/work/" + id);
+    await page.locator(".devices button").last().click();
+    const phone = page.locator(".phoneStage img");
+    await expect(phone).toHaveAttribute("src", "/products/mobile/" + id + ".webp");
+    await expect
+      .poll(() => phone.evaluate((node) => (node as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+    await page.locator(".devices button").first().click();
+    await expect(page.locator(".detailImage")).toBeVisible();
+  }
+  for (const id of ["tasks", "sentry"]) {
+    await page.goto("/vi/work/" + id);
+    await expect(page.locator(".devices")).toHaveCount(0);
+    await expect(page.locator(".migration")).toContainText(
+      id === "tasks" ? "Go · Wails" : "C# · .NET 10",
+    );
+  }
+});
+test("hero contact and floating return", async ({ page }) => {
+  await page.goto("/vi");
+  await expect(page.locator(".backTop")).toHaveCount(0);
+  await page.locator(".heroActions a[href='#contact']").click();
+  await expect(page.locator("#contact")).toBeInViewport();
+  await page.locator(".backTop").click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });
