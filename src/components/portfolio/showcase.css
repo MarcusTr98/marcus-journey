@@ -1,11 +1,9 @@
-.folio .showGrid,
-.folio #projects .cards {
+.folio .showGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
-.folio .showGrid:empty,
-.folio #projects .cards:empty {
+.folio .showGrid:empty {
   display: none;
 }
 .folio .showcase {
@@ -173,7 +171,6 @@ html:has(.imageViewer[open]) {
   outline-offset: 2px;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project:hover .productArt img,
   .showcase:has(.productLink:hover) .productArt img {
     transform: translateY(-5px) scale(1.022);
   }
@@ -187,7 +184,7 @@ html:has(.imageViewer[open]) {
 }
 .folio #projects h2.moreWork {
   font-size: clamp(24px, 2.5vw, 32px);
-  margin: 34px 0 20px;
+  margin: 0;
 }
 .folio .roleLine {
   font-weight: 650;
@@ -195,8 +192,7 @@ html:has(.imageViewer[open]) {
   color: var(--cool);
 }
 @media (max-width: 760px) {
-  .folio .showGrid,
-  .folio #projects .cards {
+  .folio .showGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
@@ -508,4 +504,110 @@ html:has(.imageViewer[open]) {
   font-size: 15px;
   line-height: 1.65;
   color: var(--sub);
+}
+
+.folio #projects .projectRail .cards {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 22px) / 2);
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.projectRail .cards::-webkit-scrollbar {
+  display: none;
+}
+.projectRail .project {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.projectRail .productCopy {
+  flex: 1;
+}
+.projectRail .productArt {
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--wash) 32%, var(--surface)),
+    color-mix(in srgb, var(--wash) 66%, var(--surface))
+  );
+}
+[data-theme="dark"] .projectRail .productArt {
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--wash) 19%, var(--surface)),
+    color-mix(in srgb, var(--wash) 7%, var(--surface))
+  );
+}
+.folio .projectRail a.project:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--txt) 15%, var(--edge));
+}
+.folio .projectRail a.project:focus-visible {
+  outline-offset: -3px;
+}
+.railHeading,
+.railActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.railHeading {
+  margin: 28px 0 16px;
+  flex-wrap: wrap;
+}
+.railActions {
+  margin-left: auto;
+}
+.railActions span {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--sub);
+  margin-right: 4px;
+}
+.railActions button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--txt);
+  cursor: pointer;
+}
+.railActions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.railActions button:enabled:hover {
+  background: var(--edge);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .projectRail .cards {
+    scroll-behavior: smooth;
+  }
+  .projectRail .project:hover img {
+    transform: scale(1.012);
+  }
+}
+@media (max-width: 760px) {
+  .folio #projects .projectRail .cards {
+    grid-auto-columns: 100%;
+    gap: 14px;
+  }
+  .folio #projects .railHeading h2.moreWork {
+    font-size: clamp(18px, 5vw, 22px);
+  }
+  .railActions {
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .railActions span {
+    display: none;
+  }
 }

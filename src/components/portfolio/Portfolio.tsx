@@ -4,6 +4,7 @@ import { articles } from "@/data/articles";
 import Image from "next/image";
 import { Gallery, repository } from "./Gallery";
 import { Compare } from "./Compare";
+import ProjectRail from "./ProjectRail";
 import Skills from "./Skills";
 import ProductionSkills from "./ProductionSkills";
 import TechLogo from "./TechLogo";
@@ -40,7 +41,7 @@ import type { Milestone } from "@/types";
 import type { Language } from "@/types";
 import dynamic from "next/dynamic";
 
-import { AnimatePresence, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { NumberTicker } from "@/components/ui/number-ticker";
@@ -563,60 +564,15 @@ export default function Portfolio({
                         document.getElementById("projects")?.scrollIntoView();
                       }}
                     />
-                    <h2 className="moreWork">
-                      {t("Các dự án khác", "More projects", "其他项目")}
-                      <span>.</span>
-                    </h2>
                   </>
                 )}
-                <div className="cards">
-                  <AnimatePresence initial={false} mode="popLayout">
-                    {visible
-                      .filter((p) => !featured.includes(p.id))
-                      .map((p) => (
-                        <m.a
-                          href={work + p.id}
-
-                          layout="position"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: reduced ? 0 : 0.24 }}
-                          key={p.id}
-                          className="tile project magic"
-                          onPointerMove={spotlight}
-                        >
-                          <div className={`productArt ${p.id}`}>
-                            <Image
-                              className="projectCover"
-                              src={`/products/${p.id}/0-small.webp`}
-                              alt=""
-                              fill
-                              unoptimized
-                            />
-                          </div>
-                          <div className="productCopy">
-                            <small>
-                              {p.group} · {p.date}
-                            </small>
-                            <h3>
-                              {p.title}
-                              <ArrowUpRight size={21} />
-                            </h3>
-                            <p>{p.intro}</p>
-                            <div className="tags">
-                              {p.stack.slice(0, 4).map((s) => (
-                                <span key={s}>
-                                  <TechLogo name={s} />
-                                  {s}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        </m.a>
-                      ))}
-                  </AnimatePresence>
-                </div>
+                <ProjectRail
+                  language={language}
+                  work={work}
+                  projects={visible.filter((p) => !featured.includes(p.id))}
+                  showTitle={!filter && !skill}
+                  key={JSON.stringify([filter, skill])}
+                />
               </section>
               <section id="about">
                 <h2>

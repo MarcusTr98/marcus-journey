@@ -399,3 +399,29 @@ test("reload starts at the top without breaking direct section links", async ({ 
   await expect(page.locator(".productHead")).toBeInViewport();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });
+
+test("academic projects scroll one card at a time", async ({ page }) => {
+  await page.goto("/vi");
+  const rail = page.locator(".projectRail");
+  const cards = rail.locator(".project");
+  await expect(cards).toHaveCount(4);
+  await expect(cards.first()).toBeVisible();
+  const next = rail.getByRole("button", { name: "Dự án tiếp theo" });
+  const previous = rail.getByRole("button", { name: "Dự án trước" });
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await expect
+    .poll(() =>
+      rail
+        .locator(".cards")
+        .evaluate((el) => Math.abs(el.scrollLeft - (el.children[1] as HTMLElement).offsetLeft)),
+    )
+    .toBeLessThan(2);
+  await previous.click();
+  await expect.poll(() => rail.locator(".cards").evaluate((el) => el.scrollLeft)).toBeLessThan(2);
+  expect(
+    await cards.evaluateAll(
+      (nodes) => new Set(nodes.map((n) => n.getBoundingClientRect().top)).size,
+    ),
+  ).toBe(1);
+});
