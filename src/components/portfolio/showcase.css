@@ -32,6 +32,18 @@
   padding: 0;
   gap: 0;
 }
+.productArt.store {
+  --wash: #ffcaca;
+}
+.productArt.electronics {
+  --wash: #ffdfa9;
+}
+.productArt.video {
+  --wash: #c5d7eb;
+}
+.productArt.quiz {
+  --wash: #ffbf98;
+}
 .productArt {
   position: relative;
   aspect-ratio: 1.97;
@@ -161,6 +173,7 @@ html:has(.imageViewer[open]) {
   outline-offset: 2px;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project:hover .productArt img,
   .showcase:has(.productLink:hover) .productArt img {
     transform: translateY(-5px) scale(1.022);
   }
@@ -419,7 +432,6 @@ html:has(.imageViewer[open]) {
     height: 16px;
   }
 }
-.projectCover,
 .galleryNav img {
   display: block;
   width: 100%;

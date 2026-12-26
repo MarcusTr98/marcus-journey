@@ -285,8 +285,8 @@ body:has(.folio) {
 .folio .project {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 26px;
+  padding: 0;
+  overflow: hidden;
 }
 .folio .projectIcon {
   display: grid;
@@ -306,9 +306,7 @@ body:has(.folio) {
 .folio .projectIcon:is(.quiz, .mastery) {
   color: var(--ok);
 }
-.folio .project small {
-  margin-top: 10px;
-}
+
 .folio h3 {
   font-size: 22px;
   line-height: 1.35;
@@ -1851,9 +1849,7 @@ html:has(.explore[open]) {
   .folio .wrap {
     width: min(1360px, 78%);
   }
-  .folio .project {
-    padding: 32px;
-  }
+
   .folio .project p {
     font-size: 16px;
   }

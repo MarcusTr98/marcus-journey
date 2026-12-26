@@ -577,30 +577,32 @@ export default function Portfolio({
                           className="tile project magic"
                           onPointerMove={spotlight}
                         >
-                          <div className="flex items-center justify-between">
-                            <ProjectIcon id={p.id} />
-                            <ArrowUpRight />
+                          <div className={`productArt ${p.id}`}>
+                            <Image
+                              className="projectCover"
+                              src={`/products/${p.id}/0-small.webp`}
+                              alt=""
+                              fill
+                              unoptimized
+                            />
                           </div>
-                          <Image
-                            className="projectCover"
-                            src={`/products/${p.id}/0-small.webp`}
-                            alt={p.title}
-                            width={640}
-                            height={400}
-                            unoptimized
-                          />
-                          <small>
-                            {p.group} · {p.date}
-                          </small>
-                          <h3>{p.title}</h3>
-                          <p>{p.intro}</p>
-                          <div className="tags">
-                            {p.stack.slice(0, 4).map((s) => (
-                              <span key={s}>
-                                <TechLogo name={s} />
-                                {s}
-                              </span>
-                            ))}
+                          <div className="productCopy">
+                            <small>
+                              {p.group} · {p.date}
+                            </small>
+                            <h3>
+                              {p.title}
+                              <ArrowUpRight size={21} />
+                            </h3>
+                            <p>{p.intro}</p>
+                            <div className="tags">
+                              {p.stack.slice(0, 4).map((s) => (
+                                <span key={s}>
+                                  <TechLogo name={s} />
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
                           </div>
                         </m.a>
                       ))}
