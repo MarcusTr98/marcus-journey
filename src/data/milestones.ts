@@ -136,7 +136,7 @@ export const milestoneCatalog: Omit<Milestone, "stage">[] = [
     summary:
       "I led a team of five, chose the architecture and built most of the product. I reviewed code, integrated modules and signed off on functionality.",
     highlights: [
-      "Product vision, technical leadership and end-to-end architecture",
+      "SQL Server backend, with the goal of letting merchants across sectors configure their own catalogs",
       "Grounded Gemini sales advisor, streaming responses and AI business intelligence",
       "Dynamic storefront/admin CMS, real-time support and configurable experiences",
       "Transaction-safe checkout, VNPAY, GHN automation, refunds and warranty workflows",

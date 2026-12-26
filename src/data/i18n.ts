@@ -79,7 +79,7 @@ const vi: L[] = [
     "Trưởng nhóm · Kiến trúc sư Giải pháp",
     "Tôi dẫn dắt nhóm 5 thành viên, chọn giải pháp và thực hiện phần lớn dự án. Tôi review mã nguồn, tích hợp các phần việc và duyệt chức năng trước khi bàn giao.",
     [
-      "Tầm nhìn sản phẩm, lãnh đạo kỹ thuật và kiến trúc end-to-end",
+      "Hướng tới cửa hàng đa ngành, cho phép chủ shop tự thiết lập danh mục và dữ liệu sản phẩm trên SQL Server",
       "Gemini tư vấn bám catalog, phản hồi streaming và AI phân tích kinh doanh",
       "Storefront/CMS quản trị động, hỗ trợ thời gian thực và trải nghiệm cấu hình được",
       "Checkout an toàn giao dịch, VNPAY, tự động hóa GHN, hoàn tiền và bảo hành",
@@ -182,7 +182,7 @@ const zh: L[] = [
     "团队负责人 · 解决方案架构师",
     "我带领五人团队，负责技术选型和大部分开发工作，审查代码、集成模块并验收功能。",
     [
-      "产品愿景、技术领导与端到端架构",
+      "目标是让不同行业的商家自行配置商品分类与数据，数据库采用 SQL Server",
       "基于商品目录的Gemini顾问、流式响应与AI商业分析",
       "动态商城与管理CMS、实时支持及可配置体验",
       "交易安全结账、VNPAY、GHN自动化、退款与保修流程",

@@ -178,7 +178,7 @@ export function portfolio(language: Language) {
         "Java 21",
         "Spring Boot",
         "Vue 3",
-        "PostgreSQL",
+        "SQL Server",
         "Pinia",
         "WebSocket",
         "Gemini",
@@ -189,9 +189,9 @@ export function portfolio(language: Language) {
       ],
       milestone: "store",
       intro: t(
-        "Cửa hàng thiết bị công nghệ với trợ lý Gemini tư vấn theo danh mục. Một đơn hàng đi từ khâu chọn máy đến thanh toán, giao hàng và bảo hành trên cùng hệ thống.",
-        "Graduation project with an AI shopping assistant.",
-        "带有 AI 导购的电商毕业项目。",
+        "Đồ án tốt nghiệp Marcus Store dùng đồ điện tử để minh họa. Mục tiêu là để chủ cửa hàng tự cấu hình danh mục, nhập sản phẩm và mở bán ở nhiều ngành hàng mà không cần sửa mã nguồn.",
+        "Graduation project presented with an electronics catalog. The goal is to let merchants configure categories and add their own products across retail sectors without changing the code.",
+        "毕业答辩以电子产品为例。目标是让不同行业的商家自行配置分类、录入商品即可开店，无需修改代码。",
       ),
     },
     {

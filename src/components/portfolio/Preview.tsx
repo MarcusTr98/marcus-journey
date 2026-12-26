@@ -139,8 +139,8 @@ function Scene({ id, language, blocked, interactive }: PreviewProps) {
     ],
     mastery: ["git switch -c demo", "git commit -m 'UI'", "git switch main && git merge demo"],
     store: [
-      t("Tìm máy học tập", "Study laptop", "学习电脑"),
-      t("AI gợi ý laptop", "AI suggests a laptop", "AI 推荐笔记本"),
+      t("Tìm sản phẩm", "Find a product", "查找商品"),
+      t("AI tư vấn", "AI guidance", "AI 导购"),
       t("Thêm vào giỏ", "Add to bag", "加入购物袋"),
     ],
     electronics: ["8 GB · 256 GB", "16 GB · 512 GB", "32 GB · 1 TB"],

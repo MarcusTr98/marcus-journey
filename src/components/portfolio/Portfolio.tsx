@@ -820,7 +820,7 @@ export default function Portfolio({
                     <Phone />
                     {profile.phoneDisplay}
                   </a>
-                  <a href={profile.github}>
+                  <a href={profile.github} target="_blank" rel="noopener noreferrer">
                     GitHub
                     <ArrowUpRight />
                   </a>
