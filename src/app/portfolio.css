@@ -1540,15 +1540,12 @@ body:has(.folio) {
       0/12px 12px,
     color-mix(in srgb, var(--accent) 6%, var(--surface));
 }
-.demo-tasks,
-.demo-store {
+.demo-tasks {
   --accent: var(--hot);
 }
-.demo-mastery,
 .demo-quiz {
   --accent: var(--ok);
 }
-.demo-video,
 .demo-response {
   --accent: var(--red);
 }
@@ -1597,8 +1594,7 @@ body:has(.folio) {
   vertical-align: middle;
 }
 .board,
-.mapDemo,
-.film {
+.mapDemo {
   width: 82%;
   height: 55px;
   display: flex;
@@ -1637,9 +1633,7 @@ body:has(.folio) {
   background: currentColor;
   transition: width 0.6s;
 }
-.secure,
-.bag,
-.ram {
+.secure {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1653,28 +1647,7 @@ body:has(.folio) {
   background: var(--surface);
   box-shadow: 0 0 0 7px color-mix(in srgb, currentColor 8%, transparent);
 }
-.ram i {
-  height: 30px;
-  width: 9px;
-  border-radius: 4px;
-  background: currentColor;
-}
-.film {
-  background: linear-gradient(135deg, #191633, #dc6246, #fcad58, #442344) 0 0/220% 100%;
-  color: white;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  transition: background-position 0.5s;
-}
-.film i {
-  position: absolute;
-  bottom: 4px;
-  height: 3px;
-  background: white;
-  left: 2%;
-  transition: width 0.45s;
-}
+
 @keyframes demoIn {
   from {
     opacity: 0.25;
@@ -1850,45 +1823,26 @@ html:has(.explore[open]) {
     background-position: -100%;
   }
 }
-.compare {
-  margin: 20px 0;
-}
 .contrast {
   display: grid;
-  position: relative;
-  margin: 12px 0;
-  border-radius: 14px;
-  overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 20px 0;
 }
 .contrast > div {
-  grid-area: 1/1;
   background: var(--base);
-  display: grid;
-  gap: 6px;
-  padding: 18px;
-  font-size: 14px;
+  border-radius: 14px;
+  padding: clamp(9px, 2vw, 18px);
+  font-size: clamp(13px, 2vw, 15px);
+  overflow-wrap: anywhere;
+}
+.folio .contrast strong {
+  display: block;
+  font-size: inherit;
+  margin-bottom: 6px;
 }
 .contrast > div + div {
   background: color-mix(in srgb, var(--ok) 11%, var(--surface));
-}
-.contrast i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--ok);
-}
-.contrast span {
-  animation: demoIn 0.4s both;
-}
-.compare input {
-  width: 100%;
-  margin: 0;
-  accent-color: var(--ok);
-  height: 30px;
-}
-.compare .tools {
-  justify-content: space-between;
 }
 .dock {
   display: none;

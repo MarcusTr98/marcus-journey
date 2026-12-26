@@ -419,3 +419,57 @@ html:has(.imageViewer[open]) {
     height: 16px;
   }
 }
+.projectCover,
+.galleryNav img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+}
+.folio .gallery .detailImage {
+  margin: 22px 0 12px;
+  touch-action: pan-y pinch-zoom;
+}
+.galleryNav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(3px, 1vw, 10px);
+}
+.galleryNav button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 clamp(28px, 5vw, 42px);
+  min-height: 44px;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.galleryNav button[aria-pressed] {
+  flex: 0 1 95px;
+}
+.galleryNav img {
+  border-radius: 7px;
+  opacity: 0.65;
+}
+.galleryNav [aria-pressed="true"] img,
+.galleryNav button:hover img {
+  opacity: 1;
+  outline: 2px solid var(--cool);
+  outline-offset: 1px;
+}
+.galleryCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 13px;
+  margin: 12px 0 24px;
+  color: var(--sub);
+}
+.galleryCaption span:first-child {
+  font-weight: 600;
+  color: var(--txt);
+}

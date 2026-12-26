@@ -6,9 +6,6 @@ import {
   ShieldCheck,
   Usb,
   MapPin,
-  GitBranch,
-  ShoppingBag,
-  Monitor,
   ArrowRight,
   Trophy,
   Timer,
@@ -137,14 +134,6 @@ function Scene({ id, language, blocked, interactive }: PreviewProps) {
       t("Điều đội", "Dispatch", "调度"),
       t("Đã đến", "Arrived", "到达"),
     ],
-    mastery: ["git switch -c demo", "git commit -m 'UI'", "git switch main && git merge demo"],
-    store: [
-      t("Tìm sản phẩm", "Find a product", "查找商品"),
-      t("AI tư vấn", "AI guidance", "AI 导购"),
-      t("Thêm vào giỏ", "Add to bag", "加入购物袋"),
-    ],
-    electronics: ["8 GB · 256 GB", "16 GB · 512 GB", "32 GB · 1 TB"],
-    video: ["00:00", "00:15", "00:30"],
   };
   return (
     <div ref={ref} className={"demo demo-" + id}>
@@ -178,48 +167,8 @@ function Scene({ id, language, blocked, interactive }: PreviewProps) {
             <i style={{ width: (step + 1) * 26 + "%" }} />
             <MapPin size={20} />
           </span>
-        ) : id === "sentry" ? (
-          <span className="secure">{step === 1 ? <Usb /> : <ShieldCheck />}</span>
-        ) : id === "mastery" ? (
-          <>
-            <GitBranch />
-            <svg width="126" height="40" aria-hidden>
-              <path
-                d="M6 30H120M25 30Q38 30 44 10H80Q90 30 102 30"
-                stroke="currentColor"
-                fill="none"
-                strokeWidth="2"
-              />
-              {[6, 44, 80, 102].map((x, i) => (
-                <circle
-                  key={x}
-                  cx={x}
-                  cy={i === 1 || i === 2 ? 10 : 30}
-                  r="5"
-                  fill={step + 1 >= i ? "currentColor" : "var(--edge)"}
-                />
-              ))}
-            </svg>
-          </>
-        ) : id === "store" ? (
-          <span className="bag">
-            <ShoppingBag />
-            {["?", "✦", "+1"][step]}
-          </span>
-        ) : id === "electronics" ? (
-          <>
-            <Monitor size={38} />
-            <span className="ram">
-              {[1, 2, 3].map((i) => (
-                <i key={i} style={{ opacity: i <= step + 1 ? 1 : 0.2 }} />
-              ))}
-            </span>
-          </>
         ) : (
-          <span className="film" style={{ backgroundPosition: step * 50 + "% center" }}>
-            <Play size={21} />
-            <i style={{ width: step * 45 + 8 + "%" }} />
-          </span>
+          <span className="secure">{step === 1 ? <Usb /> : <ShieldCheck />}</span>
         )}
         <strong key={step}>
           {labels[id][step]} {interactive && <ArrowRight size={13} />}

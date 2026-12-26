@@ -2,6 +2,8 @@
 import { articles } from "@/data/articles";
 
 import Image from "next/image";
+import { Gallery, repository } from "./Gallery";
+import { Compare } from "./Compare";
 import Skills from "./Skills";
 import ProductionSkills from "./ProductionSkills";
 import TechLogo from "./TechLogo";
@@ -50,7 +52,7 @@ const Report = dynamic(() => import("./Report"));
 const Preview = dynamic(() => import("./Preview"), { ssr: false });
 const Commands = dynamic(() => import("./Commands").then((m) => m.Commands), { ssr: false });
 const Flow = dynamic(() => import("./Flow").then((m) => m.Flow));
-const Compare = dynamic(() => import("./Flow").then((m) => m.Compare), { ssr: false });
+
 const CopyNotice = dynamic(() => import("./CopyNotice"), { ssr: false });
 const CvCenter = dynamic(() => import("./CvCenter"), { ssr: false });
 const normalize = (tech: string) => tech.replace(/ \d+$/, "");
@@ -264,6 +266,16 @@ export default function Portfolio({
                 <div className="tile">
                   <div className="productHead">
                     <ProjectIcon id={item.id} />
+                    {project && repository(project.id) && (
+                      <a
+                        className="cta repoLink"
+                        href={repository(project.id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <TechLogo name="GitHub" /> GitHub <ArrowUpRight />
+                      </a>
+                    )}
                     {project?.url && (
                       <a className="cta" href={project.url} target="_blank" rel="noreferrer">
                         {action(project.id, language)}
@@ -312,6 +324,14 @@ export default function Portfolio({
                           )}
                         </p>
                       )}
+                      {repository(project.id) && (
+                        <Gallery
+                          key={project.id}
+                          id={project.id}
+                          title={project.title}
+                          language={language}
+                        />
+                      )}
                       {featured.includes(project.id) && (
                         <figure className="detailImage">
                           <Image
@@ -331,16 +351,18 @@ export default function Portfolio({
                       )}
                       {project.id !== "mastery" && (
                         <>
-                          <div className="projectLab">
-                            <div className="demoSlot">
-                              <Preview
-                                id={project.id}
-                                language={language}
-                                interactive
-                                blocked={search || cv}
-                              />
+                          {(!repository(project.id) || project.id === "quiz") && (
+                            <div className="projectLab">
+                              <div className="demoSlot">
+                                <Preview
+                                  id={project.id}
+                                  language={language}
+                                  interactive
+                                  blocked={search || cv}
+                                />
+                              </div>
                             </div>
-                          </div>
+                          )}
                           <h2>{t("Công nghệ", "Technology", "技术栈")}</h2>
                           <div className="tags">
                             {project.stack.map((s) => (
@@ -559,9 +581,14 @@ export default function Portfolio({
                             <ProjectIcon id={p.id} />
                             <ArrowUpRight />
                           </div>
-                          <div className="demoSlot">
-                            <Preview language={language} id={p.id} blocked={search || cv} />
-                          </div>
+                          <Image
+                            className="projectCover"
+                            src={`/products/${p.id}/0-small.webp`}
+                            alt={p.title}
+                            width={640}
+                            height={400}
+                            unoptimized
+                          />
                           <small>
                             {p.group} · {p.date}
                           </small>
