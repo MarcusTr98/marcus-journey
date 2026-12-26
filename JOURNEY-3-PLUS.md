@@ -18,8 +18,8 @@
 ## Cách xem thử
 
 - Trang chủ dùng cảnh bình minh từ 05:00, ban ngày từ 08:00, hoàng hôn từ 16:00 và ban đêm từ 18:30 theo giờ Việt Nam.
-- Bấm vào tên hoặc nội dung thẻ để xem nhanh. Mũi tên góc phải mở trang chi tiết. Trong khung xem nhanh, dùng ← và → hoặc vuốt ngang để chuyển dự án. Vuốt dọc ở tiêu đề để đổi chiều cao hoặc đóng khung.
-- Mở Giao Việc Nhanh → Quy trình. Nhập việc mẫu rồi kéo thanh Trước / Sau. Dữ liệu nhập chỉ nằm trong bộ nhớ của khung đang mở.
+- Bấm vào bất kỳ đâu trên thẻ để mở trang chi tiết. Chọn Khám phá kỹ thuật để mở khung xem nhanh. Trong khung xem nhanh, dùng ← và → hoặc vuốt ngang để chuyển dự án. Vuốt dọc ở tiêu đề để đổi chiều cao hoặc đóng khung.
+- Mở Giao Việc Nhanh → Khám phá kỹ thuật → Quy trình. Nhập việc mẫu rồi kéo thanh Trước / Sau. Dữ liệu nhập chỉ nằm trong bộ nhớ của khung đang mở.
 - Dùng ⌘ K hoặc Ctrl K để tìm dự án theo tên, công nghệ, kinh nghiệm hoặc thao tác. Thử gõ `giang day`. Dùng ↑, ↓, Enter và Esc để điều khiển.
 - Trong Hành trình, chọn chặng và trang rồi mở liên kết 3D. Trên trang báo cáo, dùng mục lục cố định hoặc vuốt ngang trên thanh mục lục để đổi bài.
 

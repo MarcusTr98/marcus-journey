@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { translator } from "@/data/portfolio";
 import type { Language } from "@/types";
-function QuizCover({ language }: { language: Language }) {
+type PreviewProps = { id: string; language: Language; blocked: boolean; interactive?: boolean };
+function QuizCover({ language, interactive }: PreviewProps) {
   const t = translator(language);
   const [start, begin] = useState(0);
   const [score, finish] = useState<number | null>(null);
@@ -63,23 +64,26 @@ function QuizCover({ language }: { language: Language }) {
               </li>
             ))}
           </ol>
-          <button className="race" onClick={() => begin(performance.now())}>
-            <Timer size={16} />
-            {score === null
-              ? t("Thi thử", "Try quiz", "试答")
-              : score < 0
-                ? t("Sai · Thử lại", "Retry", "答错了 · 重试")
-                : t("Đúng · Thi lại", "Correct · Retry", "正确 · 重试")}
-          </button>
+          {interactive && (
+            <button className="race" onClick={() => begin(performance.now())}>
+              <Timer size={16} />
+              {score === null
+                ? t("Thi thử", "Try quiz", "试答")
+                : score < 0
+                  ? t("Sai · Thử lại", "Retry", "答错了 · 重试")
+                  : t("Đúng · Thi lại", "Correct · Retry", "正确 · 重试")}
+            </button>
+          )}
         </>
       )}
     </div>
   );
 }
-export default function Preview(props: { id: string; language: Language; blocked: boolean }) {
-  return props.id === "quiz" ? <QuizCover language={props.language} /> : <Scene {...props} />;
+export default function Preview(props: PreviewProps) {
+  return props.id === "quiz" ? <QuizCover {...props} /> : <Scene {...props} />;
 }
-function Scene({ id, language, blocked }: { id: string; language: Language; blocked: boolean }) {
+function Scene({ id, language, blocked, interactive }: PreviewProps) {
+  const Surface = interactive ? "button" : "span";
   const t = translator(language);
   const [step, set] = useState(0),
     [paused, pause] = useState(false);
@@ -146,16 +150,22 @@ function Scene({ id, language, blocked }: { id: string; language: Language; bloc
     <div ref={ref} className={"demo demo-" + id}>
       <div>
         <span>● {t("Mô phỏng", "Demo", "演示")}</span>
-        <button
-          aria-label={paused ? t("Phát", "Play", "播放") : t("Tạm dừng", "Pause", "暂停")}
-          onClick={() => {
-            pause(!paused);
-          }}
-        >
-          {paused ? <Play size={14} /> : <Pause size={14} />}
-        </button>
+        {interactive && (
+          <button
+            aria-label={paused ? t("Phát", "Play", "播放") : t("Tạm dừng", "Pause", "暂停")}
+            onClick={() => {
+              pause(!paused);
+            }}
+          >
+            {paused ? <Play size={14} /> : <Pause size={14} />}
+          </button>
+        )}
       </div>
-      <button className="scene" onClick={next} title={t("Bước tiếp", "Next step", "下一步")}>
+      <Surface
+        className="scene"
+        onClick={interactive ? next : undefined}
+        title={interactive ? t("Bước tiếp", "Next step", "下一步") : undefined}
+      >
         {id === "tasks" ? (
           <span className="board">
             {[0, 1, 2].map((i) => (
@@ -212,9 +222,9 @@ function Scene({ id, language, blocked }: { id: string; language: Language; bloc
           </span>
         )}
         <strong key={step}>
-          {labels[id][step]} <ArrowRight size={13} />
+          {labels[id][step]} {interactive && <ArrowRight size={13} />}
         </strong>
-      </button>
+      </Surface>
     </div>
   );
 }

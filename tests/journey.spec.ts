@@ -63,7 +63,8 @@ test("career chapters, portrait and archived reports", async ({ page }) => {
   await expect(page.locator(".chapters button")).toHaveCount(3);
   await page.locator(".chapters button").nth(1).click();
   await page.getByRole("button", { name: "Trang 2" }).click();
-  await expect(page.locator(".pathway")).toContainText("VHunter Event");
+  await expect(page.locator(".pathway")).toContainText("Chuyên viên tổ chức sự kiện");
+  await expect(page.locator(".pathway")).not.toContainText("VHunter Event");
   await page.locator(".chapters button").nth(2).click();
   await expect(page.locator(".pathway")).toContainText("Freelance");
   await expect(page.locator(".pathway article")).toHaveCount(1);
@@ -143,7 +144,10 @@ test("readable Kaizen panels in dark mode", async ({ page }) => {
 test("project previews, workflow, keyboard and search", async ({ page }) => {
   await page.goto("/vi");
   await expect(page.locator(".demo")).toHaveCount(8);
+  await expect(page.locator("#projects a.project")).toHaveCount(8);
+  await expect(page.locator("#projects .project :is(button,a)")).toHaveCount(0);
   await page.locator(".scene").first().click();
+  await expect(page).toHaveURL(/work\/tasks$/);
   await page.locator(".quick").first().click();
   const panel = page.locator("dialog");
   await panel.getByText("Quy trình", { exact: true }).click();
@@ -154,6 +158,8 @@ test("project previews, workflow, keyboard and search", async ({ page }) => {
   await page.keyboard.press("ArrowRight");
   await expect(panel).toContainText("USB Sentry");
   await page.keyboard.press("Escape");
+  await page.goto("/vi");
+  await expect(page.locator(".demo")).toHaveCount(8);
   await page.keyboard.press("Control+k");
   await panel.getByRole("textbox").fill("giang day cong nghe");
   await page.keyboard.press("Enter");
@@ -164,10 +170,13 @@ test("project previews, workflow, keyboard and search", async ({ page }) => {
 test("tablet sheet, orientation, sample privacy and all project flows", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/en");
+  await page.locator("#projects .demo-quiz li").first().click();
+  await expect(page).toHaveURL(/work\/quiz$/);
   await page.locator(".race").click();
   await page.locator(".demo-quiz").getByText("COUNT(*)", { exact: true }).click();
   await expect(page.locator(".demo-quiz")).toContainText("Correct");
   await expect(page.locator(".demo-quiz ol")).toContainText("You");
+  await page.goto("/en/work/tasks");
   await page.locator(".quick").first().click();
   const sheet = page.locator("dialog");
   await sheet.getByText("Workflow", { exact: true }).click();
@@ -197,4 +206,19 @@ test("3D direct link skips earlier milestones", async ({ page }) => {
     timeout: 45000,
   });
   await expect(page.locator(".journey-screen-copy,.graduation-message")).toHaveCount(0);
+});
+
+test("experience categories and event details", async ({ page }) => {
+  await page.goto("/vi");
+  await expect(page.locator(".practiceTag")).toHaveText([
+    "Sản xuất",
+    "Sản xuất",
+    "Sản xuất",
+    "Sự kiện",
+  ]);
+  const card = page.locator(".practice.events");
+  await expect(card).not.toContainText(/vhunter/i);
+  await card.click();
+  await expect(page.locator(".detail")).toContainText("VHunter Event");
+  await expect(page.locator(".detail")).toContainText("mời thầu");
 });

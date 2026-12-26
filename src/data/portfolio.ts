@@ -325,28 +325,29 @@ export function portfolio(language: Language) {
     },
     {
       id: "events",
-      title: t(
-        "Chuyên viên tổ chức sự kiện · VHunter Event",
-        "Event specialist · VHunter Event",
-        "活动策划专员 · VHunter Event",
+      summary: t(
+        "Tôi theo sát khách hàng từ buổi trình bày ý tưởng đến khi khép lại sự kiện, trực tiếp thương lượng chi phí và điều phối các đội tại hiện trường.",
+        "I coordinated teams and served as the client’s point of contact from the first pitch through the end of the event.",
+        "从首次提案到活动结束，我全程对接客户并协调现场团队。",
       ),
+      title: t("Chuyên viên tổ chức sự kiện", "Event specialist", "活动策划专员"),
       date: "09/2024 – 09/2025",
       metric: "",
       steps: [
         t(
-          "Tại VHunter Event, tôi tham gia tổ chức các chương trình doanh nghiệp như lễ khai trương, khởi công, hội nghị, hội thảo và tiệc cuối năm.",
-          "At VHunter Event I worked on corporate openings, groundbreaking ceremonies, conferences, seminars and year-end parties.",
-          "在 VHunter Event，我参与筹办企业开业、奠基仪式、会议、研讨会和年会。",
+          "Tại VHunter Event, tôi đồng hành cùng khách hàng doanh nghiệp từ lúc nhận yêu cầu đến khi kết thúc chương trình. Với mỗi lễ khai trương, lễ khởi công, hội nghị, hội thảo hay tiệc cuối năm, tôi bắt đầu bằng việc làm rõ mục tiêu, đối tượng khách mời và ngân sách.",
+          "At VHunter Event, I supported corporate clients from the initial brief to the close of each event. For openings, groundbreaking ceremonies, conferences, seminars and year-end parties, I first clarified the goals, audience and budget.",
+          "在 VHunter Event，我从需求沟通到活动收尾全程对接企业客户。筹备开业、奠基仪式、会议、研讨会或年会时，我会先明确目标、来宾构成和预算。",
         ),
         t(
-          "Tôi khảo sát và đo đạc mặt bằng, thiết kế layout sân khấu, khu vực khách mời và lối di chuyển. Từ bản vẽ, tôi xây dựng proposal và lập bảng đơn giá cho từng hạng mục.",
-          "I surveyed and measured venues, planned stage placement, seating and circulation, then prepared proposals and itemised unit prices.",
-          "我实地测量场地，设计舞台、观众席和动线布局，编写活动提案并逐项报价。",
+          "Tôi trực tiếp khảo sát, đo đạc mặt bằng và thiết kế sơ đồ sân khấu, khu vực khách mời cùng các lối di chuyển. Tôi đưa bản vẽ và bảng đơn giá từng hạng mục vào hồ sơ đề xuất, trình bày phương án trước khách hàng rồi đàm phán để thống nhất phạm vi công việc và chi phí. Với các hạng mục cần đối tác, tôi mời thầu và đối chiếu báo giá với yêu cầu triển khai.",
+          "I measured venues and mapped out the stage, guest areas and circulation routes. I turned those plans and itemised quotes into proposals, pitched them to clients and negotiated scope and pricing. For outsourced work, I invited bids and reviewed quotes against delivery requirements.",
+          "我实地测量场地，规划舞台、来宾区和动线，将平面图与分项报价编入方案，向客户提案并协商工作范围与费用。需要外部合作的项目由我组织邀标，并按执行要求核对报价。",
         ),
         t(
-          "Khi triển khai, tôi làm việc với nhà cung cấp và phối hợp các đội tại hiện trường để bám sát phương án đã thống nhất.",
-          "During delivery I coordinated suppliers and on-site crews against the agreed plan.",
-          "执行阶段，我与供应商和现场团队协调，落实确认的方案。",
+          "Tôi lập lịch triển khai từ khi dựng sân khấu đến lúc bàn giao mặt bằng, chia đầu việc cho từng đội và chốt người phụ trách ở mỗi mốc. Trong ngày diễn ra sự kiện, tôi bám sát kịch bản, điều phối nhân sự và nhà cung cấp, xử lý phát sinh và cập nhật trực tiếp cho khách hàng đến khi hoàn tất chương trình.",
+          "I built a timeline from setup to venue handover, assigned crews and named a lead for each milestone. On the day, I followed the run of show, coordinated staff and suppliers, handled changes and kept the client informed through wrap-up.",
+          "我制定从搭建到场地交还的时间表，分配各组任务并明确每个节点的负责人。活动当天，我按流程协调人员和供应商，处理突发情况，并持续向客户同步进展直至结束。",
         ),
       ],
     },

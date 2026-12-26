@@ -28,6 +28,7 @@
   --sub: #b5b5c0;
   --hot: #fb923c;
   --cool: #60a5fa;
+  --spotlight: var(--cool);
   --ok: #34d399;
   --red: #f87171;
   color-scheme: dark;
@@ -1085,7 +1086,7 @@ body:has(.folio) {
   opacity: 0;
   background: radial-gradient(
     230px circle at var(--mx, -300px) var(--my, -300px),
-    color-mix(in srgb, var(--cool) 9%, transparent),
+    color-mix(in srgb, var(--spotlight, #f58b38) 12%, transparent),
     transparent
   );
 }
@@ -1516,30 +1517,40 @@ body:has(.folio) {
 }
 
 /* Interactive project samples */
-.folio .quick {
-  text-align: left;
-  letter-spacing: inherit;
+#projects .demo-quiz ol {
+  grid-column: 1/-1;
 }
-.quick:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-.folio .project:has(.quick) a,
-.demoSlot {
-  position: relative;
-  z-index: 1;
-}
-.folio .project:has(.quick) a {
-  display: grid;
-  place-items: center;
-  width: 44px;
+#projects .demo > div {
   height: 44px;
-  border-radius: 50%;
 }
-.folio .project:has(.quick) a:hover {
-  background: var(--edge);
+.projectLab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+.projectLab .demoSlot {
+  flex: 1 1 290px;
+  min-width: 0;
+}
+.folio .detail .projectLab .cta {
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+}
+.practiceTag {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 9%, var(--surface));
+}
+@media (max-width: 400px) {
+  .practiceTop {
+    flex-wrap: wrap;
+  }
 }
 .demoSlot {
   height: 145px;
@@ -2075,15 +2086,6 @@ html:has(.explore[open]) {
 }
 .contrast strong {
   overflow-wrap: anywhere;
-}
-.folio .project:has(.quick):hover {
-  border-color: color-mix(in srgb, var(--txt) 26%, var(--edge));
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .folio .project:has(.quick):hover {
-    translate: 0 -3px;
-    transition: translate 0.24s;
-  }
 }
 @media (update: slow) {
   .drive * {

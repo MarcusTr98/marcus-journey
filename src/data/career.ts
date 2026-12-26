@@ -16,7 +16,7 @@ export function career(language: Language) {
         fpt,
         ["video", "electronics", "store", "quiz"],
       ],
-      [events.date, events.title, events.steps.join(" "), ["events"]],
+      [events.date, events.title, events.summary ?? events.steps[0], ["events"]],
     ],
     ongoing: [
       [

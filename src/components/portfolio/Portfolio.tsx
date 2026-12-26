@@ -286,6 +286,24 @@ export default function Portfolio({
                   {project && (
                     <>
                       <p>{project.intro}</p>
+                      <div className="projectLab">
+                        <div className="demoSlot">
+                          <Preview
+                            id={project.id}
+                            language={language}
+                            interactive
+                            blocked={!!quick || search || cv}
+                          />
+                        </div>
+                        <button
+                          className="quick cta secondary"
+                          aria-haspopup="dialog"
+                          onClick={() => show(project.id)}
+                        >
+                          {t("Khám phá kỹ thuật", "Explore technology", "技术详情")}
+                          <ArrowRight size={16} />
+                        </button>
+                      </div>
                       <div className="tags">
                         {project.stack.map((s) => (
                           <span key={s}>
@@ -493,7 +511,9 @@ export default function Portfolio({
                 <div className="cards">
                   <AnimatePresence initial={false} mode="popLayout">
                     {visible.map((p) => (
-                      <m.div
+                      <m.a
+                        href={work + p.id}
+                        aria-label={p.title}
                         layout="position"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -505,9 +525,7 @@ export default function Portfolio({
                       >
                         <div className="flex items-center justify-between">
                           <ProjectIcon id={p.id} />
-                          <a aria-label={p.title} href={work + p.id}>
-                            <ArrowUpRight />
-                          </a>
+                          <ArrowUpRight />
                         </div>
                         <div className="demoSlot">
                           <Preview
@@ -519,15 +537,7 @@ export default function Portfolio({
                         <small>
                           {p.group} · {p.date}
                         </small>
-                        <h3>
-                          <button
-                            className="quick"
-                            aria-haspopup="dialog"
-                            onClick={() => show(p.id)}
-                          >
-                            {p.title}
-                          </button>
-                        </h3>
+                        <h3>{p.title}</h3>
                         <p>{p.intro}</p>
                         <div className="tags">
                           {p.stack.slice(0, 4).map((s) => (
@@ -537,7 +547,7 @@ export default function Portfolio({
                             </span>
                           ))}
                         </div>
-                      </m.div>
+                      </m.a>
                     ))}
                   </AnimatePresence>
                 </div>
@@ -674,30 +684,17 @@ export default function Portfolio({
                 </h2>
                 <div className="cards">
                   {cases.map((c) => {
-                    const [Icon, label, unit] = (
+                    const [Icon, unit] = (
                       {
-                        waste: [
-                          ChartNoAxesCombined,
-                          "Kaizen",
-                          t("Tổng lãng phí", "Total waste", "总浪费"),
-                        ],
-                        training: [
-                          GraduationCap,
-                          t("Đào tạo", "Training", "培训"),
-                          t("Ngày đào tạo", "Training days", "培训天数"),
-                        ],
-                        tpm: [
-                          Settings2,
-                          "TPM",
-                          t("Sự cố thiết bị", "Equipment failures", "设备故障"),
-                        ],
+                        waste: [ChartNoAxesCombined, t("Tổng lãng phí", "Total waste", "总浪费")],
+                        training: [GraduationCap, t("Ngày đào tạo", "Training days", "培训天数")],
+                        tpm: [Settings2, t("Sự cố thiết bị", "Equipment failures", "设备故障")],
                         events: [
                           Tickets,
-                          t("Sự kiện", "Events", "活动"),
                           t(
-                            "Khảo sát · Thiết kế · Vận hành",
-                            "Survey · Design · Delivery",
-                            "勘测 · 设计 · 执行",
+                            "Tư vấn · Mời thầu · Điều phối",
+                            "Consulting · Tendering · Coordination",
+                            "咨询 · 招标 · 统筹",
                           ),
                         ],
                       } as const
@@ -708,19 +705,18 @@ export default function Portfolio({
                           <span>
                             <Icon size={21} />
                           </span>
-                          {label}
+                          <b className="practiceTag">
+                            {c.id === "events"
+                              ? t("Sự kiện", "Events", "活动")
+                              : t("Sản xuất", "Manufacturing", "生产")}
+                          </b>
                           <time>{c.date}</time>
                         </div>
-                        <h3>{c.title}</h3>
-                        <p>
-                          {c.id === "events"
-                            ? t(
-                                "Đo mặt bằng, thiết kế sơ đồ sân khấu và chỗ ngồi, lập báo giá và phối hợp triển khai tại hiện trường.",
-                                "Venue surveys, stage and seating plans, itemised quotes and on-site coordination.",
-                                "场地测量、舞台和座位布局、分项报价及现场协调。",
-                              )
-                            : c.steps[1]}
-                        </p>
+                        <h3>
+                          {c.id === "waste" ? "Kaizen · " : c.id === "tpm" ? "TPM · " : ""}
+                          {c.title}
+                        </h3>
+                        <p>{c.summary ?? c.steps[1]}</p>
                         <div className="practiceResult">
                           {c.metric && (
                             <b aria-label={c.metric}>
