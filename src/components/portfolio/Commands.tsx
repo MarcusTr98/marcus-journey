@@ -1,24 +1,20 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { X, ArrowLeft, ArrowRight, ArrowUpRight, ChevronsUpDown, Search } from "lucide-react";
+import { X, ArrowRight, ChevronsUpDown, Search } from "lucide-react";
 import { useTheme } from "next-themes";
 import type { Language } from "@/types";
 import { portfolio } from "@/data/portfolio";
 import { career } from "@/data/career";
 import { profile } from "@/data/profile";
 import { copy } from "@/data/copy";
-import { Flow, Compare, type Project } from "./Flow";
-import TechLogo from "./TechLogo";
 
 function Panel({
   title,
   close,
   children,
-  onMove,
 }: {
   title: string;
   close: () => void;
   children: ReactNode;
-  onMove?: (direction: number) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null),
     touch = useRef<number[]>([]);
@@ -28,40 +24,10 @@ function Panel({
       from = document.activeElement;
     el.showModal();
     el.querySelector("input")?.focus();
-    if (
-      onMove &&
-      from instanceof HTMLElement &&
-      !matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      const box = from.closest(".project")?.getBoundingClientRect(),
-        target = el.getBoundingClientRect();
-      if (box)
-        el.animate(
-          [
-            {
-              transform:
-                "translate(" +
-                (box.left - target.left) +
-                "px," +
-                (box.top - target.top) +
-                "px) scale(" +
-                box.width / target.width +
-                "," +
-                box.height / target.height +
-                ")",
-              opacity: 0.25,
-            },
-            { transform: "none", opacity: 1 },
-          ],
-          { duration: 270, easing: "ease-out" },
-        );
-    }
     return () => {
       el.close();
       if (from instanceof HTMLElement) from.focus({ preventScroll: true });
     };
-    // Initial focus and geometry are captured only once per opening.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <dialog
@@ -75,11 +41,6 @@ function Panel({
       onClick={(e) => {
         if (e.target === dialog.current) close();
       }}
-      onKeyDown={(e) => {
-        if (e.target instanceof HTMLInputElement) return;
-        if (e.key === "ArrowLeft" || e.key === "ArrowRight")
-          onMove?.(e.key === "ArrowLeft" ? -1 : 1);
-      }}
       onTouchStart={(e) => {
         const el = e.target as HTMLElement;
         touch.current =
@@ -92,7 +53,6 @@ function Panel({
         if (x === undefined) return;
         const dx = e.changedTouches[0].clientX - x,
           dy = e.changedTouches[0].clientY - y;
-        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) onMove?.(dx < 0 ? 1 : -1);
         if (handle && Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) {
           if (dy > 110 || (dy > 0 && !expanded)) close();
           else expand(dy < 0);
@@ -112,88 +72,6 @@ function Panel({
     </dialog>
   );
 }
-export default function Explore({
-  language,
-  items,
-  id,
-  close,
-}: {
-  language: Language;
-  items: Project[];
-  id: string;
-  close: () => void;
-}) {
-  const { t } = portfolio(language);
-  const [index, set] = useState(() => items.findIndex((p) => p.id === id)),
-    [tab, choose] = useState(0);
-  const p = items[index];
-  function move(n: number) {
-    set((index + n + items.length) % items.length);
-    choose(0);
-  }
-  const tabs = [
-    t("Tổng quan", "Overview", "概览"),
-    t("Công nghệ", "Stack", "技术"),
-    t("Kiến trúc", "Architecture", "架构"),
-  ];
-  if (p.id === "tasks") tabs.push(t("Quy trình", "Workflow", "流程"));
-  return (
-    <Panel title={p.title} close={close} onMove={move}>
-      <div className="panelBody" key={p.id}>
-        <div className="tools">
-          {tabs.map((label, i) => (
-            <button key={label} aria-pressed={tab === i} onClick={() => choose(i)}>
-              {label}
-            </button>
-          ))}
-        </div>
-        {tab === 0 ? (
-          <>
-            <p>{p.intro}</p>
-            {p.steps?.[0] && <p>{p.steps[0]}</p>}
-          </>
-        ) : tab === 1 ? (
-          <div className="tags">
-            {p.stack.map((name) => (
-              <span key={name}>
-                <TechLogo name={name} />
-                {name}
-              </span>
-            ))}
-          </div>
-        ) : tab === 2 ? (
-          <>
-            <small>{t("Luồng minh họa", "Illustrative flow", "示意流程")}</small>
-            <Flow p={p} language={language} />
-          </>
-        ) : (
-          <Compare language={language} />
-        )}
-      </div>
-      <div className="tools panelFoot">
-        <button title="←" aria-label="←" onClick={() => move(-1)}>
-          <ArrowLeft />
-        </button>
-        <span>
-          {index + 1}/{items.length}
-        </span>
-        <button title="→" aria-label="→" onClick={() => move(1)}>
-          <ArrowRight />
-        </button>
-        <a href={"/" + language + "/work/" + p.id}>{t("Chi tiết", "Details", "详情")}</a>
-        {p.url && (
-          <a className="primary" target="_blank" rel="noreferrer" href={p.url}>
-            {p.id === "mastery"
-              ? t("Học ngay", "Learn", "学习")
-              : t("Mở sản phẩm", "Visit", "打开产品")}
-            <ArrowUpRight />
-          </a>
-        )}
-      </div>
-    </Panel>
-  );
-}
-
 const fold = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d");
 export function Commands({

@@ -376,8 +376,8 @@ body:has(.folio) {
   width: 18px;
 }
 .folio .detail {
-  max-width: 800px;
-  margin: 42px auto;
+  max-width: 1040px;
+  margin: 32px auto;
 }
 .folio .detail .tile {
   margin-top: 24px;
@@ -719,9 +719,7 @@ body:has(.folio) {
   border-radius: 14px;
   background: white;
 }
-.folio .detail:has(.sitePreview) {
-  max-width: 1120px;
-}
+
 .exitDrive {
   position: fixed;
   top: 16px;
@@ -1514,11 +1512,7 @@ body:has(.folio) {
   flex: 1 1 290px;
   min-width: 0;
 }
-.folio .detail .projectLab .cta {
-  margin: 0;
-  align-items: center;
-  justify-content: center;
-}
+
 .practiceTag {
   font-size: 12px;
   font-weight: 600;
@@ -1757,8 +1751,7 @@ html:has(.explore[open]) {
   flex-wrap: wrap;
   font-size: 13px;
 }
-.folio .tools :is(button, a),
-.reader select {
+.folio .tools :is(button, a) {
   min-height: 44px;
   padding: 0 13px;
   border-radius: 12px;
@@ -1777,13 +1770,6 @@ html:has(.explore[open]) {
 .tools svg {
   width: 16px;
   height: 16px;
-}
-.panelFoot {
-  border-top: 1px solid var(--edge);
-  padding: 12px 20px;
-}
-.panelFoot a:first-of-type {
-  margin-left: auto;
 }
 .commands label {
   position: sticky;
@@ -1904,25 +1890,6 @@ html:has(.explore[open]) {
 .compare .tools {
   justify-content: space-between;
 }
-.folio .reader {
-  position: sticky;
-  top: 78px;
-  background: var(--surface);
-  border: 1px solid var(--edge);
-  border-radius: 18px;
-  padding: 7px;
-  margin-bottom: 20px;
-  z-index: 4;
-  flex-wrap: nowrap;
-}
-.reader select {
-  min-width: 0;
-  flex: 1;
-  text-overflow: ellipsis;
-}
-.reader button {
-  margin-left: auto;
-}
 .dock {
   display: none;
 }
@@ -1978,9 +1945,7 @@ html:has(.explore[open]) {
   .folio .finder {
     display: none;
   }
-  .folio .reader {
-    top: 64px;
-  }
+
   .dock {
     display: flex;
     position: fixed;
@@ -2021,8 +1986,7 @@ html:has(.explore[open]) {
   .panelBody {
     padding: 15px;
   }
-  .panelTop,
-  .panelFoot {
+  .panelTop {
     padding: 8px 12px;
   }
   .tools {
@@ -2032,12 +1996,6 @@ html:has(.explore[open]) {
   .folio .tools :is(button, a) {
     padding: 0 9px;
     min-width: 44px;
-  }
-  .panelFoot span {
-    display: none;
-  }
-  .folio .panelFoot a.primary svg {
-    display: none;
   }
   .commands label {
     top: -15px;
@@ -2270,24 +2228,4 @@ html:has(.explore[open]) {
 }
 .productionSkills li::marker {
   color: var(--cool);
-}
-.productionSkills details {
-  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
-}
-.productionSkills summary {
-  cursor: pointer;
-  padding: 12px 0;
-  font-weight: 650;
-}
-.productionSkills details div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-bottom: 14px;
-}
-.productionSkills details span {
-  font-size: 13px;
-  padding: 4px 10px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--cool) 9%, transparent);
 }

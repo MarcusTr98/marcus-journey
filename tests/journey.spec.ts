@@ -106,7 +106,11 @@ test("language, navigation and accessible skill filters", async ({ page, isMobil
   await expect(page.locator("#projects .project")).toHaveCount(3);
   await page.getByRole("button", { name: "Tất cả" }).click();
   await expect(page.locator("#projects .project")).toHaveCount(8);
-  await expect(page.getByRole("button", { name: /^React · 0/ })).toBeDisabled();
+  await expect(page.locator(".skillGrid")).toContainText("React");
+  await page.getByRole("button", { name: "Kỹ năng tiếp theo" }).click();
+  await expect(page.locator(".skillGrid")).toContainText("Postman");
+  await page.getByRole("button", { name: "Kỹ năng trước" }).click();
+  await expect(page.locator(".skillGrid")).toContainText("Wails");
 });
 test("swipe, dark CV contrast, and copy confirmation", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-write"]);
@@ -170,16 +174,12 @@ test("project previews, workflow, keyboard and search", async ({ page }) => {
   await expect(page.locator("#projects .project :is(button,a)")).toHaveCount(0);
   await page.locator(".tasks .productLink").click();
   await expect(page).toHaveURL(/work\/tasks$/);
-  await page.locator(".quick").first().click();
   const panel = page.locator("dialog");
-  await panel.getByText("Quy trình", { exact: true }).click();
-  await panel.getByRole("button", { name: "Trước" }).click();
-  await expect(panel.getByRole("slider")).toHaveValue("0");
-  await panel.getByText("Kiến trúc").click();
-  await expect(panel.locator(".nodes")).toContainText("SQLite");
-  await page.keyboard.press("ArrowRight");
-  await expect(panel).toContainText("USB Sentry");
-  await page.keyboard.press("Escape");
+  await expect(page.locator(".quick,.reader,dialog")).toHaveCount(0);
+  await expect(page.locator(".detailImage img")).toBeVisible();
+  await page.getByRole("button", { name: "Trước", exact: true }).click();
+  await expect(page.getByRole("slider")).toHaveValue("0");
+  await expect(page.locator(".nodes")).toContainText("SQLite");
   await page.goto("/vi");
   await expect(page.locator(".demo")).toHaveCount(4);
   await page.keyboard.press("Control+k");
@@ -189,7 +189,7 @@ test("project previews, workflow, keyboard and search", async ({ page }) => {
   await expect(page.locator(".chapters a")).toHaveAttribute("href", /stop=teaching/);
 });
 
-test("tablet sheet, orientation, sample privacy and all project flows", async ({ page }) => {
+test("inline workflow and all eight project architectures", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/en");
   await page.locator("#projects .demo-quiz li").first().click();
@@ -199,28 +199,27 @@ test("tablet sheet, orientation, sample privacy and all project flows", async ({
   await expect(page.locator(".demo-quiz")).toContainText("Correct");
   await expect(page.locator(".demo-quiz ol")).toContainText("You");
   await page.goto("/en/work/tasks");
-  await page.locator(".quick").first().click();
-  const sheet = page.locator("dialog");
-  await sheet.getByText("Workflow", { exact: true }).click();
-  await sheet.getByRole("textbox").fill("Check report");
-  await expect(sheet.locator(".contrast")).toContainText("Check report");
+  await page.locator(".compare input[type=text],.sampleText").first().fill("Check report");
+  await expect(page.locator(".contrast")).toContainText("Check report");
   await page.setViewportSize({ width: 1024, height: 768 });
-  for (let i = 0; i < 8; i++) {
-    await sheet.getByText("Architecture", { exact: true }).click();
-    await expect(sheet.locator(".nodes button")).toHaveCount(3);
-    await sheet.locator(".flow .tools button").nth(1).click();
-    await expect(sheet.locator(".nodes button img,.nodes button svg")).toHaveCount(3);
-    await sheet.locator(".panelFoot button").last().click();
+  for (const id of [
+    "tasks",
+    "sentry",
+    "response",
+    "mastery",
+    "store",
+    "quiz",
+    "video",
+    "electronics",
+  ]) {
+    await page.goto("/en/work/" + id);
+    await expect(page.locator(".nodes button")).toHaveCount(3);
+    await page.locator(".flow .tools button").nth(1).click();
+    await expect(page.locator(".nodes button img,.nodes button svg")).toHaveCount(3);
+    await expect(page.locator(".detail")).toHaveCSS("max-width", "1040px");
+    if (id === "store") await expect(page.locator(".detail")).toContainText("Graduation project");
   }
-  await sheet
-    .locator(".panelTop")
-    .dispatchEvent("touchstart", { touches: [{ identifier: 1, clientX: 180, clientY: 30 }] });
-  await sheet
-    .locator(".panelTop")
-    .dispatchEvent("touchend", { changedTouches: [{ identifier: 1, clientX: 180, clientY: 190 }] });
-  await expect(sheet).toHaveCount(0);
 });
-
 test("3D direct link skips earlier milestones", async ({ page }) => {
   test.setTimeout(65000);
   await page.goto("/vi/journey?stop=teaching", { waitUntil: "domcontentloaded" });
@@ -251,8 +250,8 @@ test("Toyota skills and one disclosure per production detail", async ({ page }) 
     const skills = page.locator(".productionSkills");
     await expect(skills).toContainText("Safety Dojo");
     await expect(page.locator("#case-studies")).not.toContainText(/mô phỏng|simulated|模拟/i);
-    for (const group of await skills.locator("summary").all()) await group.click();
-    await expect(skills.locator("span:visible")).toHaveCount(23);
+
+    await expect(skills.locator("li")).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -299,4 +298,19 @@ test("the selected filter survives browser back, and no WebGL still leaves a rea
   await page.goto("/en/journey");
   await expect(page.locator(".staticJourney article")).toHaveCount(11);
   await expect(page.locator(".staticJourney")).toContainText("Toyota");
+});
+
+test("graduation category and compact architecture on small screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/vi");
+  await page.getByRole("button", { name: "Đồ án tốt nghiệp", exact: true }).click();
+  await expect(page.locator("#projects .project")).toHaveCount(1);
+  await expect(page.locator("#projects .project")).toContainText("Marcus Store");
+  await page.goto("/vi/work/response");
+  await expect(page.locator(".nodes")).toHaveCSS("flex-direction", "column");
+  await expect(page.locator(".detailImage img")).toBeVisible();
+  await expect(page.locator(".reader,.quick")).toHaveCount(0);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBeTruthy();
 });

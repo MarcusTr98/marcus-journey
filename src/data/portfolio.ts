@@ -25,6 +25,7 @@ export function portfolio(language: Language) {
   const school = t("Trong thời gian học FPT", "During studies at FPT", "在 FPT 就读期间");
   const ongoing = t("Từ khi học tại FPT đến nay", "Since studying at FPT", "在 FPT 就读期间至今");
   const commercial = t("Thương mại", "Commercial", "商业项目"),
+    graduation = t("Đồ án tốt nghiệp", "Graduation project", "毕业设计"),
     academic = t("Bài tập", "Coursework", "课程项目"),
     community = t("Cộng đồng", "Community", "社区");
   const upgrade = t("Đầu → cuối 2026", "Early → late 2026", "2026 年初至年底");
@@ -171,7 +172,7 @@ export function portfolio(language: Language) {
     {
       id: "store",
       title: "Marcus Store",
-      group: academic,
+      group: graduation,
       date: "05/2026 – 09/2026",
       stack: [
         "Java 21",
@@ -353,9 +354,9 @@ export function portfolio(language: Language) {
     },
   ];
   const toyota = t(
-    "Năm 2016, tôi làm công nhân tại bộ phận Cutting–Inspection, sau đó trở thành trợ lý quản lý sản xuất năm 2017 tại xưởng có khoảng 40 máy laser và 400 người mỗi ca. Giai đoạn 2018–2023, tôi quản lý hồ sơ, số hóa báo cáo và phân tích dữ liệu cho các dự án Kaizen với phương châm Zero Defect.",
-    "I started as a production operator in Cutting–Inspection, a workshop with about 40 laser cutters and 400 people per shift in 2016 and became a production management assistant in 2017. From 2018 to 2023, I managed records, digitised reporting and analysed data for Kaizen projects guided by Zero Defect.",
-    "2016 年以生产员工身份加入 Cutting–Inspection，进入拥有约 40 台激光切割机、每班 400 人的车间，次年担任生产管理助理。2018 至 2023 年负责档案管理、报表数字化和改善项目的数据分析，秉持零缺陷（Zero Defect）理念。",
+    "Khởi đầu ở bộ phận Cutting–Inspection năm 2016, chuyển sang trợ lý quản lý sản xuất năm 2017. Từ 2018 đến 2023, phụ trách dữ liệu, số hóa báo cáo và cải tiến Kaizen cho xưởng có khoảng 40 máy cắt laser và 400 người mỗi ca.",
+    "Joined Cutting–Inspection in 2016 and became a production management assistant in 2017. From 2018 to 2023, led data analysis, digital reporting and Kaizen initiatives in a workshop with about 40 laser cutters and 400 people per shift.",
+    "2016 年加入裁剪与检验部门，2017 年担任生产管理助理。2018 至 2023 年负责生产数据、报表数字化及改善工作，车间约有 40 台激光切割机，每班约 400 人。",
   );
   const fpt = t(
     "Tôi tốt nghiệp ngành Phát triển phần mềm với GPA 3.9/4.0, đạt danh hiệu Sinh viên xuất sắc nhiều kỳ và Ong Vàng SP26 – Top 1 Hải Phòng. Với vai trò Chủ nhiệm CLB IT, tôi điều hành CLB, tổ chức workshop kỹ thuật, cố vấn dự án thực hành và xây dựng SQL Master Quiz cho các cuộc thi của thành viên.",
@@ -370,6 +371,6 @@ export function portfolio(language: Language) {
     cases,
     simulation,
     ongoing,
-    groups: [commercial, community, academic],
+    groups: [commercial, community, graduation, academic],
   };
 }

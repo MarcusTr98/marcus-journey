@@ -1,6 +1,25 @@
 import Image from "next/image";
-import { Bell, FileSpreadsheet, FileText, KeyRound, Radio, Cable } from "lucide-react";
+import {
+  Bot,
+  Cloud,
+  Rocket,
+  Workflow,
+  CodeXml,
+  GitBranch,
+  FlaskConical,
+  Terminal,
+  Send,
+  Braces,
+  Sparkles,
+  Bell,
+  FileSpreadsheet,
+  FileText,
+  KeyRound,
+  Radio,
+  Cable,
+} from "lucide-react";
 const logos: Record<string, string> = {
+  GitHub: "github",
   Java: "java",
   "Spring Boot": "springboot",
   Go: "go",
@@ -41,6 +60,20 @@ const logos: Record<string, string> = {
   Firebase: "firebase",
 };
 const symbols: Record<string, typeof Bell> = {
+  "AI Agents": Bot,
+  Codex: Terminal,
+  "Ứng dụng AI": Sparkles,
+  "AI apps": Sparkles,
+  "AI 应用": Sparkles,
+  Vercel: Rocket,
+  Render: Cloud,
+  "CI/CD": Workflow,
+  "Cloud DB": Cloud,
+  Postman: Send,
+  "REST API": Braces,
+  Playwright: FlaskConical,
+  Git: GitBranch,
+  IDE: CodeXml,
   Excelize: FileSpreadsheet,
   "Go PDF": FileText,
   SSE: Radio,

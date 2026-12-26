@@ -1,19 +1,17 @@
 "use client";
 import { articles } from "@/data/articles";
 
+import Image from "next/image";
+import Skills from "./Skills";
 import ProductionSkills from "./ProductionSkills";
 import TechLogo from "./TechLogo";
 import { Showcase, featured, Zoom, action } from "./Showcase";
 import { useEffect, useRef, useState } from "react";
 import {
-  Server,
   ChartNoAxesCombined,
   GraduationCap,
   Settings2,
   Tickets,
-  PanelsTopLeft as BrowserIcon,
-  Database,
-  Laptop,
   ArrowUpRight,
   ArrowDownToLine,
   Copy,
@@ -45,14 +43,13 @@ import * as m from "motion/react-m";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import Navigation from "./Navigation";
-import { Hint, Indicator, Effects, spotlight, useAppear } from "./Effects";
+import { Indicator, Effects, spotlight, useAppear } from "./Effects";
 import { Drive, Road, follow, reset } from "./Drive";
 import Dock from "./Dock";
 const Report = dynamic(() => import("./Report"));
 const Preview = dynamic(() => import("./Preview"), { ssr: false });
-const Explore = dynamic(() => import("./Explore"), { ssr: false });
-const Commands = dynamic(() => import("./Explore").then((m) => m.Commands), { ssr: false });
-const Reader = dynamic(() => import("./Reader"), { ssr: false });
+const Commands = dynamic(() => import("./Commands").then((m) => m.Commands), { ssr: false });
+const Flow = dynamic(() => import("./Flow").then((m) => m.Flow));
 const Compare = dynamic(() => import("./Flow").then((m) => m.Compare), { ssr: false });
 const CopyNotice = dynamic(() => import("./CopyNotice"), { ssr: false });
 const CvCenter = dynamic(() => import("./CvCenter"), { ssr: false });
@@ -173,7 +170,6 @@ export default function Portfolio({
   ];
   const [chapter, setChapter] = useState(0);
   const [page, setPage] = useState(0);
-  const [quick, show] = useState("");
   const [search, find] = useState(false);
   const visible = projects.filter((p) =>
     skill ? matches(p, skill) : !filter || p.group === filter,
@@ -214,7 +210,6 @@ export default function Portfolio({
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (!document.querySelector('[role="dialog"],dialog[open]')) {
-          show("");
           find((x) => !x);
         }
       }
@@ -235,7 +230,6 @@ export default function Portfolio({
   return (
     <Effects>
       <div className="folio" id="top">
-        {quick && <Explore id={quick} language={language} items={visible} close={() => show("")} />}
         {search && (
           <Commands
             language={language}
@@ -263,13 +257,6 @@ export default function Portfolio({
         <main className="wrap">
           {item ? (
             <article className="detail">
-              {(study || project) && (
-                <Reader
-                  language={language}
-                  ids={(study ? cases : projects).map((x) => x.id)}
-                  id={item.id}
-                />
-              )}
               <BlurFade blur="3px" duration={0.35}>
                 <a href={home + (project ? "#projects" : article ? "#blog" : "#case-studies")}>
                   <ArrowLeft size={18} /> {project ? nav[0][1] : article ? "Blog" : nav[2][1]}
@@ -323,24 +310,34 @@ export default function Portfolio({
                           )}
                         </p>
                       )}
+                      {featured.includes(project.id) && (
+                        <figure className="detailImage">
+                          <Image
+                            src={`/products/${project.id}.webp`}
+                            alt={project.title}
+                            width={1440}
+                            height={900}
+                            unoptimized
+                            priority
+                          />
+                          <Zoom
+                            src={`/products/${project.id}.webp`}
+                            language={language}
+                            title={project.title}
+                          />
+                        </figure>
+                      )}
                       <div className="projectLab">
                         <div className="demoSlot">
                           <Preview
                             id={project.id}
                             language={language}
                             interactive
-                            blocked={!!quick || search || cv}
+                            blocked={search || cv}
                           />
                         </div>
-                        <button
-                          className="quick cta secondary"
-                          aria-haspopup="dialog"
-                          onClick={() => show(project.id)}
-                        >
-                          {t("Khám phá kỹ thuật", "Explore technology", "技术详情")}
-                          <ArrowRight size={16} />
-                        </button>
                       </div>
+                      <h2>{t("Công nghệ", "Technology", "技术栈")}</h2>
                       <div className="tags">
                         {project.stack.map((s) => (
                           <span key={s}>
@@ -349,6 +346,14 @@ export default function Portfolio({
                           </span>
                         ))}
                       </div>
+                      <h2>{t("Kiến trúc", "Architecture", "架构")}</h2>
+                      <Flow p={project} language={language} />
+                      {project.id === "tasks" && (
+                        <>
+                          <h2>{t("Quy trình", "Workflow", "流程")}</h2>
+                          <Compare language={language} />
+                        </>
+                      )}
                     </>
                   )}
                   {study?.metric && (
@@ -428,7 +433,7 @@ export default function Portfolio({
                     <h1>
                       Marcus Tran<span>.</span>
                     </h1>
-                    <strong>Software Developer</strong>
+                    <strong>Full-Stack Developer</strong>
                     <p>
                       {t(
                         "Bảy năm ở nhà máy dạy tôi cách tìm điểm nghẽn. Giờ tôi viết phần mềm để gỡ chúng, từ khâu giao việc trong một ca sản xuất đến cách cả lớp cùng luyện SQL.",
@@ -509,59 +514,14 @@ export default function Portfolio({
                 <Showcase language={language} projects={visible} />
                 {!filter && !skill && (
                   <>
-                    <section
-                      className="skillGrid"
-                      aria-label={t("Kỹ năng lập trình", "Programming skills", "编程技能")}
-                    >
-                      {(
-                        [
-                          ["Backend", Server, ["Java", "Spring Boot", "Go", "Node.js"]],
-                          [
-                            "Frontend",
-                            BrowserIcon,
-                            ["Vue 3", "React", "TypeScript", "Tailwind CSS"],
-                          ],
-                          ["Desktop", Laptop, ["C#", ".NET", "WPF", "Wails"]],
-                          ["Database", Database, ["PostgreSQL", "SQL Server", "SQLite"]],
-                        ] as const
-                      ).map(([group, Icon, skills]) => (
-                        <div className="tile" key={group}>
-                          <h3>
-                            <Icon size={14} />
-                            {group}
-                          </h3>
-                          <ul>
-                            {skills.map((skill) => {
-                              const count = projects.filter((p) => matches(p, skill)).length;
-                              const label =
-                                skill +
-                                " · " +
-                                count +
-                                " " +
-                                t("dự án", count === 1 ? "project" : "projects", "个项目");
-                              return (
-                                <li key={skill}>
-                                  <Hint label={label}>
-                                    <button
-                                      aria-label={label}
-                                      aria-disabled={!count}
-                                      onClick={() => {
-                                        if (!count) return;
-                                        filterProjects("", skill);
-                                        document.getElementById("projects")?.scrollIntoView();
-                                      }}
-                                    >
-                                      <TechLogo name={skill} />
-                                      {skill}
-                                    </button>
-                                  </Hint>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      ))}
-                    </section>
+                    <Skills
+                      language={language}
+                      countFor={(skill) => projects.filter((p) => matches(p, skill)).length}
+                      select={(skill) => {
+                        filterProjects("", skill);
+                        document.getElementById("projects")?.scrollIntoView();
+                      }}
+                    />
                     <h2 className="moreWork">
                       {t("Các dự án khác", "More projects", "其他项目")}
                       <span>.</span>
@@ -590,11 +550,7 @@ export default function Portfolio({
                             <ArrowUpRight />
                           </div>
                           <div className="demoSlot">
-                            <Preview
-                              language={language}
-                              id={p.id}
-                              blocked={!!quick || search || cv}
-                            />
+                            <Preview language={language} id={p.id} blocked={search || cv} />
                           </div>
                           <small>
                             {p.group} · {p.date}
@@ -820,7 +776,7 @@ export default function Portfolio({
             <div className="business tile magic" onPointerMove={spotlight}>
               <Zoom language={language} portrait src="/images/marcus.jpg" title="Marcus Tran" />
               <div className="reach">
-                <small>Marcus Tran · Software Developer</small>
+                <small>Marcus Tran · Full-Stack Developer</small>
                 <h2>
                   {t("Liên hệ công việc", "Work enquiries", "工作联系")}
                   <span>.</span>
