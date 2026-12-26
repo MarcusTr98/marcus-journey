@@ -766,7 +766,7 @@ export default function Portfolio({
                 src="/images/marcus.jpg"
                 width={921}
                 height={921}
-                sizes="(max-width: 760px) 124px, (max-width: 850px) 240px, (max-width: 1120px) 32vw, 360px"
+                unoptimized
                 alt="Marcus Tran"
               />
               <div className="reach">

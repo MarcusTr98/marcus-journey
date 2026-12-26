@@ -7,7 +7,6 @@ import { Dialog, DialogContent, DialogPrimitive, DialogClose } from "@/component
 import ArrowIcon from "@/components/ArrowIcon";
 
 const cvOptions = {
-  vi: { flag: "🇻🇳", name: "Tiếng Việt", code: "VI" },
   en: { flag: "🇬🇧", name: "English", code: "EN" },
   zh: { flag: "🇨🇳", name: "中文", code: "ZH" },
 } as const;
@@ -43,7 +42,7 @@ export default function CvCenter({
   language: Language;
   onClose: () => void;
 }) {
-  const [selected, setSelected] = useState<CvLanguage>(language);
+  const [selected, setSelected] = useState<CvLanguage>(language === "vi" ? "en" : language);
   const t = labels[language];
   const [closing, setClosing] = useState(false);
   useEffect(() => {

@@ -587,7 +587,7 @@ body:has(.folio) {
 }
 @media (min-width: 761px) {
   .cv-language-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .folio .intro h1 {

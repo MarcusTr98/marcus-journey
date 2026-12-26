@@ -1,6 +1,6 @@
 import type { Language } from "@/types";
 
-export type CvLanguage = Language;
+export type CvLanguage = Exclude<Language, "vi">;
 
 export const profile = {
   legalName: "Trần Thu Huyền",
@@ -13,7 +13,6 @@ export const profile = {
 } as const;
 
 export const cvByLanguage: Record<CvLanguage, string> = {
-  vi: "/cv/marcus-tran-cv-vi.pdf",
   en: "/cv/marcus-tran-cv-en.pdf",
   zh: "/cv/marcus-tran-cv-zh.pdf",
 };

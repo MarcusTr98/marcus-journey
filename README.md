@@ -35,7 +35,7 @@ Import the GitHub repository in Vercel and deploy with the default Next.js confi
 - `src/stores`: Zustand journey state
 - `src/lib`: shared helpers
 
-The three localized CV files live in `public/cv`. Public routes are `/vi`, `/en`, and `/zh`; `/` redirects to Vietnamese. Future optimized assets belong in `public/models`, `public/textures`, and `public/audio`.
+The English and Chinese CV files live in `public/cv`. Public routes are `/vi`, `/en`, and `/zh`; `/` redirects to Vietnamese. Future optimized assets belong in `public/models`, `public/textures`, and `public/audio`.
 
 ## Foundation 0.3
 

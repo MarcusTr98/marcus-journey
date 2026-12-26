@@ -36,7 +36,7 @@ test("CV preview and download", async ({ page }) => {
   await page.getByRole("button", { name: "Tối", exact: true }).click();
   await page.getByRole("button", { name: "Tải CV", exact: true }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("tab")).toHaveCount(3);
+  await expect(dialog.getByRole("tab")).toHaveCount(2);
   await expect(dialog).toHaveCSS("filter", "none");
   expect(
     await dialog
