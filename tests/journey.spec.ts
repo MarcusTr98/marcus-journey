@@ -84,6 +84,8 @@ test("career chapters, portrait and archived reports", async ({ page }) => {
   await expect(frame.locator("#board")).toBeVisible();
   await frame.locator("#step").click();
   await page.goto("/vi/work/mastery");
+  await expect(page.locator(".detail")).toContainText("Giáo án thực hành");
+  await expect(page.locator(".flow,.projectLab,.detail .tags")).toHaveCount(0);
   await expect(page.locator("iframe")).toHaveAttribute(
     "src",
     "https://marcustr98.github.io/github-mastery/",
@@ -167,7 +169,7 @@ test("production reports switch theme without resetting diagrams or progress", a
     if (id === "waste") await expect(frame.locator("#board .done")).toHaveCount(1);
   }
 });
-test("project previews, workflow, keyboard and search", async ({ page }) => {
+test("project previews, keyboard and search", async ({ page }) => {
   await page.goto("/vi");
   await expect(page.locator(".demo")).toHaveCount(4);
   await expect(page.locator("#projects a.project")).toHaveCount(8);
@@ -177,8 +179,7 @@ test("project previews, workflow, keyboard and search", async ({ page }) => {
   const panel = page.locator("dialog");
   await expect(page.locator(".quick,.reader,dialog")).toHaveCount(0);
   await expect(page.locator(".detailImage img")).toBeVisible();
-  await page.getByRole("button", { name: "Trước", exact: true }).click();
-  await expect(page.getByRole("slider")).toHaveValue("0");
+  await expect(page.locator(".compare")).toHaveCount(0);
   await expect(page.locator(".nodes")).toContainText("SQLite");
   await page.goto("/vi");
   await expect(page.locator(".demo")).toHaveCount(4);
@@ -189,7 +190,7 @@ test("project previews, workflow, keyboard and search", async ({ page }) => {
   await expect(page.locator(".chapters a")).toHaveAttribute("href", /stop=teaching/);
 });
 
-test("inline workflow and all eight project architectures", async ({ page }) => {
+test("seven project architectures", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/en");
   await page.locator("#projects .demo-quiz li").first().click();
@@ -199,19 +200,9 @@ test("inline workflow and all eight project architectures", async ({ page }) => 
   await expect(page.locator(".demo-quiz")).toContainText("Correct");
   await expect(page.locator(".demo-quiz ol")).toContainText("You");
   await page.goto("/en/work/tasks");
-  await page.locator(".compare input[type=text],.sampleText").first().fill("Check report");
-  await expect(page.locator(".contrast")).toContainText("Check report");
+  await expect(page.locator(".compare")).toHaveCount(0);
   await page.setViewportSize({ width: 1024, height: 768 });
-  for (const id of [
-    "tasks",
-    "sentry",
-    "response",
-    "mastery",
-    "store",
-    "quiz",
-    "video",
-    "electronics",
-  ]) {
+  for (const id of ["tasks", "sentry", "response", "store", "quiz", "video", "electronics"]) {
     await page.goto("/en/work/" + id);
     await expect(page.locator(".nodes button")).toHaveCount(3);
     await page.locator(".flow .tools button").nth(1).click();
@@ -223,6 +214,7 @@ test("inline workflow and all eight project architectures", async ({ page }) => 
 test("3D direct link skips earlier milestones", async ({ page }) => {
   test.setTimeout(65000);
   await page.goto("/vi/journey?stop=teaching", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".journey-album-trigger,.milestone-dots")).toHaveCount(0);
   await expect(page.locator(".milestone-panel h2")).toContainText("Đào tạo công nghệ", {
     timeout: 45000,
   });

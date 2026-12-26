@@ -348,13 +348,6 @@ html:has(.imageViewer[open]) {
 .folio .detail .nodes button[aria-pressed="true"] {
   background: color-mix(in srgb, var(--hot) 6%, var(--surface));
 }
-.folio .productionSkills li {
-  font-size: 15px;
-  line-height: 1.65;
-}
-.folio .productionSkills strong {
-  color: var(--txt);
-}
 @media (prefers-reduced-motion: no-preference) {
   .skillGrid {
     animation: skillPage 0.24s ease-out;

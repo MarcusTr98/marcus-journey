@@ -14,7 +14,6 @@ import { getStageLabel, stageOrder } from "@/data/stages";
 import type { Language } from "@/types";
 import { useJourneyNavigation } from "@/hooks/useJourneyNavigation";
 import ArrowIcon from "@/components/ArrowIcon";
-import JourneyAlbum from "@/components/journey/JourneyAlbum";
 import type { Milestone } from "@/types";
 const Experience = dynamic(() => import("@/components/world/Experience"), {
   ssr: false,
@@ -149,7 +148,6 @@ const MARCUS_VIDEO_MILESTONE: Record<Language, Milestone> = {
 export default function JourneyApp({ initialLanguage }: { initialLanguage: Language }) {
   const [quick, setQuick] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
-  const [albumOpen, setAlbumOpen] = useState(false);
   const [threeDEnabled, setThreeDEnabled] = useState<boolean | null>(null);
   const [panelCollapsed, setPanelCollapsed] = useState(true);
   const [dismissedPanelId, setDismissedPanelId] = useState<string | null>(null);
@@ -159,12 +157,11 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
     minor: number;
     video: number;
   } | null>(null);
-  const { goToMilestone } = useJourneyNavigation();
+  useJourneyNavigation();
   const vehicleProgress = useJourneyStore((s) => s.vehicleProgress);
   const currentMilestone = useJourneyStore((s) => s.currentMilestone);
   const started = useJourneyStore((s) => s.started);
   const language = initialLanguage;
-  const visitedMilestones = useJourneyStore((s) => s.visitedMilestones);
   const setLanguage = useJourneyStore((s) => s.setLanguage);
   useEffect(() => {
     const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -360,21 +357,6 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
       {threeDEnabled && <Experience onUnavailable={() => setThreeDEnabled(false)} />}
       {started && vehicleProgress < 0.985 && (
         <>
-          <JourneyAlbum
-            language={language}
-            items={items}
-            visited={visitedMilestones}
-            open={albumOpen}
-            onOpen={() => setAlbumOpen(true)}
-            onClose={() => setAlbumOpen(false)}
-            onNavigate={goToMilestone}
-            triggerSide={
-              currentMilestone >= 0 &&
-              (items[currentMilestone].id === "graduation" || currentMilestone % 2 === 0)
-                ? "left"
-                : "right"
-            }
-          />
           <aside className="progress-ui">
             <div className="progress-track">
               <span style={{ height: `${vehicleProgress * 100}%` }} />
@@ -384,32 +366,6 @@ export default function JourneyApp({ initialLanguage }: { initialLanguage: Langu
               <strong>{String(Math.round(vehicleProgress * 100)).padStart(2, "0")}%</strong>
             </div>
           </aside>
-          <nav className="milestone-dots" aria-label="Journey milestones">
-            {stageOrder.map((stage, stageIndex) => (
-              <div className="dot-stage" key={stage}>
-                <em>
-                  {stageIndex + 1}. {getStageLabel(language, stage)}
-                </em>
-                <div>
-                  {items.map((item, index) =>
-                    item.stage === stage ? (
-                      <button
-                        key={item.id}
-                        className={index === currentMilestone ? "is-active" : ""}
-                        style={{ "--dot": item.accent } as React.CSSProperties}
-                        onClick={() => goToMilestone(index)}
-                        aria-label={`${index + 1}. ${item.title}`}
-                        title={`${index + 1}. ${item.title}`}
-                      >
-                        <span />
-                        <small>{String(index + 1).padStart(2, "0")}</small>
-                      </button>
-                    ) : null,
-                  )}
-                </div>
-              </div>
-            ))}
-          </nav>
           {active && !dismissedPanelId && (
             <aside
               key={active.id}

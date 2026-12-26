@@ -121,96 +121,6 @@ select:focus-visible {
 .progress-ui strong {
   display: block;
 }
-.milestone-dots {
-  position: fixed;
-  z-index: 24;
-  left: 50%;
-  bottom: 24px;
-  display: flex;
-  gap: 5px;
-  transform: translateX(-50%);
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
-  background: rgba(15, 48, 65, 0.9);
-  box-shadow: 0 8px 28px rgba(15, 48, 65, 0.25);
-  backdrop-filter: blur(8px);
-}
-.milestone-dots button {
-  width: 34px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #e6f0f2;
-  background: transparent;
-  cursor: pointer;
-}
-.milestone-dots button span {
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--dot);
-  border-radius: 50%;
-  background: #07141b;
-  transition: 220ms ease;
-}
-.milestone-dots button small {
-  font-size: 7px;
-  opacity: 0;
-  transform: translateX(-3px);
-  transition: 220ms ease;
-}
-.milestone-dots button:hover span,
-.milestone-dots button.is-active span {
-  background: var(--dot);
-  box-shadow: 0 0 12px var(--dot);
-  transform: scale(1.45);
-}
-.milestone-dots button:hover small,
-.milestone-dots button.is-active small {
-  opacity: 1;
-  transform: none;
-}
-.dot-stage {
-  position: relative;
-  padding-left: 8px;
-  border-left: 1px solid #ffffff24;
-}
-.dot-stage:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-.dot-stage > div {
-  display: flex;
-  gap: 4px;
-}
-.dot-stage > em {
-  position: absolute;
-  left: 8px;
-  bottom: 31px;
-  color: #ffffff;
-  font-size: 8px;
-  font-weight: 700;
-  font-style: normal;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(3px);
-  transition: 220ms ease;
-}
-.dot-stage:hover > em,
-.dot-stage:has(.is-active) > em {
-  opacity: 1;
-  transform: none;
-}
-.dot-stage:has(.is-active) > em {
-  padding: 4px 7px;
-  border-radius: 4px;
-  background: rgba(15, 48, 65, 0.96);
-  text-shadow: 0 1px 2px #000;
-}
 .stage-context {
   display: flex;
   justify-content: space-between;
@@ -692,19 +602,6 @@ select:focus-visible {
   .quick-profile header {
     padding-top: 30px;
   }
-  .milestone-dots {
-    left: 50%;
-    bottom: 180px;
-  }
-  .milestone-dots button {
-    width: 15px;
-  }
-  .milestone-dots button small {
-    display: none;
-  }
-  .dot-stage > em {
-    display: none;
-  }
   .final-cta {
     padding: 15vh 28px;
   }
@@ -743,22 +640,6 @@ select:focus-visible {
   }
   .milestone-panel .milestone-cta {
     margin-top: 9px;
-  }
-  .milestone-dots {
-    bottom: calc(42svh + 14px);
-    width: calc(100% - 28px);
-    justify-content: center;
-    gap: 1px;
-  }
-  .milestone-dots button {
-    width: 12px;
-    height: 22px;
-  }
-  .dot-stage {
-    padding-left: 4px;
-  }
-  .dot-stage > div {
-    gap: 1px;
   }
   .progress-ui {
     top: 36%;

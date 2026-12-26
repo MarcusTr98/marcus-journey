@@ -5,7 +5,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "./globals.css";
 import "./fonts.css";
 import "../styles/cv-center.css";
-import "../styles/memory-landmarks.css";
+
 import "../styles/mobile.css";
 import "./portfolio.css";
 import { profile } from "@/data/profile";

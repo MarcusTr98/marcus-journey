@@ -293,11 +293,13 @@ export default function Portfolio({
                       <p className="roleLine">
                         Marcus Tran ·{" "}
                         <span>
-                          {project.id === "store"
-                            ? "Team Lead & Full-Stack Developer"
-                            : project.id === "sentry" || project.id === "tasks"
-                              ? "Independent Desktop Developer"
-                              : "Independent Full-Stack Developer"}
+                          {project.id === "mastery"
+                            ? t("Biên soạn học liệu số", "Digital learning author", "数字教材编写")
+                            : project.id === "store"
+                              ? "Team Lead & Full-Stack Developer"
+                              : project.id === "sentry" || project.id === "tasks"
+                                ? "Independent Desktop Developer"
+                                : "Independent Full-Stack Developer"}
                         </span>
                       </p>
                       <p>{project.intro}</p>
@@ -327,31 +329,29 @@ export default function Portfolio({
                           />
                         </figure>
                       )}
-                      <div className="projectLab">
-                        <div className="demoSlot">
-                          <Preview
-                            id={project.id}
-                            language={language}
-                            interactive
-                            blocked={search || cv}
-                          />
-                        </div>
-                      </div>
-                      <h2>{t("Công nghệ", "Technology", "技术栈")}</h2>
-                      <div className="tags">
-                        {project.stack.map((s) => (
-                          <span key={s}>
-                            <TechLogo name={s} />
-                            {s}
-                          </span>
-                        ))}
-                      </div>
-                      <h2>{t("Kiến trúc", "Architecture", "架构")}</h2>
-                      <Flow p={project} language={language} />
-                      {project.id === "tasks" && (
+                      {project.id !== "mastery" && (
                         <>
-                          <h2>{t("Quy trình", "Workflow", "流程")}</h2>
-                          <Compare language={language} />
+                          <div className="projectLab">
+                            <div className="demoSlot">
+                              <Preview
+                                id={project.id}
+                                language={language}
+                                interactive
+                                blocked={search || cv}
+                              />
+                            </div>
+                          </div>
+                          <h2>{t("Công nghệ", "Technology", "技术栈")}</h2>
+                          <div className="tags">
+                            {project.stack.map((s) => (
+                              <span key={s}>
+                                <TechLogo name={s} />
+                                {s}
+                              </span>
+                            ))}
+                          </div>
+                          <h2>{t("Kiến trúc", "Architecture", "架构")}</h2>
+                          <Flow p={project} language={language} />
                         </>
                       )}
                     </>
@@ -381,19 +381,29 @@ export default function Portfolio({
                       <section key={s}>
                         <h2>
                           {
-                            [
-                              project
-                                ? t("Bài toán thực tế", "Use case", "使用场景")
-                                : t("Bối cảnh", "Context", "背景"),
-                              project
-                                ? t("Cách hoạt động", "How it works", "工作原理")
-                                : t("Cách thực hiện", "Approach", "实施"),
-                              project
-                                ? t("Triển khai", "Delivery", "交付")
-                                : study?.id === "events"
-                                  ? t("Vận hành tại hiện trường", "On-site delivery", "现场执行")
-                                  : t("Kết quả", "Outcome", "成果"),
-                            ][i]
+                            (project?.id === "mastery"
+                              ? [
+                                  t("Thư viện số", "Digital library", "数字图书馆"),
+                                  t("Giáo án thực hành", "Practical lessons", "实践教案"),
+                                  t("Tự học", "Independent study", "自主学习"),
+                                ]
+                              : [
+                                  project
+                                    ? t("Bài toán thực tế", "Use case", "使用场景")
+                                    : t("Bối cảnh", "Context", "背景"),
+                                  project
+                                    ? t("Cách hoạt động", "How it works", "工作原理")
+                                    : t("Cách thực hiện", "Approach", "实施"),
+                                  project
+                                    ? t("Triển khai", "Delivery", "交付")
+                                    : study?.id === "events"
+                                      ? t(
+                                          "Vận hành tại hiện trường",
+                                          "On-site delivery",
+                                          "现场执行",
+                                        )
+                                      : t("Kết quả", "Outcome", "成果"),
+                                ])[i]
                           }
                         </h2>
                         <p>{s}</p>

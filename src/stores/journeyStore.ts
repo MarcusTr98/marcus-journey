@@ -6,7 +6,6 @@ interface JourneyState {
   progress: number;
   vehicleProgress: number;
   unlockedUpgrades: string[];
-  visitedMilestones: number[];
   language: Language;
   soundEnabled: boolean;
   mode: JourneyMode;
@@ -33,7 +32,6 @@ export const useJourneyStore = create<JourneyState>()((set) => ({
   progress: 0,
   vehicleProgress: 0,
   unlockedUpgrades: [],
-  visitedMilestones: [],
   language: "vi",
   soundEnabled: false,
   mode: "auto",
@@ -44,13 +42,7 @@ export const useJourneyStore = create<JourneyState>()((set) => ({
   minorUpgradePulse: 0,
   setProgress: (progress) => set({ progress }),
   setVehicleProgress: (vehicleProgress) => set({ vehicleProgress }),
-  setCurrentMilestone: (currentMilestone) =>
-    set((state) => ({
-      currentMilestone,
-      visitedMilestones: state.visitedMilestones.includes(currentMilestone)
-        ? state.visitedMilestones
-        : [...state.visitedMilestones, currentMilestone].sort((a, b) => a - b),
-    })),
+  setCurrentMilestone: (currentMilestone) => set({ currentMilestone }),
   setLanguage: (language) => set({ language }),
   toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
   setMode: (mode) => set({ mode }),
@@ -68,6 +60,5 @@ export const useJourneyStore = create<JourneyState>()((set) => ({
       unlockedUpgrades: [],
       requestedMilestone: null,
       navigationPinned: false,
-      visitedMilestones: [],
     }),
 }));

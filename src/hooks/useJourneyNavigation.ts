@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { milestones } from "@/data/milestones";
+import { useEffect } from "react";
 import { clamp } from "@/lib/utils";
 import { useJourneyStore } from "@/stores/journeyStore";
 
@@ -11,21 +10,10 @@ function getJourneyStartPosition() {
 }
 
 export function useJourneyNavigation() {
-  const [reducedMotion, setReducedMotion] = useState(false);
   const started = useJourneyStore((state) => state.started);
-  const start = useJourneyStore((state) => state.start);
-  const requestMilestone = useJourneyStore((state) => state.requestMilestone);
   const setProgress = useJourneyStore((state) => state.setProgress);
   const navigationPinned = useJourneyStore((state) => state.navigationPinned);
   const setNavigationPinned = useJourneyStore((state) => state.setNavigationPinned);
-
-  useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReducedMotion(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
 
   useEffect(() => {
     const syncProgress = () => {
@@ -61,21 +49,4 @@ export function useJourneyNavigation() {
       removeEventListener("touchstart", arm);
     };
   }, [navigationPinned, setNavigationPinned]);
-
-  const goToMilestone = (index: number) => {
-    if (!started) start();
-    const track = document.getElementById("journey-track");
-    if (!track) return;
-    const targetProgress = (index + 1) / (milestones.length + 1);
-    const startAt = getJourneyStartPosition();
-    const finishAt = track.offsetTop + track.offsetHeight - innerHeight * 1.25;
-    setNavigationPinned(true);
-    requestMilestone(index);
-    scrollTo({
-      top: startAt + targetProgress * Math.max(finishAt - startAt, 1),
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
-  };
-
-  return { goToMilestone };
 }

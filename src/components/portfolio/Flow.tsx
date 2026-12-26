@@ -19,10 +19,6 @@ const paths: Record<string, number[][]> = {
     [3, 1, 2],
     [2, 1, 4],
   ],
-  mastery: [
-    [0, 1, 2],
-    [2, 0, 3],
-  ],
   store: [
     [2, 1, 3],
     [2, 1, 6],
@@ -57,10 +53,6 @@ export function Flow({ p, language }: { p: Project; language: Language }) {
     response: [
       ["Gửi vị trí", "Send location", "发送位置"],
       ["Cập nhật", "Updates", "更新"],
-    ],
-    mastery: [
-      ["Đọc bài", "Read", "阅读"],
-      ["Xuất bản", "Publish", "发布"],
     ],
     store: [
       ["Đặt hàng", "Order", "下单"],
@@ -161,85 +153,25 @@ export function Compare({
   metric,
 }: {
   language: Language;
-  steps?: string[];
-  metric?: string;
+  steps: string[];
+  metric: string;
 }) {
   const t = translator(language),
-    [split, set] = useState(100),
-    [sample, change] = useState(0),
-    [custom, edit] = useState("");
+    [split, set] = useState(100);
   const before = t("Trước", "Before", "之前"),
     after = t("Sau", "After", "之后");
-  const examples = [
-    t("Báo cáo ca", "Shift report", "班次报告"),
-    t("Kiểm tra máy", "Machine check", "检查设备"),
-  ];
-  const manual = [
-    t("Gửi tin nhắn", "Message", "发送消息"),
-    t("Hỏi tiến độ", "Ask for updates", "询问进度"),
-    t("Tổng hợp tay", "Compile manually", "手动汇总"),
-  ];
-  const digital = [
-    t("Giao qua LAN", "Assign via LAN", "局域网分配"),
-    t("Nhắc hạn", "Reminder", "提醒"),
-    sample
-      ? t("Duyệt kết quả", "Review result", "审核结果")
-      : t("Xuất báo cáo", "Export report", "导出报告"),
-  ];
   return (
     <section className="compare">
-      {!steps && (
-        <div className="tools">
-          {examples.map((name, i) => (
-            <button
-              key={name}
-              aria-pressed={sample === i}
-              onClick={() => {
-                change(i);
-                edit("");
-              }}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      )}
-      {!steps && (
-        <input
-          className="sampleText"
-          type="text"
-          maxLength={48}
-          aria-label={t("Việc mẫu", "Sample task", "示例任务")}
-          placeholder={examples[sample]}
-          value={custom}
-          onChange={(e) => edit(e.target.value)}
-        />
-      )}
-      <div className="contrast" key={sample}>
+      <div className="contrast">
         {[before, after].map((label, i) => (
           <div
             key={label}
             style={i ? { clipPath: "inset(0 " + (100 - split) + "% 0 0)" } : undefined}
           >
             <strong>
-              {label} ·{" "}
-              {steps
-                ? i
-                  ? metric
-                  : metric === "15 → 7"
-                    ? "15"
-                    : "100%"
-                : custom || examples[sample]}
+              {label} · {i ? metric : metric === "15 → 7" ? "15" : "100%"}
             </strong>
-            {steps ? (
-              <span>{steps[i ? 2 : 0]}</span>
-            ) : (
-              (i ? digital : manual).map((s, j) => (
-                <span key={s} style={{ animationDelay: j * 130 + "ms" }}>
-                  {j + 1}. {s}
-                </span>
-              ))
-            )}
+            <span>{steps[i ? 2 : 0]}</span>
           </div>
         ))}
         <i style={{ left: split + "%" }} />

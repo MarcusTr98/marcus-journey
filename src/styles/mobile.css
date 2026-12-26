@@ -146,54 +146,6 @@
     line-height: 1.45;
   }
 
-  .milestone-dots {
-    top: calc(112px + env(safe-area-inset-top));
-    right: 72px;
-    bottom: auto;
-    left: 84px;
-    width: auto;
-    max-width: 100%;
-    justify-content: flex-start;
-    gap: 3px;
-    padding: 6px 8px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    transform: none;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .milestone-dots::-webkit-scrollbar {
-    display: none;
-  }
-
-  .milestone-dots .dot-stage {
-    flex: 0 0 auto;
-  }
-
-  .milestone-dots button {
-    width: 30px;
-    min-width: 30px;
-    min-height: 34px;
-    justify-content: center;
-  }
-
-  .journey-album-trigger,
-  .journey-album-trigger.is-right {
-    top: calc(112px + env(safe-area-inset-top));
-    right: 12px;
-    bottom: auto;
-    left: auto;
-    min-width: 48px;
-    min-height: 48px;
-    border-radius: 12px;
-    background: rgba(15, 48, 65, 0.92);
-  }
-
-  .journey-album-trigger small {
-    display: none;
-  }
-
   .milestone-reopen {
     right: 12px;
     bottom: calc(14px + env(safe-area-inset-bottom));
@@ -215,10 +167,5 @@
   .milestone-panel {
     max-height: min(42svh, 310px);
     padding-inline: 13px;
-  }
-
-  .milestone-dots {
-    right: 68px;
-    left: 76px;
   }
 }

@@ -19,11 +19,6 @@ export function challenge(id: string, language: Language) {
       "Device monitoring has to outlive the settings window. A Windows Service tracks connections independently of the desktop UI.",
       "管理窗口关闭后仍需监测设备。我将监测逻辑拆分到 Windows 服务中，让它独立于桌面界面运行。",
     ),
-    mastery: t(
-      "Người mới thường biết từng lệnh nhưng chưa rõ khi nào cần dùng. Tôi nối Issue, nhánh, Pull Request và bước duyệt mã thành một bài thực hành xuyên suốt.",
-      "Beginners know individual commands but may not know when to use them. One continuous exercise connects issues, branches, pull requests and review.",
-      "初学者往往会使用单个命令，却不知道何时使用。我用一个连续练习串联议题、分支、拉取请求与代码审查。",
-    ),
     store: t(
       "Năm thành viên cùng phát triển nhiều phần của quy trình mua hàng. Tôi kiểm tra các thay đổi của từng thành viên, tích hợp và duyệt chức năng theo luồng từ đặt hàng đến bảo hành.",
       "With five contributors, the challenge was keeping the purchase flow consistent. I reviewed changes and verified the integrated flow from ordering to warranty.",
