@@ -244,3 +244,22 @@ test("experience categories and event details", async ({ page }) => {
   await expect(page.locator(".detail")).toContainText("VHunter Event");
   await expect(page.locator(".detail")).toContainText("mời thầu");
 });
+
+test("Toyota skills and one disclosure per production detail", async ({ page }) => {
+  for (const lang of ["vi", "en", "zh"]) {
+    await page.goto("/" + lang);
+    const skills = page.locator(".productionSkills");
+    await expect(skills).toContainText("Safety Dojo");
+    await expect(page.locator("#case-studies")).not.toContainText(/mô phỏng|simulated|模拟/i);
+    for (const group of await skills.locator("summary").all()) await group.click();
+    await expect(skills.locator("span:visible")).toHaveCount(23);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    for (const slug of ["training", "tpm", "waste"]) {
+      await page.goto("/" + lang + "/work/" + slug);
+      await expect(page.locator(".detail .note")).toHaveCount(1);
+      await expect(page.locator(".detail .note")).toContainText(/bảo mật|confidential|机密/i);
+    }
+  }
+});

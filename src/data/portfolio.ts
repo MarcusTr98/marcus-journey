@@ -18,9 +18,9 @@ export const downloads = [
 export function portfolio(language: Language) {
   const t = translator(language);
   const simulation = t(
-    "Số liệu mô phỏng để bảo mật dữ liệu vận hành.",
-    "Simulated figures protect operational data.",
-    "为保护运营数据，以下指标均为模拟值。",
+    "Công việc và kết quả chính là thực tế. Để bảo mật thông tin doanh nghiệp, các bảng và biểu đồ sử dụng dữ liệu minh họa thay cho dữ liệu vận hành gốc.",
+    "The work and headline results are real. Tables and charts use illustrative data to protect confidential business records.",
+    "工作经历和主要成果属实。为保护企业机密，图表使用模拟数据，不披露原始运营记录。",
   );
   const school = t("Trong thời gian học FPT", "During studies at FPT", "在 FPT 就读期间");
   const ongoing = t("Từ khi học tại FPT đến nay", "Since studying at FPT", "在 FPT 就读期间至今");
@@ -271,9 +271,9 @@ export function portfolio(language: Language) {
           "用帕累托分析和 PDCA 分三个阶段推进 11 组改善。",
         ),
         t(
-          "Tổng lãng phí giảm 30%, chu kỳ sản xuất giảm 35%, thời gian di chuyển giảm 25%.",
-          "Waste fell 30%, cycle time 35% and travel time 25%.",
-          "总浪费降低 30%，生产周期缩短 35%，移动时间减少 25%。",
+          "Lãng phí vận hành giảm khoảng 30%.",
+          "Operational waste fell by about 30%.",
+          "运营浪费减少约 30%。",
         ),
       ],
     },
@@ -317,9 +317,9 @@ export function portfolio(language: Language) {
           "分类故障，查找清洁遗漏点，并用清单规范交接班。",
         ),
         t(
-          "Sự cố máy móc và dụng cụ giảm 50% trong mô hình 40 máy.",
-          "Machine and tool incidents fell 50% in the 40-machine scenario.",
-          "在 40 台设备的模拟情景中，故障减少 50%。",
+          "Sự cố máy móc và dụng cụ giảm 50% trên khoảng 40 máy.",
+          "Machine and tool incidents fell 50% across about 40 machines.",
+          "在约 40 台设备中，故障减少 50%。",
         ),
       ],
     },
@@ -353,9 +353,9 @@ export function portfolio(language: Language) {
     },
   ];
   const toyota = t(
-    "Từ nhân viên sản xuất năm 2016, tôi trở thành trợ lý quản lý sản xuất năm 2017 tại xưởng có khoảng 40 máy laser và 400 người mỗi ca. Giai đoạn 2018–2023, tôi quản lý hồ sơ, số hóa báo cáo và phân tích dữ liệu cho các dự án Kaizen với phương châm Zero Defect.",
-    "I joined a workshop with about 40 laser cutters and 400 people per shift in 2016 and became a production management assistant in 2017. From 2018 to 2023, I managed records, digitised reporting and analysed data for Kaizen projects guided by Zero Defect.",
-    "2016 年进入拥有约 40 台激光切割机、每班 400 人的车间，次年担任生产管理助理。2018 至 2023 年负责档案管理、报表数字化和改善项目的数据分析，秉持零缺陷（Zero Defect）理念。",
+    "Năm 2016, tôi làm công nhân tại bộ phận Cutting–Inspection, sau đó trở thành trợ lý quản lý sản xuất năm 2017 tại xưởng có khoảng 40 máy laser và 400 người mỗi ca. Giai đoạn 2018–2023, tôi quản lý hồ sơ, số hóa báo cáo và phân tích dữ liệu cho các dự án Kaizen với phương châm Zero Defect.",
+    "I started as a production operator in Cutting–Inspection, a workshop with about 40 laser cutters and 400 people per shift in 2016 and became a production management assistant in 2017. From 2018 to 2023, I managed records, digitised reporting and analysed data for Kaizen projects guided by Zero Defect.",
+    "2016 年以生产员工身份加入 Cutting–Inspection，进入拥有约 40 台激光切割机、每班 400 人的车间，次年担任生产管理助理。2018 至 2023 年负责档案管理、报表数字化和改善项目的数据分析，秉持零缺陷（Zero Defect）理念。",
   );
   const fpt = t(
     "Tôi tốt nghiệp ngành Phát triển phần mềm với GPA 3.9/4.0, đạt danh hiệu Sinh viên xuất sắc nhiều kỳ và Ong Vàng SP26 – Top 1 Hải Phòng. Với vai trò Chủ nhiệm CLB IT, tôi điều hành CLB, tổ chức workshop kỹ thuật, cố vấn dự án thực hành và xây dựng SQL Master Quiz cho các cuộc thi của thành viên.",

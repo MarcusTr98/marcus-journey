@@ -1,6 +1,7 @@
 "use client";
 import { articles } from "@/data/articles";
 
+import ProductionSkills from "./ProductionSkills";
 import TechLogo from "./TechLogo";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -630,6 +631,7 @@ export default function Portfolio({
                         <div className="chapter tile">
                           <h3>{title}</h3>
                           <p>{text}</p>
+                          {chapter === 0 && <ProductionSkills language={language} />}
                           <div className="related">
                             {ids.map((id) => (
                               <a key={id} href={work + id}>
@@ -729,14 +731,7 @@ export default function Portfolio({
                               )}
                             </b>
                           )}
-                          <span>
-                            {unit}
-                            {c.metric && (
-                              <em title={simulation}>
-                                {t("Số liệu mô phỏng", "Simulated data", "模拟数据")}
-                              </em>
-                            )}
-                          </span>
+                          <span>{unit}</span>
                           <i>
                             <ArrowUpRight size={20} />
                           </i>

@@ -422,7 +422,7 @@ const localizedShortTitles: Record<Exclude<Language, "en">, Record<string, strin
 };
 
 export function getMilestones(language: Language, items = milestones) {
-  const { projects, cases, toyota, simulation, ongoing, t } = portfolio(language);
+  const { projects, cases, toyota, ongoing, t } = portfolio(language);
   const mastery = projects.find((p) => p.id === "mastery")!;
   const response = projects.find((p) => p.id === "response")!;
   const products = projects.filter((p) => p.id === "tasks" || p.id === "sentry");
@@ -446,7 +446,7 @@ export function getMilestones(language: Language, items = milestones) {
       return {
         ...m,
         role: t("Dữ liệu sản xuất và Kaizen", "Production data and Kaizen", "生产数据与改善"),
-        summary: toyota + " " + simulation,
+        summary: toyota,
       };
     if (m.id === "vhunter") {
       const event = cases.find((c) => c.id === "events")!;

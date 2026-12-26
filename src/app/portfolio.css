@@ -366,7 +366,11 @@ body:has(.folio) {
   padding: 20px;
 }
 .folio .note {
-  color: var(--red);
+  padding: 14px 18px;
+  border-inline-start: 3px solid var(--cool);
+  background: color-mix(in srgb, var(--cool) 7%, transparent);
+  border-radius: 8px;
+  font-size: 14px;
 }
 .folio #contact svg {
   width: 18px;
@@ -2217,13 +2221,7 @@ html:has(.explore[open]) {
   color: var(--tone);
   white-space: nowrap;
 }
-.practiceResult em {
-  display: block;
-  color: var(--sub);
-  font-style: normal;
-  font-size: 11px;
-  font-weight: 400;
-}
+
 .practiceResult i {
   margin-left: auto;
   flex-shrink: 0;
@@ -2255,4 +2253,41 @@ html:has(.explore[open]) {
   .practiceTop time {
     font-size: 10px;
   }
+}
+.productionSkills {
+  margin-block: 16px 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.productionSkills ul {
+  padding-inline-start: 1.2em;
+  list-style: disc;
+  margin-bottom: 18px;
+}
+.productionSkills li + li {
+  margin-top: 8px;
+}
+.productionSkills li::marker {
+  color: var(--cool);
+}
+.productionSkills details {
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.productionSkills summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 650;
+}
+.productionSkills details div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 14px;
+}
+.productionSkills details span {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--cool) 9%, transparent);
 }

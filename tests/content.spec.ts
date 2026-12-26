@@ -32,7 +32,7 @@ test("commercial privacy, simulation disclosures and linked work", () => {
       else expect(p.url).toMatch(/github.io\/USB-Sentry-Download|giao-viec-nhanh\//);
     for (const row of Object.values(career(lang)).flat())
       for (const id of row[3]) expect(ids.has(id)).toBe(true);
-    expect(getMilestones(lang)[0].summary).toContain(simulation);
+    expect(getMilestones(lang)[0].summary).not.toContain(simulation);
     expect(JSON.stringify([getMilestones(lang), projects, cases])).not.toMatch(
       /robocon|hồng bàng|bchqs/i,
     );
