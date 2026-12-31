@@ -34,6 +34,7 @@ import {
   Monitor,
   Clapperboard,
   Trophy,
+  Wallet,
   BookOpen,
   ArrowLeft,
   ArrowRight,
@@ -71,6 +72,7 @@ const icons = {
   electronics: Monitor,
   video: Clapperboard,
   quiz: Trophy,
+  money: Wallet,
   mastery: BookOpen,
 };
 function ProjectIcon({ id }: { id: string }) {

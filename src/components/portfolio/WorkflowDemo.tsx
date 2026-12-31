@@ -40,10 +40,17 @@ export function WorkflowDemo({
               t("Xem cảnh báo", "View alert", "查看警报"),
             ],
             [
-              t("Đã yêu cầu khóa màn hình", "Screen lock requested", "已请求锁屏"),
-              t("Xem nhật ký", "View log", "查看日志"),
+              t(
+                "Đã yêu cầu khóa màn hình và ngắt mạng",
+                "Lock and network isolation requested",
+                "已请求锁屏并断网",
+              ),
+              t("Rút USB lạ cuối cùng", "Remove last unknown drive", "拔出最后一个陌生设备"),
             ],
-            [t("USB 01 · Đã ghi nhật ký", "USB 01 · Logged", "USB 01 · 已记录"), reset],
+            [
+              t("USB 01 · Đã khôi phục mạng", "USB 01 · Network restored", "USB 01 · 已恢复网络"),
+              reset,
+            ],
           ]
         : [
             [t("Chưa giao", "Unassigned", "待分配"), t("Giao cho An", "Assign to An", "分配给安")],
@@ -74,7 +81,7 @@ export function WorkflowDemo({
           {id === "response"
             ? t("Yêu cầu hỗ trợ tại khu A", "Assistance request in zone A", "A 区求助")
             : id === "sentry"
-              ? t("Máy tính ngoại tuyến", "Offline PC", "离线电脑")
+              ? t("Kiểm soát thiết bị lạ", "Unknown device control", "陌生设备管理")
               : t("Kiểm tra máy đầu ca", "Check equipment at shift start", "班前设备检查")}
         </b>
       </div>

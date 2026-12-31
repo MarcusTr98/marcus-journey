@@ -13,7 +13,7 @@ export function portfolio(language: Language) {
     "工作经历和主要成果属实。为保护企业机密，图表使用模拟数据，不披露原始运营记录。",
   );
   const ongoing = t("Từ khi học tại FPT đến nay", "Since studying at FPT", "在 FPT 就读期间至今");
-  const commercial = t("Thương mại", "Commercial", "商业项目"),
+  const commercial = t("Cá nhân", "Personal", "个人项目"),
     graduation = t("Dự án tốt nghiệp", "Graduation project", "毕业设计"),
     academic = t("Bài tập", "Coursework", "课程项目"),
     community = t("Cộng đồng", "Community", "社区");

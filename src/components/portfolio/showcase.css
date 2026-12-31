@@ -13,6 +13,12 @@
 .showcase.sentry {
   --wash: #cee6ff;
 }
+.showcase.money {
+  --wash: #fff1bd;
+}
+.money .productArt {
+  --studio: #ffe68a;
+}
 .showcase.mastery {
   --wash: #d7f0df;
 }
@@ -993,7 +999,7 @@ html:has(.imageViewer[open]) {
 .productArt.quiz {
   --studio: #362947;
 }
-:is(.tasks, .mastery) .displayShell,
+:is(.tasks, .money, .mastery) .displayShell,
 .electronics .displayShell {
   width: 56%;
   top: 7%;
@@ -1001,7 +1007,7 @@ html:has(.imageViewer[open]) {
   border-bottom: 2.3cqw solid #d9dadb;
   transform: rotateY(-10deg);
 }
-:is(.tasks, .mastery) .displayShell:before,
+:is(.tasks, .money, .mastery) .displayShell:before,
 .electronics .displayShell:before {
   content: "";
   position: absolute;
@@ -1011,13 +1017,14 @@ html:has(.imageViewer[open]) {
   height: 25%;
   background: linear-gradient(#999, #ddd, #8a8a8a);
 }
-:is(.tasks, .mastery) .displayShell:after,
+:is(.tasks, .money, .mastery) .displayShell:after,
 .electronics .displayShell:after {
   width: 38%;
   left: 31%;
   top: 124%;
   height: 4%;
 }
+.money .displayShell,
 .tasks .displayShell {
   transform: rotateY(16deg);
   left: 20%;

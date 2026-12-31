@@ -319,8 +319,8 @@ const localizedShortTitles: Record<Exclude<Language, "en">, Record<string, strin
 export function getMilestones(language: Language, items: Milestone[] = milestones) {
   const { projects, cases, toyota, ongoing, t } = portfolio(language);
   const mastery = projects.find((p) => p.id === "mastery")!;
-  const response = projects.find((p) => p.id === "response")!;
-  const products = projects.filter((p) => p.id === "tasks" || p.id === "sentry");
+  const money = projects.find((p) => p.id === "money")!;
+  const products = projects.filter((p) => p.category === "commercial");
   const localized =
     language === "en"
       ? items
@@ -357,11 +357,18 @@ export function getMilestones(language: Language, items: Milestone[] = milestone
         ...m,
         period: "2026",
         summary: t(
-          "Hai sản phẩm thương mại được phát triển đầu năm và được nâng cấp cuối năm.",
-          "Two paid products built early in the year and upgraded later.",
-          "年初开发、年底升级的两款商业产品。",
+          "Ba sản phẩm cá nhân phục vụ điều phối cứu hộ, giao việc nội bộ và kiểm soát thiết bị USB.",
+          "Three personal projects for rescue coordination, local task management and USB device control.",
+          "三个个人项目分别用于救援调度、局域网任务管理和 USB 设备管控。",
         ),
-        highlights: products.flatMap((p) => [p.title + " · " + p.intro, p.steps![1]]),
+        highlights: [
+          ...products.map((p) => p.title + " · " + p.intro),
+          t(
+            "Thiết kế giao diện cho từng vai trò và tình huống mất mạng.",
+            "Designing for different roles and connectivity interruptions.",
+            "按角色与断网场景设计界面。",
+          ),
+        ],
         projectLinks: products.map((p) => ({
           label: p.title,
           url: "/" + language + "/work/" + p.id,
@@ -378,13 +385,14 @@ export function getMilestones(language: Language, items: Milestone[] = milestone
       return {
         ...m,
         period: "2026 →",
+        projectLinks: [{ label: money.title, url: "/" + language + "/work/" + money.id }],
         summary: t(
           "Số hóa quy trình và xây dựng hệ thống dạy học trực tuyến.",
           "Digitising workflows and building online teaching systems.",
           "推动流程数字化，开发在线教学系统。",
         ),
         highlights: [
-          response.date + " · " + response.title,
+          money.title + " · " + money.intro,
           "Business Automation",
           "EdTech",
           "Community Education",

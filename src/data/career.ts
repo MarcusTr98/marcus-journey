@@ -3,6 +3,7 @@ import { portfolio } from "./portfolio";
 
 export function career(language: Language) {
   const { t, projects, cases, ongoing, toyota, fpt } = portfolio(language);
+  const money = projects.find((p) => p.id === "money")!;
   const mastery = projects.find((p) => p.id === "mastery")!;
   const events = cases.find((c) => c.id === "events")!;
   return {
@@ -45,6 +46,7 @@ export function career(language: Language) {
         mastery.intro,
         ["mastery"],
       ],
+      [money.date, t("Ứng dụng cộng đồng", "Community app", "社区应用"), money.intro, [money.id]],
     ],
   } as const;
 }

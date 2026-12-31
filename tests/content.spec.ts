@@ -35,10 +35,17 @@ test("commercial privacy, simulation disclosures and linked work", () => {
     const ids = new Set(entries.map((p) => p.id));
     expect(projects.filter((p) => p.url?.includes("github.com"))).toHaveLength(0);
     expect(ids.size).toBe(entries.length);
-    for (const p of projects.filter((p) => p.group === groups[0]))
-      if (p.id === "response") expect(p.url).toBe("https://ptds-hongbang.onrender.com");
-      else if (p.id === "sentry" || p.id === "tasks")
-        expect(p.url).toMatch(/github.io\/USB-Sentry-Download|giao-viec-nhanh\//);
+    const publicPages = {
+      response: "https://ptds-hongbang.onrender.com",
+      sentry: "https://marcustr98.github.io/USB-Sentry-Download/",
+      tasks: "https://marcustr98.github.io/giao-viec-nhanh/",
+      money: "https://marcustr98.github.io/MoneyMarcusMoney/",
+    };
+    for (const [id, url] of Object.entries(publicPages)) {
+      const matches = projects.filter((p) => p.url === url);
+      expect(matches).toHaveLength(1);
+      expect(matches[0]).toMatchObject({ id, group: groups[id === "money" ? 1 : 0] });
+    }
     for (const row of Object.values(career(lang)).flat())
       for (const id of row[3]) expect(ids.has(id)).toBe(true);
     expect(getMilestones(lang)[0].summary).not.toContain(simulation);

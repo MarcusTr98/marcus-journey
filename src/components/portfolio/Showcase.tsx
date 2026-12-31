@@ -68,6 +68,7 @@ export function Zoom({
 type Product = ReturnType<typeof portfolio>["projects"][number];
 export function action(p: Product, language: Language) {
   const t = translator(language);
+  if (p.action === "visit") return t("Trải nghiệm", "Explore app", "体验应用");
   return p.action === "download"
     ? t("Tải ứng dụng", "Download app", "下载应用")
     : p.action === "learn"

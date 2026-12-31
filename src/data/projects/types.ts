@@ -15,7 +15,7 @@ export interface ProjectContent {
   badge?: string;
   url?: string;
   repository?: string;
-  action?: "demo" | "download" | "learn";
+  action?: "demo" | "download" | "learn" | "visit";
   embed?: boolean;
   milestone?: string;
   description?: string;

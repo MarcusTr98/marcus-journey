@@ -31,6 +31,11 @@ export function journeyHighlights(language: Language): Record<string, string[]> 
     ],
     solutions: [
       t(
+        "Phòng thủ dân sự · Điều phối cứu hộ",
+        "Civil defence · Rescue coordination",
+        "民防系统 · 救援调度",
+      ),
+      t(
         "Giao Việc Nhanh · Phân công qua LAN",
         "Giao Việc Nhanh · LAN task assignment",
         "Giao Việc Nhanh · 局域网任务分配",
@@ -55,6 +60,7 @@ export function journeyHighlights(language: Language): Record<string, string[]> 
       "GitHub Mastery",
     ],
     future: [
+      "MoneyMarcusMoney",
       t("Tự động hóa quy trình nghiệp vụ", "Automate business workflows", "业务流程自动化"),
       t("Xây dựng lớp học trực tuyến", "Build online classrooms", "建设在线课堂"),
       t("Hệ thống Phòng thủ dân sự", "Civil defence platform", "民防系统"),

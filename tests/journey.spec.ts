@@ -10,7 +10,7 @@ test("Vietnamese landing, commercial links and timeline", async ({ page }) => {
   await expect(page).toHaveURL(/\/vi$/);
   await expect(page.locator("h1")).toHaveText("Marcus Tran.");
   await expect(page.locator("#projects .project")).toHaveCount(products.length);
-  await page.getByRole("button", { name: "Thương mại" }).click();
+  await page.getByRole("button", { name: "Cá nhân" }).click();
   await expect(page.locator("#projects .project")).toHaveCount(commercial);
   await expect(page.locator("#case-studies a")).toHaveCount(4);
   await expect(page.locator(".pathway")).toContainText("Toyota Boshoku");
@@ -220,7 +220,16 @@ test("seven project architectures", async ({ page }) => {
   await page.goto("/en/work/tasks");
   await expect(page.locator(".compare")).toHaveCount(0);
   await page.setViewportSize({ width: 1024, height: 768 });
-  for (const id of ["tasks", "sentry", "response", "store", "quiz", "video", "electronics"]) {
+  for (const id of [
+    "tasks",
+    "sentry",
+    "response",
+    "money",
+    "store",
+    "quiz",
+    "video",
+    "electronics",
+  ]) {
     await page.goto("/en/work/" + id);
     await expect(page.locator(".architecture")).toHaveCount(1);
     expect(await page.locator(".architecture dt").count()).toBeGreaterThanOrEqual(4);
@@ -494,7 +503,7 @@ test("civil defence gallery, event card and FPT rail", async ({ page, isMobile }
       ),
   ).toBe(isMobile ? 1 : 3);
   await page.locator(".response .productLink").click();
-  await expect(page.locator(".galleryNav img")).toHaveCount(4);
+  await expect(page.locator(".galleryNav img")).toHaveCount(6);
   await page.locator(".galleryNav button").last().click();
   await expect(page.locator(".galleryCaption")).toContainText("Cổng thông tin");
 });
@@ -513,7 +522,7 @@ test("interactive rescue and USB simulations", async ({ page }) => {
 });
 test("mobile mockups and migration histories", async ({ page }) => {
   test.setTimeout(60000);
-  for (const id of ["mastery", "store", "electronics", "video", "quiz", "response"]) {
+  for (const id of ["money", "mastery", "store", "electronics", "video", "quiz", "response"]) {
     await page.goto("/vi/work/" + id);
     await page.locator(".devices button").last().click();
     const phones = page.locator(".phoneStage img");
@@ -524,7 +533,7 @@ test("mobile mockups and migration histories", async ({ page }) => {
     await expect
       .poll(() => phone.evaluate((node) => (node as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
-    for (const i of id === "store" ? [1, 2, 3] : [1, 2]) {
+    for (const i of id === "store" || id === "money" ? [1, 2, 3] : [1, 2]) {
       await page.locator(".phoneControls button").last().click();
       await expect(phone).toHaveAttribute("src", "/products/" + id + "/mobile/" + i + ".webp");
       await expect
